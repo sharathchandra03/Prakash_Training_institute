@@ -1,0 +1,83 @@
+{
+  "siteName": "Prakash Cellular Service – Training Center",
+  "shortName": "Prakash Cellular Service",
+  "defaultTitle": "Prakash Cellular Service – Training Center | Mobile and Laptop Repair Training in Bangalore",
+  "ogImage": "/static/people/drimage1.png",
+  "logo": "/static/brand/logo.png",
+  "pages": {
+    "": {
+      "title": "",
+      "description": "Learn advanced chip-level mobile, iPhone, laptop and MacBook repair at Prakash Cellular Service Training Center, Indiranagar, Bangalore. Hands-on labs, a course completion certificate and lifetime technical support."
+    },
+    "about-us": {
+      "title": "About Us",
+      "description": "Established in 2000 in Indiranagar, Bangalore, Prakash Cellular Service Training Center teaches mobile and laptop repair in regional languages."
+    },
+    "contactus": {
+      "title": "Contact Us",
+      "description": "Visit or contact Prakash Cellular Service Training Center, Indiranagar, Bangalore. Call, WhatsApp, email or send us a message."
+    },
+    "cookie-policy": {
+      "title": "Cookie Policy",
+      "description": "Cookie Policy for Prakash Cellular Service – Training Center."
+    },
+    "courses": {
+      "title": "Mobile & Laptop Repair Courses in Bangalore",
+      "description": "Compare Android, iPhone, laptop, MacBook and combined mobile and laptop repair courses at Prakash Cellular Service, Bangalore. Weekday and weekend batches."
+    },
+    "dr-prakash-vishwakarma": {
+      "title": "Dr Prakash Vishwakarma",
+      "description": "Meet Dr Prakash Vishwakarma, Founder & CEO of Prakash Cellular Service, who built a small Indiranagar shop into a 24000 sq. ft. repair and training center."
+    },
+    "enquire": {
+      "title": "Enrol Now",
+      "description": "Enrol in a mobile, iPhone, laptop or MacBook repair course at Prakash Cellular Service, Bangalore. Pick a batch and we will call you back."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Photos of our labs, classes, instructors and events at Prakash Cellular Service Training Center, Indiranagar, Bangalore."
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy",
+      "description": "Privacy Policy for Prakash Cellular Service – Training Center."
+    },
+    "terms-conditions": {
+      "title": "Terms & Conditions",
+      "description": "Terms & Conditions for Prakash Cellular Service – Training Center."
+    }
+  },
+  "noindexPrefixes": [
+    "admin",
+    "login",
+    "register",
+    "mycourses",
+    "account",
+    "thank-you",
+    "enrol"
+  ],
+  "redirects": {
+    "about": "about-us",
+    "founder": "dr-prakash-vishwakarma",
+    "contact": "contactus"
+  },
+  "organization": {
+    "telephone": "+919945499971",
+    "foundingDate": "2000",
+    "address": {
+      "streetAddress": "35, 3rd Floor, Near Pillar No. 87, Chinmaya Mission Hospital Road, Stage 2, Eshwara Layout, Indiranagar",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560008",
+      "addressCountry": "IN"
+    }
+  },
+  "privateTitles": {
+    "login": "Student Login",
+    "register": "Student Register",
+    "admin": "Admin",
+    "mycourses": "My Courses",
+    "account": "My Profile",
+    "thank-you": "Thank you",
+    "enrol": "Register for Course"
+  }
+}

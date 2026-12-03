@@ -1,0 +1,102 @@
+export const SITE = {
+  name: 'Prakash Cellular Service – Training Center',
+  shortName: 'Prakash Cellular Service',
+  tagline: 'Taking Nation towards Atmanirbhar Bharat',
+  // The site works on any domain: links and canonical URLs use the address it is opened on.
+  get url() { return typeof window !== 'undefined' ? window.location.origin : ''; },
+  email: 'contact@prakashcellularservice.com', // default; change in Admin > Settings > Public contact email
+  address:
+    '35, 3rd Floor, Near Pillar No. 87, Chinmaya Mission Hospital Road, Stage 2, Eshwara Layout, Indiranagar, Bengaluru, Karnataka 560008',
+  mapEmbed:
+    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d497651.64121836796!2d77.633736!3d12.978027!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae177e63d7f9e9%3A0xb7b68a47ba8405cb!2sPrakash%20Cellular%20Service%20-%20Training%20Center!5e0!3m2!1sen!2sus!4v1755152618231!5m2!1sen!2sus',
+  phones: [
+    { label: '+91 99454 99971', tel: '+919945499971', wa: '919945499971' },
+    { label: '+91 98802 64324', tel: '+919880264324', wa: '919880264324' },
+  ],
+  social: {
+    facebook: 'https://www.facebook.com/prakashcellularservice/',
+    instagram: 'https://www.instagram.com/prakash_cellular_service/?hl=en',
+    youtube: 'https://www.youtube.com/channel/UC2JMYBnLK5LYH-BeTFlFdMA',
+  },
+};
+
+export const NAV = [
+  ['Home', '/'],
+  ['Courses', '/courses'],
+  ['About', '/about-us'],
+  ['Gallery', '/gallery'],
+  ['Contact', '/contactus'],
+];
+
+export const FILTERS = {
+  all: 'All courses',
+  mobile: 'Mobile',
+  laptop: 'Laptop & MacBook',
+  iphone: 'iPhone',
+  android: 'Android',
+  weekend: 'Weekend batch',
+};
+
+export const INTERESTS = [
+  { label: 'iPhone', tag: 'iphone', img: '/static/brand/i1.png' },
+  { label: 'MacBook', tag: 'macbook', img: '/static/brand/i2.png' },
+  { label: 'Android', tag: 'android', img: '/static/brand/i3.png' },
+  { label: 'Laptop', tag: 'laptop', img: '/static/brand/i4.png' },
+];
+
+export const WHY = [
+  { title: 'Latest Curriculum', text: 'Cutting-edge curriculum with the latest industry trends and techniques.', img: '/static/brand/w1.png', code: 'U1' },
+  { title: 'Hi-Tech Labs', text: 'State-of-the-art labs equipped with advanced tools and technology.', img: '/static/brand/w2.png', code: 'U2' },
+  { title: 'Instructor Support', text: 'Seasoned instructors with industry knowledge & practical expertise.', img: '/static/brand/w3.png', code: 'U3' },
+  { title: 'Course Certificate', text: 'A Prakash Cellular Service certificate when you complete your course.', img: '/static/brand/w4.png', code: 'U4' },
+];
+
+export const FAQS = [
+  ['Do You Provide Certificates Of The Course ?', 'Yes we provide certificates after successful completion of the course.'],
+  ['Is there any age limit or gender preference ?', 'No. There is no age limit or gender preference.'],
+  ['Do you provide support to your students ?', 'Yes, we provide life time technical help & support.'],
+  ['Do You Provide Placement ?', 'Yes, we provide placement support on completion of the combo course (Mobile and Laptop Repair Course). Ask our counsellor how it works for your city.'],
+  ['What is the language of Instructions of the course ?', 'The Instructions are provided in Hindi, English, Tamil, Telugu, Kannada, Malayalam & Nepali.'],
+];
+
+/** The one written review on the old site, shown as a Google review without invented names or photos. */
+export const REVIEWS = [
+  { text: 'This is very good training centre, the trainer Mr. Srikar sir and Mr. Rabin sir had very good trainer. Especially in android mobile class, thanks to, My mobile training center 😊', source: 'Google review' },
+];
+
+/** Real photos from Prakash Cellular Service events (from the old site's review cards). */
+export const EVENT_PHOTOS = [
+  { src: '/static/reviews/x11.png', alt: 'Students and guests at a Prakash Cellular Service event' },
+  { src: '/static/reviews/x8.png', alt: 'Award presentation at a Prakash Cellular Service event' },
+];
+
+/**
+ * Old URLs from the live site and its sitemap, mapped to the new ones,
+ * so links from Google, WhatsApp and social posts keep working after the switch.
+ */
+export const REDIRECTS = {
+  '/about': '/about-us',
+  '/founder': '/dr-prakash-vishwakarma',
+  '/contact': '/contactus',
+  '/courses/mobile-repair-course-–-android-&-iphone': '/courses/mobile-repair-course-android-and-iphone',
+  '/courses/mobile-and-laptop-repairing-course': '/courses/mobile-and-laptop-repair-course',
+  '/courses/android-phone-repairing-course': '/courses/android-phone-repair-course',
+  '/courses/laptop-with-macbook-repairing-course': '/courses/laptop-with-macbook-repair-course',
+};
+
+export const LANGUAGES = ['Hindi', 'English', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'Nepali'];
+
+export const JOURNEY = [
+  { year: 'Bilara, Rajasthan', title: 'A childhood with electronics', text: 'Prakash Vishwakarma grows up fascinated by modern electronic devices.' },
+  { year: 'The mobile store', title: 'Learning every brand', text: 'Working in a mobile store, he learns brands, features and how devices fail.' },
+  { year: 'Bangalore', title: 'A big dream, little money', text: 'He moves to Bangalore and masters laptop and smartphone technology.' },
+  { year: '2000 · Indiranagar', title: 'The first small shop', text: 'He opens a small mobile and smartphone repair shop in Indiranagar.' },
+  { year: 'Today', title: '24,000 sq. ft. center', text: 'A repair and training center where hundreds train and thousands of devices are repaired every year.' },
+];
+
+export const GALLERY = Array.from({ length: 20 }, (_, i) => `/static/gallery/g${i + 1}.png`);
+
+export const waLink = (text = 'Hi, I would like to know more about your training courses.') =>
+  `https://wa.me/${SITE.phones[0].wa}?text=${encodeURIComponent(text)}`;
+
+export const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN');

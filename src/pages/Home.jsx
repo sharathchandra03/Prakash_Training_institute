@@ -1,0 +1,281 @@
+import { Link } from 'react-router-dom';
+import Icon from '../components/Icon';
+import { HeroBoard, FieldBoard } from '../components/Pcb';
+import { CourseCard, CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
+import { CallbackForm } from '../components/Forms';
+import useSeo from '../hooks/useSeo';
+import { EVENT_PHOTOS, GALLERY, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
+import { FOUNDER_TRAINER, HOME } from '../data/content';
+import { useData } from '../lib/data';
+
+const FEATURED = 'mobile-and-laptop-repair-course'; // the combo course (placement on completion)
+
+export default function Home() {
+  useSeo({ path: '' });
+  const { courses, instructors, settings } = useData();
+  const founded = Number(settings.founded_year) || 2000;
+  const years = new Date().getFullYear() - founded;
+  const stats = [
+    { value: `${years}+`, label: 'Years of experience', note: `Since ${founded}` },
+    { value: settings.students_trained, label: 'Students trained', note: 'Across India and abroad' },
+    { value: String(courses.length), label: 'Hands-on courses', note: 'Mobile, iPhone, laptop, MacBook' },
+    { value: String(LANGUAGES.length), label: 'Teaching languages', note: 'Learn in your own language' },
+  ];
+  const trainers = [FOUNDER_TRAINER, ...instructors];
+  const rowA = GALLERY.slice(0, 10);
+  const rowB = GALLERY.slice(10);
+
+  return (
+    <>
+      {/* HERO: a circuit board whose traces carry the tagline's colours into the "P" chip */}
+      <section className="hero">
+        <HeroBoard />
+        <div className="hero__clear" aria-hidden="true" />
+        <div className="container hero__in">
+          <p className="eyebrow eyebrow--light">Since 2000 · Indiranagar, Bengaluru</p>
+          <h1 className="hero__title">
+            Best <span className="hl">Mobile &amp; Laptop</span> Repair Training Institute In India
+          </h1>
+          <p className="hero__lead">{HOME.heroLead}</p>
+          <div className="hero__act">
+            <Link className="btn btn--saffron btn--lg" to="/courses"><span>Browse Courses <Icon name="arrow" size={18} /></span></Link>
+            <a className="btn btn--glass btn--lg" href={`tel:${SITE.phones[0].tel}`}><span><Icon name="phone" size={18} /> {SITE.phones[0].label}</span></a>
+          </div>
+          <p className="hero__tag">{SITE.tagline}</p>
+        </div>
+        <div className="langs" aria-label="Languages of instruction">
+          <div className="langs__track">
+            {[...LANGUAGES, ...LANGUAGES].map((l, i) => <span key={i} aria-hidden={i >= LANGUAGES.length}>{l}</span>)}
+          </div>
+        </div>
+      </section>
+
+      {/* STATS as bench-meter readouts */}
+      <section className="meters" aria-label="Our numbers">
+        <div className="container meters__grid">
+          {stats.map((s) => (
+            <div className="meter" key={s.label} data-reveal>
+              <span className="meter__lcd">{s.value}</span>
+              <span className="meter__label">{s.label}</span>
+              <span className="meter__note">{s.note}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* COURSES bento */}
+      <section className="sec">
+        <div className="container">
+          <header className="head head--split" data-reveal>
+            <div>
+              <p className="eyebrow">{HOME.coursesEyebrow}</p>
+              <h2>{HOME.coursesTitle}</h2>
+            </div>
+            <p>{HOME.coursesLead}</p>
+          </header>
+          <div className="bento">
+            {[...courses].sort((a, b) => (b.slug === FEATURED) - (a.slug === FEATURED)).map((c) => (
+              <CourseCard key={c.slug} c={c} n={courses.indexOf(c) + 1} big={c.slug === FEATURED} />
+            ))}
+          </div>
+          <p className="center"><Link className="btn btn--line" to="/courses"><span>Compare all courses <Icon name="arrow" size={16} /></span></Link></p>
+        </div>
+      </section>
+
+      {/* AREA OF INTEREST: device slots */}
+      <section className="sec sec--tint">
+        <div className="container">
+          <header className="head" data-reveal>
+            <p className="eyebrow">Find your path</p>
+            <h2>{HOME.interestTitle}</h2>
+            <p>{HOME.interestLead}</p>
+          </header>
+          <div className="slots">
+            {INTERESTS.map((it, i) => {
+              const n = courses.filter((c) => c.tags.includes(it.tag)).length;
+              return (
+                <Link key={it.tag} className="slot spot" to={`/courses?filter=${it.tag}`} data-reveal style={{ '--d': `${i * 80}ms` }}>
+                  <span className="slot__pin" aria-hidden="true" />
+                  <img src={it.img} alt="" width="120" height="120" loading="lazy" />
+                  <span className="slot__name">{it.label}</span>
+                  <span className="slot__count">{n} course{n === 1 ? '' : 's'}</span>
+                  <span className="slot__go"><Icon name="arrow" size={18} /></span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT: the journey as a trace roadmap */}
+      <section className="sec journey">
+        <div className="container">
+          <div className="journey__head">
+            <div data-reveal>
+              <p className="eyebrow">{HOME.aboutTitle}</p>
+              <h2>From a small Indiranagar shop to a 24,000 sq. ft. training center</h2>
+              <p>{HOME.aboutText}</p>
+              <ul className="mini-stats">
+                <li><strong>{founded}</strong><span>Founded</span></li>
+                <li><strong>{settings.students_trained}</strong><span>Students trained</span></li>
+                <li><strong>{LANGUAGES.length}</strong><span>Languages</span></li>
+              </ul>
+              <div className="row-act">
+                <Link className="btn btn--blue" to="/about-us"><span>Discover More <Icon name="arrow" size={16} /></span></Link>
+                <Link className="link-arrow" to="/dr-prakash-vishwakarma">Meet the founder <Icon name="arrow" size={16} /></Link>
+              </div>
+            </div>
+            <figure className="framed" data-reveal>
+              <img src="/static/people/about.png" alt="Students and trainers at Prakash Cellular Service" width="560" height="560" loading="lazy" />
+            </figure>
+          </div>
+          <ol className="road">
+            {JOURNEY.map((j, i) => (
+              <li key={j.title} className="road__step" data-reveal style={{ '--d': `${i * 90}ms` }}>
+                <span className="road__node" aria-hidden="true" />
+                <span className="road__when">{j.year}</span>
+                <strong>{j.title}</strong>
+                <span>{j.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* TRAINERS */}
+      <section className="sec sec--tint">
+        <div className="container trainers-wrap">
+          <header data-reveal>
+            <p className="eyebrow">Our trainers</p>
+            <h2>{HOME.trainersTitle}</h2>
+            <p className="muted">{HOME.trainersLead}</p>
+          </header>
+          <div className={`trainers${trainers.length === 1 ? ' trainers--single' : ''}`}>{trainers.map((t) => <TrainerCard key={t.name} t={t} />)}</div>
+        </div>
+      </section>
+
+      {/* WHAT GIVES US AN EDGE */}
+      <section className="sec edge">
+        <div className="container edge__grid">
+          <div className="edge__col">
+            {HOME.edge.slice(0, 2).map((x) => (
+              <div className="edge__item spot" key={x.label} data-reveal>
+                <strong>{x.value}</strong><span className="edge__label">{x.label}</span><p>{x.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="edge__mid" data-reveal>
+            <h2>{HOME.edgeTitle}</h2>
+            <img src="/static/people/withus.png" alt="" width="489" height="600" loading="lazy" />
+          </div>
+          <div className="edge__col">
+            {HOME.edge.slice(2).map((x) => (
+              <div className="edge__item spot" key={x.label} data-reveal>
+                <strong>{x.value}</strong><span className="edge__label">{x.label}</span><p>{x.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* GALLERY: two drifting rows */}
+      <section className="sec reel" aria-label={HOME.galleryTitle}>
+        <div className="container">
+          <header className="head head--split" data-reveal>
+            <div>
+              <p className="eyebrow">Inside the center</p>
+              <h2>{HOME.galleryTitle}</h2>
+            </div>
+            <Link className="btn btn--line" to="/gallery"><span>Open gallery <Icon name="arrow" size={16} /></span></Link>
+          </header>
+        </div>
+        <div className="reel__row"><div className="reel__track">{[...rowA, ...rowA].map((src, i) => <img key={i} src={src} alt="" loading="lazy" width="320" height="220" />)}</div></div>
+        <div className="reel__row reel__row--rev"><div className="reel__track">{[...rowB, ...rowB].map((src, i) => <img key={i} src={src} alt="" loading="lazy" width="320" height="220" />)}</div></div>
+      </section>
+
+      {/* WHY: components on a board */}
+      <section className="sec sec--navy board">
+        <FieldBoard />
+        <div className="container">
+          <header className="head head--light" data-reveal>
+            <p className="eyebrow eyebrow--light">{HOME.whyEyebrow}</p>
+            <h2>{HOME.whyTitle}</h2>
+            <p>{HOME.whyLead}</p>
+          </header>
+          <div className="comps">
+            {WHY.map((w, i) => (
+              <div className="comp spot" key={w.title} data-reveal style={{ '--d': `${i * 90}ms` }}>
+                <span className="comp__code">{w.code}</span>
+                <img src={w.img} alt="" width="64" height="64" loading="lazy" />
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* VOICES */}
+      <section className="sec sec--tint">
+        <div className="container">
+          <header className="head head--split" data-reveal>
+            <div>
+              <p className="eyebrow">Reviews</p>
+              <h2>{HOME.reviewsTitle}</h2>
+            </div>
+            {settings.google_reviews_url && (
+              <a className="google" href={settings.google_reviews_url} target="_blank" rel="noopener noreferrer">
+                <img src="/static/people/google.png" alt="Google" width="90" height="30" loading="lazy" />
+                <span>{HOME.googleLabel}</span> <Icon name="arrow" size={16} />
+              </a>
+            )}
+          </header>
+          <div className="reviews">
+            {REVIEWS.map((r) => <ReviewCard key={r.text.slice(0, 20)} r={r} />)}
+            {EVENT_PHOTOS.map((p) => <EventPhoto key={p.src} p={p} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* FIND US NEARBY + COUNSELLOR */}
+      <section className="sec counsel">
+        <div className="container counsel__grid">
+          <div className="counsel__copy" data-reveal>
+            <p className="eyebrow">{HOME.nearbyEyebrow}</p>
+            <h2>{HOME.nearbyTitle}</h2>
+            <ul className="ticks">
+              {HOME.nearbyPoints.map((p) => <li key={p}><Icon name="check" size={20} /> {p}</li>)}
+            </ul>
+            <p className="counsel__addr"><Icon name="pin" size={20} /> {SITE.address}</p>
+            <div className="row-act">
+              <Link className="btn btn--blue" to="/contactus"><span>Explore Centers <Icon name="arrow" size={16} /></span></Link>
+              <Link className="btn btn--line" to="/contactus"><span>Book a Visit</span></Link>
+            </div>
+            <img className="counsel__person" src="/static/people/person.png" alt="" width="1026" height="1026" loading="lazy" />
+          </div>
+          <div className="panel" data-reveal>
+            <h3>Request a Callback</h3>
+            <p className="muted">Leave your number. A counsellor will help you choose the right course.</p>
+            <CallbackForm />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="sec sec--tint">
+        <div className="container faqs">
+          <header data-reveal>
+            <p className="eyebrow">FAQ</p>
+            <h2>{HOME.faqTitle}</h2>
+            <p className="muted">{HOME.faqLead}</p>
+            <p className="trust"><Icon name="users" size={20} /> Trusted by more than {settings.students_trained} students</p>
+            <Link className="link-arrow" to="/contactus">Ask us something else <Icon name="arrow" size={16} /></Link>
+          </header>
+          <div><FaqList /></div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}

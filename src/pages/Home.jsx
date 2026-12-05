@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { HeroBoard, FieldBoard } from '../components/Pcb';
 import { CoursePath } from '../components/CoursePath';
-import { CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
+import { CtaBand, EventPhoto, FaqList, ReviewCard } from '../components/Blocks';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
 import { EVENT_PHOTOS, GALLERY, HERO_SLIDES, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
-import { FOUNDER_TRAINER, HOME, PHOTOS } from '../data/content';
+import { HOME, PHOTOS } from '../data/content';
 import { useData } from '../lib/data';
 
 /** Shows the heading with one phrase in the accent colour. */
@@ -68,9 +68,11 @@ function HeroPhotos({ slides }) {
   );
 }
 
+const EDGE_ICONS = ['laptop', 'language', 'award', 'calendar'];
+
 export default function Home() {
   useSeo({ path: '' });
-  const { courses, instructors, settings } = useData();
+  const { courses, settings } = useData();
   const founded = Number(settings.founded_year) || 2000;
   const years = new Date().getFullYear() - founded;
   const stats = [
@@ -79,7 +81,6 @@ export default function Home() {
     { value: String(courses.length), label: 'Hands-on courses', note: 'Mobile, iPhone, laptop, MacBook' },
     { value: String(LANGUAGES.length), label: 'Teaching languages', note: 'Learn in your own language' },
   ];
-  const trainers = [FOUNDER_TRAINER, ...instructors];
   const rowA = GALLERY.slice(0, 10);
   const rowB = GALLERY.slice(10);
 
@@ -202,42 +203,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRAINERS */}
-      <section className="sec sec--tint">
-        <div className="container trainers-wrap">
-          <header data-reveal>
-            <p className="eyebrow">Our trainers</p>
-            <h2>{HOME.trainersTitle}</h2>
-            <p className="muted">{HOME.trainersLead}</p>
-          </header>
-          <div className={`trainers${trainers.length === 1 ? ' trainers--single' : ''}`}>{trainers.map((t) => <TrainerCard key={t.name} t={t} />)}</div>
-        </div>
-      </section>
-
       {/* WHAT GIVES US AN EDGE */}
       <section className="sec edge">
-        <div className="container edge__grid">
-          <div className="edge__col">
-            {HOME.edge.slice(0, 2).map((x) => (
-              <div className="edge__item spot" key={x.label} data-reveal>
-                <strong>{x.value}</strong><span className="edge__label">{x.label}</span><p>{x.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="edge__mid" data-reveal>
+        <div className="container">
+          <header className="head edge__head" data-reveal>
+            <p className="eyebrow">Why Prakash Cellular Service</p>
             <h2>{HOME.edgeTitle}</h2>
-            <img src={PHOTOS.homeWithUs} alt="" width="489" height="600" loading="lazy" />
-          </div>
-          <div className="edge__col">
-            {HOME.edge.slice(2).map((x) => (
-              <div className="edge__item spot" key={x.label} data-reveal>
-                <strong>{x.value}</strong><span className="edge__label">{x.label}</span><p>{x.text}</p>
+          </header>
+          <div className="edge__grid">
+            <div className="edge__col">
+              {HOME.edge.slice(0, 2).map((x, i) => (
+                <div className="edge__item spot" key={x.label} data-reveal>
+                  <span className="edge__ico"><Icon name={EDGE_ICONS[i]} size={22} /></span>
+                  <strong>{x.value}</strong><span className="edge__label">{x.label}</span><p>{x.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="edge__mid" data-reveal>
+              <div className="edge__stage">
+                <span className="edge__ring edge__ring--1" aria-hidden="true" />
+                <span className="edge__ring edge__ring--2" aria-hidden="true" />
+                <img src={PHOTOS.homeWithUs} alt="A student using a phone, with a Get Started With Us button" width="489" height="607" loading="lazy" />
+                <Link className="edge__cta" to="/enquire" aria-label="Get started with us"><span className="sr-only">Get started with us</span></Link>
               </div>
-            ))}
+            </div>
+            <div className="edge__col">
+              {HOME.edge.slice(2).map((x, i) => (
+                <div className="edge__item spot" key={x.label} data-reveal>
+                  <span className="edge__ico"><Icon name={EDGE_ICONS[i + 2]} size={22} /></span>
+                  <strong>{x.value}</strong><span className="edge__label">{x.label}</span><p>{x.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
-
       {/* GALLERY: two drifting rows */}
       <section className="sec reel" aria-label={HOME.galleryTitle}>
         <div className="container">

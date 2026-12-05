@@ -42,9 +42,8 @@ export function CoursePath({ courses }) {
     if (!t) return;
     const max = t.scrollWidth - t.clientWidth;
     setSt({ prev: t.scrollLeft > 4, next: t.scrollLeft < max - 4, w: max > 4 ? (t.clientWidth / t.scrollWidth) * 100 : 100, x: max > 4 ? (t.scrollLeft / t.scrollWidth) * 100 : 0 });
-    const img = t.querySelector('.ccd__img');
     const el = t.closest('.cslider');
-    if (img && el) el.style.setProperty('--cslider-img-mid', `${img.getBoundingClientRect().height / 2}px`);
+    if (el) el.style.setProperty('--cslider-img-mid', `${t.getBoundingClientRect().height / 2}px`);
   }, []);
   useEffect(() => {
     const t = track.current;

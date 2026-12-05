@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
 /** Plain course card: picture, name, short text, duration and one "View course" button. The details and the enquiry button are on the course page. */
@@ -13,7 +14,7 @@ export function CourseArt({ kind, large = false }) {
 export function PathCard({ c }) {
   const href = `/courses/${c.slug}`;
   return (
-    <article className="ccd" data-reveal>
+    <article className="ccd">
       <Link className="ccd__img" to={href} tabIndex={-1} aria-hidden="true">
         {c.image ? <img src={c.image} alt="" width="800" height="450" loading="lazy" /> : <CourseArt kind={c.kind} />}
       </Link>
@@ -29,8 +30,50 @@ export function PathCard({ c }) {
     </article>
   );
 }
+/**
+ * Courses in one line that slides sideways (arrows, swipe, mouse wheel or keyboard).
+ * Add as many courses as you like: the line just gets longer, the page never grows taller.
+ */
 export function CoursePath({ courses }) {
-  return <div className="cgrid">{courses.map((c) => <PathCard key={c.slug} c={c} />)}</div>;
+  const track = useRef(null);
+  const [st, setSt] = useState({ prev: false, next: false, w: 100, x: 0 });
+  const measure = useCallback(() => {
+    const t = track.current;
+    if (!t) return;
+    const max = t.scrollWidth - t.clientWidth;
+    setSt({ prev: t.scrollLeft > 4, next: t.scrollLeft < max - 4, w: max > 4 ? (t.clientWidth / t.scrollWidth) * 100 : 100, x: max > 4 ? (t.scrollLeft / t.scrollWidth) * 100 : 0 });
+  }, []);
+  useEffect(() => {
+    measure();
+    const t = track.current;
+    const ro = new ResizeObserver(measure);
+    ro.observe(t);
+    return () => ro.disconnect();
+  }, [measure, courses.length]);
+  const step = () => {
+    const card = track.current?.querySelector('.ccd');
+    return card ? card.getBoundingClientRect().width + 24 : 320;
+  };
+  const go = (dir) => track.current?.scrollBy({ left: dir * step(), behavior: 'smooth' });
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  };
+  const scrollable = st.prev || st.next;
+  return (
+    <div className="cslider">
+      {scrollable && (
+        <>
+          <button type="button" className="cslider__btn cslider__btn--prev" aria-label="Previous courses" onClick={() => go(-1)} disabled={!st.prev}><Icon name="arrow" size={20} /></button>
+          <button type="button" className="cslider__btn cslider__btn--next" aria-label="Next courses" onClick={() => go(1)} disabled={!st.next}><Icon name="arrow" size={20} /></button>
+        </>
+      )}
+      <div className="cslider__track" ref={track} onScroll={measure} onKeyDown={onKey} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Our courses">
+        {courses.map((c) => <PathCard key={c.slug} c={c} />)}
+      </div>
+      {scrollable && <div className="cslider__bar" aria-hidden="true"><span style={{ width: `${st.w}%`, left: `${st.x}%` }} /></div>}
+    </div>
+  );
 }
 /** Side-by-side summary for the Courses page. */
 export function CompareTable({ courses }) {

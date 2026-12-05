@@ -10,6 +10,18 @@ import { FOUNDER_TRAINER } from '../data/content';
 import { useData } from '../lib/data';
 import NotFound from './NotFound';
 
+/** Cuts the course text at each heading so every part gets its own section and menu link. */
+function splitSections(html) {
+  const parts = String(html || '').split(/<h2>/i);
+  const out = [];
+  if (parts[0].trim()) out.push({ id: 'overview', title: 'Overview', html: parts[0] });
+  parts.slice(1).forEach((p, i) => {
+    const [title, ...rest] = p.split(/<\/h2>/i);
+    const clean = title.replace(/<[^>]+>/g, '').trim();
+    out.push({ id: `s${i + 1}-${clean.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, title: clean, html: rest.join('</h2>') });
+  });
+  return out;
+}
 export default function Course() {
   const { slug } = useParams();
   const { courses, instructors, courseBySlug, ready, live } = useData();
@@ -22,6 +34,8 @@ export default function Course() {
   const related = courses.filter((x) => x.slug !== c.slug).slice(0, 3);
   const n = courses.indexOf(c) + 1;
   const trainers = [FOUNDER_TRAINER, ...instructors.filter((t) => t.courseIds.includes(c.id))];
+  const intro = splitSections(c.intro_html);
+  const sections = [...intro.map((x) => ({ id: x.id, title: x.title })), { id: 'benefits', title: 'Benefits' }, ...(c.youtube_id ? [{ id: 'preview', title: 'Preview' }] : []), { id: 'instructors', title: 'Instructors' }, { id: 'faq', title: 'FAQ' }];
 
   return (
     <>
@@ -61,29 +75,37 @@ export default function Course() {
       <section className="sec">
         <div className="container course">
           <div className="course__main">
-            <h2>{c.subtitle}</h2>
-            {/* intro_html is trusted, sanitised text exported from the institute's own database */}
-            <div className="prose" dangerouslySetInnerHTML={{ __html: c.intro_html }} />
-
-            <h2>Benefits Of Our Training Course</h2>
-            <ul className="benefits">
-              {c.benefits.map((b) => <li key={b} data-reveal><Icon name="check" size={20} /> {b}</li>)}
-            </ul>
-
+            <nav className="snav" aria-label="Sections of this course">
+              {sections.map((x) => <a key={x.id} href={`#${x.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{x.title}</a>)}
+            </nav>
+            {/* course text is trusted, sanitised text from the institute's own database or admin panel */}
+            {intro.map((x) => (
+              <section key={x.id} id={x.id} className="csec">
+                {x.title !== 'Overview' && <h2>{x.title}</h2>}
+                <div className="prose" dangerouslySetInnerHTML={{ __html: x.html }} />
+              </section>
+            ))}
+            <section id="benefits" className="csec">
+              <h2>Benefits Of Our Training Course</h2>
+              <ul className="benefits">
+                {c.benefits.map((b) => <li key={b} data-reveal><Icon name="check" size={20} /> {b}</li>)}
+              </ul>
+            </section>
             {c.youtube_id && (
-              <>
+              <section id="preview" className="csec">
                 <h2>Watch a course preview</h2>
                 <VideoPreview id={c.youtube_id} title={`${c.name} preview`} />
-              </>
+              </section>
             )}
-
-            <h2>Course Instructors</h2>
-            <div className="trainers trainers--inline">{trainers.map((t) => <TrainerCard key={t.name} t={t} />)}</div>
-
-            <h2>Common questions</h2>
-            <FaqList />
+            <section id="instructors" className="csec">
+              <h2>Course Instructors</h2>
+              <div className="trainers trainers--inline">{trainers.map((t) => <TrainerCard key={t.name} t={t} />)}</div>
+            </section>
+            <section id="faq" className="csec">
+              <h2>Common questions</h2>
+              <FaqList />
+            </section>
           </div>
-
           <aside className="course__side">
             <div className="panel panel--fee">
               <p className="eyebrow">Course information</p>
@@ -111,7 +133,7 @@ export default function Course() {
       <section className="sec sec--tint">
         <div className="container">
           <header className="head" data-reveal><p className="eyebrow">Keep exploring</p><h2>Other courses you may like</h2></header>
-          <div className="grid3">{related.map((r) => <PathCard key={r.slug} c={r} n={courses.indexOf(r) + 1} />)}</div>
+          <div className="grid3">{related.map((r) => <PathCard key={r.slug} c={r} />)}</div>
         </div>
       </section>
       <CtaBand />

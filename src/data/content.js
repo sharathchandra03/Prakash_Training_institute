@@ -8,8 +8,8 @@ export const HOME = {
   heroHighlight: 'Mobile & Laptop',
   heroLead: 'Mastering Repair Excellence, Training Tomorrow’s Experts. Your Trusted Partner in Cutting-Edge Smartphone & Laptop Repairs Advanced Training Institute.',
   coursesEyebrow: 'Our courses',
-  coursesTitle: 'Five courses. One for wherever you are today.',
-  coursesLead: 'Start from zero with mobile, laptop or both, plan a course around your own topics, or step up to Master Level if you already repair for a living.',
+  coursesTitle: 'Choose the course that suits you',
+  coursesLead: 'Mobile repair, laptop repair, both together, a course planned around your own topics, or Master Level for experienced technicians.',
   interestTitle: 'Choose Your Area of Interest',
   interestLead: 'Select the field you’re most passionate about to explore tailored content and opportunities.',
   aboutTitle: 'About Us',
@@ -94,10 +94,6 @@ export const CONTACT = {
 
 export const COURSE_PAGE = {
   allUpdated: 'Latest curriculum',
-  pathStartTitle: 'No experience needed',
-  pathStartLead: 'Pick a skill and learn it from the ground up, with hands-on practice on real devices.',
-  pathMoreTitle: 'Already have some skills?',
-  pathMoreLead: 'Plan a course around exactly what you need, or step up to advanced repair.',
   compareTitle: 'Compare the courses',
   helpTitle: 'Not sure which course to choose?',
   helpText: 'Tell us what you do today and what you want to be able to repair. Our team will suggest the right course and the next batch dates.',

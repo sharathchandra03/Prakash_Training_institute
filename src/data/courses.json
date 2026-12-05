@@ -29,8 +29,8 @@
       "Hands-on practice on real phones",
       "No earlier experience needed"
     ],
-    "image": "",
-    "banner": "",
+    "image": "/images/course/course-mobile.jpg",
+    "banner": "/images/course/course-mobile.jpg",
     "youtube_id": "",
     "tags": [
       "iphone",
@@ -68,8 +68,8 @@
       "Hardware, software and board-level repair",
       "No earlier experience needed"
     ],
-    "image": "",
-    "banner": "",
+    "image": "/images/course/course-laptop.jpg",
+    "banner": "/images/course/course-laptop.jpg",
     "youtube_id": "",
     "tags": [
       "laptop",
@@ -106,8 +106,8 @@
       "Two skills for your own shop or a job",
       "Placement support on completion"
     ],
-    "image": "",
-    "banner": "",
+    "image": "/images/course/course-combo.jpg",
+    "banner": "/images/course/course-combo.jpg",
     "youtube_id": "",
     "tags": [
       "combo",
@@ -148,8 +148,8 @@
       "Syllabus and timings planned with you",
       "For beginners, refresher or specialist skills"
     ],
-    "image": "",
-    "banner": "",
+    "image": "/images/course/course-custom.jpg",
+    "banner": "/images/course/course-custom.jpg",
     "youtube_id": "",
     "tags": [
       "custom"
@@ -184,8 +184,8 @@
       "Logic-board and BGA-level repair",
       "Not for freshers: experience required"
     ],
-    "image": "",
-    "banner": "",
+    "image": "/images/course/course-master.jpg",
+    "banner": "/images/course/course-master.jpg",
     "youtube_id": "",
     "tags": [
       "advanced",

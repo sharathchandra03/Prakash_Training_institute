@@ -130,7 +130,7 @@ export default function Home() {
               <p className="eyebrow">{HOME.coursesEyebrow}</p>
               <h2>{HOME.coursesTitle}</h2>
             </div>
-            <p>{HOME.coursesLead}</p>
+            <p className="head--split__lead">{HOME.coursesLead}</p>
           </header>
           <CoursePath courses={courses} />
           <p className="center"><Link className="btn btn--line" to="/courses"><span>Compare all courses <Icon name="arrow" size={16} /></span></Link></p>

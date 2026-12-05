@@ -164,8 +164,8 @@ a.topbar__item:hover { color: #fff; }
 .head p { color: var(--muted); }
 .head--light p { color: #a9c0e4; }
 .head--split { max-width: none; text-align: left; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
-.head--split > p { max-width: 42ch; margin: 0; }
 .head--split h2 { margin: 0; }
+.head--split__lead { max-width: 38ch; margin: 0; padding-left: 20px; border-left: 2px solid var(--saffron); color: var(--navy-2); font-size: 15px; line-height: 1.6; align-self: center; }
 
 /* ---------- Course cards (bento) ---------- */
 .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 40px; }
@@ -862,11 +862,15 @@ a.google:hover { border-color: var(--blue); color: var(--blue); }
 .cslider { position: relative; margin-bottom: 40px; }
 .cslider__track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; padding: 6px 4px 24px; margin-inline: -4px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; outline-offset: 4px; }
 .cslider__track::-webkit-scrollbar { display: none; }
-.cslider__btn { position: absolute; z-index: 3; top: 105px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--navy-2); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(6, 20, 46, .18); transition: background-color .2s, color .2s, opacity .2s; }
-.cslider__btn:hover:not(:disabled) { background: var(--saffron); border-color: var(--saffron); color: #1a0d00; }
-.cslider__btn:disabled { opacity: 0; pointer-events: none; }
-.cslider__btn--prev { left: -22px; rotate: 180deg; }
-.cslider__btn--next { right: -22px; }
+.cslider__btn { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--saffron); background: #fff; color: var(--navy-2); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px rgba(6, 20, 46, .22); transition: background-color .2s, color .2s, opacity .2s, transform .2s; animation: cslider-breathe 2.4s ease-in-out infinite; }
+.cslider__btn:hover:not(:disabled) { background: var(--saffron); color: #1a0d00; transform: scale(1.08); animation-play-state: paused; }
+.cslider__btn:disabled { opacity: 0; pointer-events: none; animation: none; }
+.cslider__btn--prev { left: -64px; }
+.cslider__btn--prev .ico { rotate: 180deg; }
+.cslider__btn--next { right: -64px; }
+.cslider__btn--next .ico { animation: cslider-nudge 1.6s ease-in-out infinite; }
+@keyframes cslider-breathe { 0%, 100% { box-shadow: 0 8px 22px rgba(6, 20, 46, .22), 0 0 0 0 rgba(255, 153, 0, .35); } 50% { box-shadow: 0 8px 22px rgba(6, 20, 46, .22), 0 0 0 9px rgba(255, 153, 0, 0); } }
+@keyframes cslider-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
 .cslider__bar { position: relative; height: 4px; margin: 4px auto 0; max-width: 360px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .cslider__bar span { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--navy-2); transition: left .15s linear, width .15s linear; }
 .ccd { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); transition: box-shadow .25s, border-color .25s; }
@@ -905,7 +909,7 @@ a.google:hover { border-color: var(--blue); color: var(--blue); }
 
 @media (max-width: 1000px) { .ccd { flex-basis: calc((100% - 24px) / 2); } }
 @media (max-width: 640px) { .ccd { flex-basis: 84%; } .cslider__track { gap: 16px; } .cslider__btn { display: none; } }
-@media (max-width: 1280px) { .cslider__btn--prev { left: -8px; } .cslider__btn--next { right: -8px; } }
+@media (max-width: 1320px) { .cslider__btn--prev { left: -8px; } .cslider__btn--next { right: -8px; } }
 
 /* Course page sections */
 .snav { position: sticky; top: 76px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 10px 0; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }

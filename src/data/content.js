@@ -111,6 +111,10 @@ export const FOUNDER_TRAINER = {
 /** Pictures used on the pages. Change them in Admin > Website content > Pictures. */
 export const PHOTOS = {
   homeAbout: '/static/people/about.png',
+  homeAbout1: '/static/people/about-collage/a1.png',
+  homeAbout2: '/static/people/about-collage/a2.png',
+  homeAbout3: '/static/people/about-collage/a3.png',
+  homeAbout4: '/static/people/about-collage/a4.png',
   homeCounsel: '/static/people/person.png',
   homeWithUs: '/static/people/withus.png',
   aboutStory: '/static/people/drimage3.png',

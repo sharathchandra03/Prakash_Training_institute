@@ -162,7 +162,7 @@ export default function Home() {
       </section>
 
       {/* ABOUT: the journey as a trace roadmap */}
-      <section className="sec journey">
+      <section className="sec journey journey--tight">
         <div className="container">
           <div className="journey__head">
             <div data-reveal>
@@ -179,9 +179,15 @@ export default function Home() {
                 <Link className="link-arrow" to="/dr-prakash-vishwakarma">Meet the founder <Icon name="arrow" size={16} /></Link>
               </div>
             </div>
-            <figure className="framed" data-reveal>
-              <img src={PHOTOS.homeAbout} alt="Students and trainers at Prakash Cellular Service" width="560" height="560" loading="lazy" />
-            </figure>
+            <div className="about-collage" data-reveal>
+              <div className="about-collage__grid">
+                <img src={PHOTOS.homeAbout1} alt="Award ceremony with the Prakash Cellular Service team" width="300" height="300" loading="lazy" />
+                <img src={PHOTOS.homeAbout2} alt="Trainees at a Prakash Cellular Service workshop" width="300" height="300" loading="lazy" />
+                <img src={PHOTOS.homeAbout3} alt="A trainer demonstrating mobile repair equipment" width="300" height="300" loading="lazy" />
+                <img src={PHOTOS.homeAbout4} alt="Founder Prakash Vishwakarma presenting an award" width="300" height="300" loading="lazy" />
+              </div>
+              <span className="about-collage__badge"><strong>100%</strong>Placement<br />&amp; result focus</span>
+            </div>
           </div>
           <ol className="road">
             {JOURNEY.map((j, i) => (

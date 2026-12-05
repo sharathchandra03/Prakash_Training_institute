@@ -862,7 +862,7 @@ a.google:hover { border-color: var(--blue); color: var(--blue); }
 .cslider { position: relative; margin-bottom: 40px; }
 .cslider__track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px; padding: 6px 4px 24px; margin-inline: -4px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; outline-offset: 4px; }
 .cslider__track::-webkit-scrollbar { display: none; }
-.cslider__btn { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--saffron); background: #fff; color: var(--navy-2); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px rgba(6, 20, 46, .22); transition: background-color .2s, color .2s, opacity .2s, transform .2s; animation: cslider-breathe 2.4s ease-in-out infinite; }
+.cslider__btn { position: absolute; z-index: 3; top: var(--cslider-img-mid, 123px); translate: 0 -50%; width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--saffron); background: #fff; color: var(--navy-2); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px rgba(6, 20, 46, .22); transition: background-color .2s, color .2s, opacity .2s, transform .2s; animation: cslider-breathe 2.4s ease-in-out infinite; }
 .cslider__btn:hover:not(:disabled) { background: var(--saffron); color: #1a0d00; transform: scale(1.08); animation-play-state: paused; }
 .cslider__btn:disabled { opacity: 0; pointer-events: none; animation: none; }
 .cslider__btn--prev { left: -64px; }

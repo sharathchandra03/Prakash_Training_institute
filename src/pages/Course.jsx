@@ -1,12 +1,12 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { MiniBoard } from '../components/Pcb';
-import { CtaBand, FaqList, TrainerCard, VideoPreview } from '../components/Blocks';
+import { CtaBand, FaqList, VideoPreview } from '../components/Blocks';
 import { CourseArt, PathCard } from '../components/CoursePath';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
 import { REDIRECTS, SITE, waLink } from '../data/site';
-import { FOUNDER_TRAINER } from '../data/content';
+import { heroCss } from '../data/heroStyle';
 import { useData } from '../lib/data';
 import NotFound from './NotFound';
 
@@ -24,7 +24,7 @@ function splitSections(html) {
 }
 export default function Course() {
   const { slug } = useParams();
-  const { courses, instructors, courseBySlug, ready, live } = useData();
+  const { courses, courseBySlug, ready, live } = useData();
   const c = courseBySlug(slug);
   const target = c ? null : REDIRECTS[`/courses/${slug}`];
   useSeo(c ? { title: c.name, description: c.summary, path: `courses/${c.slug}` } : { title: 'Page not found', noindex: true });
@@ -33,14 +33,15 @@ export default function Course() {
 
   const related = courses.filter((x) => x.slug !== c.slug).slice(0, 3);
   const n = courses.indexOf(c) + 1;
-  const trainers = [FOUNDER_TRAINER, ...instructors.filter((t) => t.courseIds.includes(c.id))];
+  const hero = heroCss(c.hero_style);
+  const heroImg = c.hero_image || c.image;
   const intro = splitSections(c.intro_html);
-  const sections = [...intro.map((x) => ({ id: x.id, title: x.title })), { id: 'benefits', title: 'Benefits' }, ...(c.youtube_id ? [{ id: 'preview', title: 'Preview' }] : []), { id: 'instructors', title: 'Instructors' }, { id: 'faq', title: 'FAQ' }];
+  const sections = [...intro.map((x) => ({ id: x.id, title: x.title })), { id: 'benefits', title: 'Benefits' }, ...(c.youtube_id ? [{ id: 'preview', title: 'Preview' }] : []), { id: 'faq', title: 'FAQ' }];
 
   return (
     <>
-      <section className="chero">
-        <div className="chero__bg" style={c.banner ? { backgroundImage: `url(${c.banner})` } : undefined} aria-hidden="true" />
+      <section className="chero" style={hero.section}>
+        {c.banner && hero.s.bg_show ? <div className="chero__bg" style={{ backgroundImage: `url(${c.banner})`, ...hero.bg }} aria-hidden="true" /> : null}
         <MiniBoard variant={(n % 4) + 1} />
         <div className="container chero__grid">
           <div className="chero__copy">
@@ -58,9 +59,13 @@ export default function Course() {
               <a className="btn btn--glass btn--lg" href={waLink(`Hi, I want to know about the ${c.name}`)} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={18} /> Ask on WhatsApp</span></a>
             </div>
           </div>
-          <figure className="screen">
-            {c.image ? <img src={c.image} alt={c.name} width="800" height="450" /> : <CourseArt kind={c.kind || 'mobile'} large />}
-          </figure>
+          {hero.s.img_show ? (
+            <figure className={`screen screen--${hero.s.img_frame}`}>
+              <div className="screen__clip">
+                {heroImg ? <img src={heroImg} alt={c.name} width="800" height="450" style={hero.img} /> : <CourseArt kind={c.kind || 'mobile'} large />}
+              </div>
+            </figure>
+          ) : null}
         </div>
         <div className="container">
           <dl className="readouts">
@@ -97,31 +102,23 @@ export default function Course() {
                 <VideoPreview id={c.youtube_id} title={`${c.name} preview`} />
               </section>
             )}
-            <section id="instructors" className="csec">
-              <h2>Course Instructors</h2>
-              <div className="trainers trainers--inline">{trainers.map((t) => <TrainerCard key={t.name} t={t} />)}</div>
-            </section>
-            <section id="faq" className="csec">
-              <h2>Common questions</h2>
-              <FaqList />
-            </section>
           </div>
           <aside className="course__side">
             <div className="panel panel--fee">
               <p className="eyebrow">Course information</p>
               <dl className="info">
-                <div><dt>Course Duration</dt><dd>{c.duration}</dd></div>
-                <div><dt>Timings</dt><dd>{c.timing}</dd></div>
-                {c.level && <div><dt>Level</dt><dd>{c.level}</dd></div>}
+                <div><dt><Icon name="calendar" size={16} /> Course Duration</dt><dd>{c.duration}</dd></div>
+                <div><dt><Icon name="clock" size={16} /> Timings</dt><dd>{c.timing}</dd></div>
+                {c.level && <div><dt><Icon name="award" size={16} /> Level</dt><dd>{c.level}</dd></div>}
               </dl>
               {c.kind === 'master' && <p className="notfresh"><Icon name="lock" size={16} /> Not for freshers. Please tell us about your repair experience when you apply.</p>}
               <Link className="btn btn--saffron btn--block" to={`/enquire?course=${c.slug}`}><span>{c.cta_label} <Icon name="arrow" size={18} /></span></Link>
-              <p className="muted small center">Fill a short form and our team will call you with batch dates and the course fee.</p>
-              <hr />
+              <p className="panel__note">Fill a short form and our team will call you with batch dates and the course fee.</p>
+              <div className="panel__sep" />
               <h3>Request a Callback</h3>
-              <p className="muted">Quick contact. Share your details and we will confirm the next batch date and the course fee.</p>
+              <p className="panel__note panel__note--lead">Quick contact. Share your details and we will confirm the next batch date and the course fee.</p>
               <CallbackForm course={c.name} button="Submit" withComment />
-              <hr />
+              <div className="panel__sep" />
               <div className="side-contact">
                 {SITE.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><Icon name="phone" size={18} /> {p.label}</a>)}
               </div>
@@ -130,6 +127,12 @@ export default function Course() {
         </div>
       </section>
 
+      <section id="faq" className="sec csec cfaq">
+        <div className="container">
+          <header className="head" data-reveal><p className="eyebrow">FAQ</p><h2>Common questions</h2></header>
+          <div className="cfaq__list"><FaqList /></div>
+        </div>
+      </section>
       <section className="sec sec--tint">
         <div className="container">
           <header className="head" data-reveal><p className="eyebrow">Keep exploring</p><h2>Other courses you may like</h2></header>

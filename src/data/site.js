@@ -33,7 +33,6 @@ export const MENU = [
   { label: 'About', to: '/about-us', show: true },
   { label: 'Gallery', to: '/gallery', show: true },
   { label: 'Blog', to: '/blog', show: true },
-  { label: 'Contact', to: '/contactus', show: true },
 ];
 /** Switches and small texts that change often. Edited in Admin > Site settings. */
 export const OPTIONS = {
@@ -96,7 +95,8 @@ export const EVENT_PHOTOS = [
 export const REDIRECTS = {
   '/about': '/about-us',
   '/founder': '/dr-prakash-vishwakarma',
-  '/contact': '/contactus',
+  '/contact': '/enquire',
+  '/contactus': '/enquire',
   // Courses of the old list now live in the new five-course list.
   '/courses/android-phone-repair-course': '/courses/mobile-repair-course-android-and-iphone',
   '/courses/iphone-repair-course': '/courses/mobile-repair-course-android-and-iphone',

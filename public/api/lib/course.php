@@ -67,6 +67,27 @@ function image_url(string $folder, ?string $file): string
     return $file ? '/images/' . $folder . '/' . rawurlencode($file) : '';
 }
 
+/** The look choices for a course page banner. Only known values are kept; everything else falls back to the default. */
+function hero_style_clean($raw): array
+{
+    $in = is_array($raw) ? $raw : (json_decode((string)$raw, true) ?: []);
+    $pos = ['center', 'top', 'bottom', 'left', 'right'];
+    $pick = fn(string $k, array $ok, $def) => in_array($in[$k] ?? null, $ok, true) ? $in[$k] : $def;
+    $num = fn(string $k, int $lo, int $hi, int $def) => isset($in[$k]) && is_numeric($in[$k]) ? max($lo, min($hi, (int)$in[$k])) : $def;
+    return [
+        'bg_show' => !empty($in) && array_key_exists('bg_show', $in) ? (int)!empty($in['bg_show']) : 1,
+        'bg_opacity' => $num('bg_opacity', 0, 100, 16),
+        'bg_blur' => $num('bg_blur', 0, 20, 0),
+        'bg_position' => $pick('bg_position', $pos, 'center'),
+        'bg_theme' => $pick('bg_theme', ['navy', 'blue', 'teal', 'green', 'saffron', 'purple', 'black'], 'navy'),
+        'img_show' => !empty($in) && array_key_exists('img_show', $in) ? (int)!empty($in['img_show']) : 1,
+        'img_fit' => $pick('img_fit', ['cover', 'contain'], 'cover'),
+        'img_position' => $pick('img_position', $pos, 'center'),
+        'img_zoom' => $num('img_zoom', 100, 160, 100),
+        'img_frame' => $pick('img_frame', ['glass', 'plain', 'none'], 'glass'),
+        'img_ratio' => $pick('img_ratio', ['16/9', '3/2', '4/3', '1/1', '4/5'], '16/9'),
+    ];
+}
 /** Public shape of a course, used by the website. */
 function course_public(array $c): array
 {
@@ -88,6 +109,8 @@ function course_public(array $c): array
         'points'     => course_points($c, $benefits),
         'image'      => image_url('course', $c['logo']),
         'banner'     => image_url('course', $c['back_logo']),
+        'hero_image' => image_url('course', (string)($c['hero_image'] ?? '')),
+        'hero_style' => hero_style_clean($c['hero_style'] ?? ''),
         'youtube_id' => youtube_id($c['youtube_link']),
         'tags'       => course_tags($c),
         'updated_at' => $c['updated_at'],

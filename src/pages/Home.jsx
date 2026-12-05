@@ -308,10 +308,9 @@ export default function Home() {
             </ul>
             <p className="counsel__addr"><Icon name="pin" size={20} /> {SITE.address}</p>
             <div className="row-act">
-              <Link className="btn btn--blue" to="/contactus"><span>Explore Centers <Icon name="arrow" size={16} /></span></Link>
-              <Link className="btn btn--line" to="/contactus"><span>Book a Visit</span></Link>
+              <Link className="btn btn--blue" to="/enquire#visit"><span>Explore Centers <Icon name="arrow" size={16} /></span></Link>
+              <Link className="btn btn--line" to="/enquire#visit"><span>Book a Visit</span></Link>
             </div>
-            <img className="counsel__person" src={PHOTOS.homeCounsel} alt="" width="1026" height="1026" loading="lazy" />
           </div>
           <div className="panel" data-reveal>
             <h3>Request a Callback</h3>
@@ -329,7 +328,7 @@ export default function Home() {
             <h2>{HOME.faqTitle}</h2>
             <p className="muted">{HOME.faqLead}</p>
             <p className="trust"><Icon name="users" size={20} /> Trusted by more than {settings.students_trained} students</p>
-            <Link className="link-arrow" to="/contactus">Ask us something else <Icon name="arrow" size={16} /></Link>
+            <Link className="link-arrow" to="/enquire#visit">Ask us something else <Icon name="arrow" size={16} /></Link>
           </header>
           <div><FaqList /></div>
         </div>

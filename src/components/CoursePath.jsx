@@ -92,10 +92,10 @@ export function CompareTable({ courses }) {
           {courses.map((c) => (
             <tr key={c.slug}>
               <th scope="row"><Link to={`/courses/${c.slug}`}>{c.name}</Link></th>
-              <td>{c.level}</td>
-              <td>{c.duration}</td>
-              <td>{c.timing}</td>
-              <td><Link className="btn btn--line btn--sm" to={`/courses/${c.slug}`}><span>View course</span></Link></td>
+              <td data-label="Who it is for"><strong>{c.level}</strong></td>
+              <td data-label="Duration">{c.duration}</td>
+              <td data-label="Timing">{c.timing}</td>
+              <td><Link className="btn btn--line btn--sm" to={`/courses/${c.slug}`}><span>View course <Icon name="arrow" size={14} /></span></Link></td>
             </tr>
           ))}
         </tbody>

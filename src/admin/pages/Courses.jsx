@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { Field, ImagePick, Notice, RichText, fmt, useApi } from '../ui';
+import { FITS, FRAMES, HERO_DEFAULTS, POSITIONS, RATIOS, THEMES, heroCss, heroStyle } from '../../data/heroStyle';
 
 const UNITS = ['Days', 'Months', 'Years'];
 
@@ -38,43 +39,88 @@ export function Courses() {
   );
 }
 
-function CourseTrainers({ courseId }) {
-  const linked = useApi(`/admin/courses/${courseId}/trainers`, [courseId]);
-  const all = useApi('/admin/trainers');
-  const [pick, setPick] = useState('');
-  const [msg, setMsg] = useState(null);
-  const add = async () => {
-    if (!pick) return;
-    try { await api(`/admin/courses/${courseId}/trainers`, { method: 'POST', body: { instructor_id: Number(pick) } }); setPick(''); linked.reload(); } catch (x) { setMsg({ type: 'err', text: x.message }); }
-  };
-  const remove = async (id) => { try { await api(`/admin/course-trainers/${id}`, { method: 'DELETE' }); linked.reload(); } catch (x) { setMsg({ type: 'err', text: x.message }); } };
+/** Pictures and look of the course page banner, with a live preview. */
+function HeroPictures({ v, setV, files, setFiles, drop, setDrop }) {
+  const style = heroStyle(v.hero_style);
+  const setStyle = (k, val) => setV((o) => ({ ...o, hero_style: { ...heroStyle(o.hero_style), [k]: val } }));
+  const urls = useMemo(() => ({
+    logo: files.logo ? URL.createObjectURL(files.logo) : '',
+    back: files.back_logo ? URL.createObjectURL(files.back_logo) : '',
+    hero: files.hero_image ? URL.createObjectURL(files.hero_image) : '',
+  }), [files]);
+  useEffect(() => () => Object.values(urls).forEach((u) => u && URL.revokeObjectURL(u)), [urls]);
+  const bg = drop.back_logo ? '' : (urls.back || v.back_logo);
+  const inside = drop.hero_image ? (drop.logo ? '' : (urls.logo || v.logo)) : (urls.hero || v.hero_image || urls.logo || v.logo);
+  const css = heroCss(style);
+  const pick = (label, k, hint) => (
+    <div key={k}>
+      <ImagePick label={label} current={drop[k] ? '' : v[k]} hint={hint} error={null} onFile={(f) => { setFiles((x) => ({ ...x, [k]: f })); if (f) setDrop((d) => ({ ...d, [k]: false })); }} />
+      {v[k] && !files[k] && <label className="acheck"><input type="checkbox" checked={!!drop[k]} onChange={(e) => setDrop((d) => ({ ...d, [k]: e.target.checked }))} /> Remove this picture on save</label>}
+    </div>
+  );
+  const sel = (label, k, options, hint) => (
+    <Field key={k} label={label} hint={hint}><select value={style[k]} onChange={(e) => setStyle(k, e.target.value)}>{options.map(([val, text]) => <option key={val} value={val}>{text}</option>)}</select></Field>
+  );
+  const range = (label, k, min, max, unit, hint) => (
+    <Field key={k} label={`${label}: ${style[k]}${unit}`} hint={hint}><input type="range" min={min} max={max} value={style[k]} onChange={(e) => setStyle(k, Number(e.target.value))} /></Field>
+  );
   return (
-    <section className="acard">
-      <h2>Trainers for this course</h2>
-      <p className="muted small">Shown on the course page next to the founder. Only active trainers appear on the website.</p>
-      <Notice msg={msg} />
-      <ul className="alist">
-        {linked.data?.items.map((t) => <li key={t.id}>{t.name} <span className="muted small">({t.expertise})</span> <button className="abtn abtn--sm abtn--ghost" onClick={() => remove(t.id)}>Remove</button></li>)}
-        {linked.data?.items.length === 0 && <li className="muted">None linked.</li>}
-      </ul>
-      <div className="arow">
-        <select value={pick} onChange={(e) => setPick(e.target.value)}>
-          <option value="">Choose a trainer…</option>
-          {all.data?.items.map((t) => <option key={t.id} value={t.id}>{t.name}{t.status ? '' : ' (hidden)'}</option>)}
-        </select>
-        <button className="abtn" onClick={add} disabled={!pick}>Link trainer</button>
+    <div className="hpics">
+      <h2>Course page pictures and look</h2>
+      <p className="muted small">Choose the picture on the course card, the picture inside the page banner and the banner background separately. The preview shows your choices before you save.</p>
+      <div className="hpick">
+        <div className="hpick__controls">
+          <div className="arow arow--3">
+            {pick("1. Course card picture", "logo", "Shown on the Courses page and Home page cards.")}
+            {pick("2. Picture inside the banner", "hero_image", "The picture on the right of the course page title. Empty = uses the card picture.")}
+            {pick("3. Banner background", "back_logo", "Faint photo behind the course page title.")}
+          </div>
+          <h3 className="hpick__h">Banner background</h3>
+          <div className="arow">
+            <Field label="Colour"><select value={style.bg_theme} onChange={(e) => setStyle('bg_theme', e.target.value)}>{Object.entries(THEMES).map(([k, t]) => <option key={k} value={k}>{t.label}</option>)}</select></Field>
+            <Field label="Background photo"><select value={style.bg_show} onChange={(e) => setStyle('bg_show', Number(e.target.value))}><option value={1}>Show the photo</option><option value={0}>Colour only (hide photo)</option></select></Field>
+          </div>
+          <div className="arow arow--3">
+            {range("Photo strength", "bg_opacity", 0, 100, "%")}
+            {range("Photo blur", "bg_blur", 0, 20, "px")}
+            {sel("Photo position", "bg_position", POSITIONS)}
+          </div>
+          <h3 className="hpick__h">Picture inside the banner</h3>
+          <div className="arow">
+            <Field label="Show picture"><select value={style.img_show} onChange={(e) => setStyle('img_show', Number(e.target.value))}><option value={1}>Show</option><option value={0}>Hide</option></select></Field>
+            {sel("Frame", "img_frame", FRAMES)}
+          </div>
+          <div className="arow arow--3">
+            {sel("Shape", "img_ratio", RATIOS)}
+            {sel("Fit", "img_fit", FITS)}
+            {sel("Focus area", "img_position", POSITIONS, "Which part stays visible when cropped.")}
+          </div>
+          {range("Zoom", "img_zoom", 100, 160, "%")}
+          <div className="arow-btns"><button type="button" className="abtn abtn--sm abtn--ghost" onClick={() => setV((o) => ({ ...o, hero_style: { ...HERO_DEFAULTS } }))}>Reset look to default</button></div>
+        </div>
+        <div className="hpick__prev" style={css.section}>
+          {bg && style.bg_show ? <div className="hpick__bg" style={{ backgroundImage: `url(${bg})`, backgroundSize: 'cover', ...css.bg }} /> : null}
+          <div className="hpick__row">
+            <div className="hpick__txt"><b>{v.name || 'Course name'}</b><i /><i /><u /></div>
+            {style.img_show ? (
+              <figure className={`hpick__fig hpick__fig--${style.img_frame}`}>
+                <div className="hpick__clip">{inside ? <img src={inside} alt="" style={css.img} /> : <span>No picture</span>}</div>
+              </figure>
+            ) : null}
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
-
 export function CourseEdit() {
   const { id } = useParams();
   const isNew = !id;
   const navigate = useNavigate();
   const { data, error } = useApi(isNew ? '/admin/courses' : `/admin/courses/${id}`, [id]);
   const [v, setV] = useState(null);
-  const [files, setFiles] = useState({ logo: null, back_logo: null });
+  const [files, setFiles] = useState({ logo: null, back_logo: null, hero_image: null });
+  const [drop, setDrop] = useState({});
   const [errs, setErrs] = useState({});
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -94,9 +140,11 @@ export function CourseEdit() {
     try {
       const fields = ['name', 'subtitle', 'short_dec', 'category_id', 'description', 'duration', 'duration_type', 'youtube_link', 'timing', 'kind', 'course_level', 'cta_label', 'duration_label', 'card_points'];
       const form = Object.fromEntries(fields.map((k) => [k, v[k]]));
+      form.hero_style = JSON.stringify(heroStyle(v.hero_style));
+      ['logo', 'back_logo', 'hero_image'].forEach((k) => { if (drop[k]) form[`remove_${k}`] = 1; });
       const j = await api(isNew ? '/admin/courses' : `/admin/courses/${id}`, { method: 'POST', form: { ...form, ...files } });
       setMsg({ type: 'ok', text: 'Course saved.' });
-      setFiles({ logo: null, back_logo: null });
+      setFiles({ logo: null, back_logo: null, hero_image: null }); setDrop({});
       if (isNew) navigate(`/admin/courses/${j.course.id}`, { replace: true }); else setV(j.course);
     } catch (x) { setErrs(x.errors || {}); setMsg({ type: 'err', text: x.message }); } finally { setBusy(false); }
   };
@@ -132,10 +180,7 @@ export function CourseEdit() {
         <Field label="Class timing" error={errs.timing}><input value={v.timing} onChange={set('timing')} maxLength={160} placeholder="10:15 AM – 7:15 PM (Mon – Sat)" /></Field>
         <Field label="Three short points for the course card (one per line)" hint="For example: Android and iPhone in one course"><textarea rows={3} value={v.card_points} onChange={set('card_points')} maxLength={600} /></Field>
         <Field label="YouTube preview link" error={errs.youtube_link}><input value={v.youtube_link} onChange={set('youtube_link')} placeholder="https://youtu.be/..." /></Field>
-        <div className="arow">
-          <ImagePick label="Course card picture (optional)" current={v.logo} error={errs.logo} hint="Leave empty to use the built-in artwork. If you upload a picture, avoid text in it that can go out of date (fees, dates, timings)." onFile={(f) => setFiles((x) => ({ ...x, logo: f }))} />
-          <ImagePick label="Banner photo" current={v.back_logo} error={errs.back_logo} hint="Faint background behind the course page title." onFile={(f) => setFiles((x) => ({ ...x, back_logo: f }))} />
-        </div>
+        <HeroPictures v={v} setV={setV} files={files} setFiles={setFiles} drop={drop} setDrop={setDrop} />
         <Field label="Course description" error={errs.description} wide hint={'Keep a heading named "Benefits Of Our Training Course" followed by a bullet list. The website shows that list as ticks.'}>
           <RichText value={v.description} onChange={(html) => setV((o) => ({ ...o, description: html }))} minHeight={320} />
         </Field>
@@ -145,7 +190,6 @@ export function CourseEdit() {
           {!isNew && <button type="button" className="abtn abtn--danger" onClick={del}>Delete</button>}
         </div>
       </form>
-      {!isNew && <CourseTrainers courseId={id} />}
     </>
   );
 }

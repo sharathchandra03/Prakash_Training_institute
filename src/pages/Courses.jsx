@@ -35,7 +35,9 @@ export default function Courses() {
           <header className="head" data-reveal><p className="eyebrow">At a glance</p><h2>{COURSE_PAGE.compareTitle}</h2></header>
           <CompareTable courses={courses} />
           <div className="help" data-reveal>
-            <div>
+            <span className="help__orb help__orb--1" aria-hidden="true" />
+            <span className="help__orb help__orb--2" aria-hidden="true" />
+            <div className="help__copy">
               <h3>{COURSE_PAGE.helpTitle}</h3>
               <p>{COURSE_PAGE.helpText}</p>
             </div>

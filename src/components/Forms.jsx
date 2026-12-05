@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Icon from './Icon';
+import Select from './Select';
 import { LANGUAGES } from '../data/site';
 import { useData } from '../lib/data';
 import { api } from '../lib/api';
@@ -69,16 +70,9 @@ function Field({ id, label, error, required, children }) {
 
 function CourseSelect({ id, value, onChange, error, required }) {
   const { courses } = useData();
-  return (
-    <select id={id} name="course" value={value} onChange={onChange} required={required}
-      aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined}>
-      <option value="">Select a course</option>
-      {courses.map((c) => <option key={c.slug} value={c.name}>{c.name}</option>)}
-      <option value="Not sure yet">Not sure yet, need guidance</option>
-    </select>
-  );
+  const options = [{ value: '', label: 'Select a course' }, ...courses.map((c) => ({ value: c.name, label: c.name })), { value: 'Not sure yet', label: 'Not sure yet, need guidance' }];
+  return <Select id={id} name="course" value={value} onChange={onChange} options={options} placeholder="Select a course" error={error} required={required} describedBy={error ? `${id}-err` : undefined} />;
 }
-
 const Honeypot = () => (
   <div className="hp" aria-hidden="true">
     <label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
@@ -144,12 +138,15 @@ export function EnrolForm({ course = '', kind = '' }) {
           <input {...inputProps(`${uid}p`, 'phone', f, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', maxLength: 20 })} />
         </Field>
       </div>
-      <div className="form__row">
+      <div className="form__row form__row--3">
         <Field id={`${uid}e`} label="Email" error={f.errors.email}>
           <input {...inputProps(`${uid}e`, 'email', f, { type: 'email', autoComplete: 'email', maxLength: 120 })} />
         </Field>
         <Field id={`${uid}ci`} label="City" error={f.errors.city}>
           <input {...inputProps(`${uid}ci`, 'city', f, { type: 'text', autoComplete: 'address-level2', maxLength: 60 })} />
+        </Field>
+        <Field id={`${uid}l`} label="Class language">
+          <Select id={`${uid}l`} name="language" value={f.values.language} onChange={f.onChange} options={LANGUAGES.map((l) => ({ value: l, label: l }))} />
         </Field>
       </div>
       <div className="form__row">
@@ -157,14 +154,11 @@ export function EnrolForm({ course = '', kind = '' }) {
           <CourseSelect id={`${uid}c`} value={f.values.course} onChange={f.onChange} error={f.errors.course} required />
         </Field>
         <Field id={`${uid}b`} label="Preferred batch">
-          <select {...inputProps(`${uid}b`, 'batch', f)}>{BATCHES.map((b) => <option key={b}>{b}</option>)}</select>
+          <Select id={`${uid}b`} name="batch" value={f.values.batch} onChange={f.onChange} options={BATCHES.map((b) => ({ value: b, label: b }))} />
         </Field>
       </div>
-      <Field id={`${uid}l`} label="Preferred language of instruction">
-        <select {...inputProps(`${uid}l`, 'language', f)}>{LANGUAGES.map((l) => <option key={l}>{l}</option>)}</select>
-      </Field>
       <Field id={`${uid}m`} label={MSG[kind]?.label || 'Anything we should know?'}>
-        <textarea {...inputProps(`${uid}m`, 'message', f, { rows: MSG[kind] ? 5 : 3, maxLength: 1000, placeholder: MSG[kind]?.ph || 'Your experience level, questions, preferred start date...' })} />
+        <textarea {...inputProps(`${uid}m`, 'message', f, { rows: MSG[kind] ? 4 : 2, maxLength: 1000, placeholder: MSG[kind]?.ph || 'Your experience level, questions, preferred start date...' })} />
       </Field>
       <div className={`check${f.errors.consent ? ' has-error' : ''}`}>
         <input id={`${uid}k`} type="checkbox" name="consent" checked={f.values.consent} onChange={f.onChange} />

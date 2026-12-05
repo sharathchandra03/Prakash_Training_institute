@@ -50,11 +50,23 @@ export default function About() {
       </section>
 
       <section className="sec">
-        <div className="container stagger">
-          <div className="stagger__item" data-reveal><span className="stagger__k">The gap</span><p>{ABOUT.gap}</p></div>
-          <div className="stagger__item" data-reveal><span className="stagger__k">The answer</span><p>{ABOUT.answer}</p></div>
-          <div className="stagger__item" data-reveal><span className="stagger__k">The vision</span><p>{ABOUT.vision}</p></div>
+        <div className="container">
+          <header className="head head--center" data-reveal>
+            <p className="eyebrow">Our story</p>
+            <h2>Why we started, and where we are going</h2>
+          </header>
         </div>
+        <ol className="container stagger">
+          {[['The gap', ABOUT.gap, 'Problem'], ['The answer', ABOUT.answer, 'Solution'], ['The vision', ABOUT.vision, 'Future']].map(([k, text, tag], i) => (
+            <li className={`stagger__item stagger__item--${i + 1}`} key={k} data-reveal>
+              <span className="stagger__node" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div className="stagger__card">
+                <div className="stagger__top"><span className="stagger__k">{k}</span><span className="stagger__tag">{tag}</span></div>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
         <div className="container">
           <blockquote className="pull" data-reveal>
             As Prakash often says, “{ABOUT.quote}”

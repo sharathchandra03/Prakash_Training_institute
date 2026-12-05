@@ -66,6 +66,7 @@ function course_admin(array $c): array
         'timing' => $c['timing'], 'status' => (int)$c['status'],
         'kind' => (string)($c['kind'] ?? ''), 'course_level' => (string)($c['course_level'] ?? ''), 'cta_label' => (string)($c['cta_label'] ?? ''),
         'duration_label' => (string)($c['duration_label'] ?? ''), 'card_points' => (string)($c['card_points'] ?? ''),
+        'hero_image' => image_url('course', (string)($c['hero_image'] ?? '')), 'hero_style' => hero_style_clean($c['hero_style'] ?? ''),
         'slug' => slugify($c['name']), 'updated_at' => $c['updated_at'],
     ];
 }
@@ -110,9 +111,12 @@ function save_course(?array $existing): array
 
     $logo = save_upload('logo', 'course', ['image'], 5);
     $back = save_upload('back_logo', 'course', ['image'], 5);
+    $hero = save_upload('hero_image', 'course', ['image'], 5);
+    $dropLogo = !empty(body()['remove_logo']); $dropBack = !empty(body()['remove_back_logo']); $dropHero = !empty(body()['remove_hero_image']);
+    $style = json_encode(hero_style_clean(body()['hero_style'] ?? ''));
     if ($existing) {
         q('UPDATE tbl_course SET name=?, subtitle=?, short_dec=?, category_id=?, description=?, logo=?, back_logo=?, duration=?, duration_type=?, youtube_link=?, timing=?, kind=?, course_level=?, cta_label=?, duration_label=?, card_points=?, updated_at=? WHERE _id=?',
-            [$d['name'], $d['subtitle'], $d['short_dec'], $d['category_id'], $d['description'], $logo ?? $existing['logo'], $back ?? $existing['back_logo'],
+            [$d['name'], $d['subtitle'], $d['short_dec'], $d['category_id'], $d['description'], $logo ?? ($dropLogo ? '' : $existing['logo']), $back ?? ($dropBack ? '' : $existing['back_logo']),
              $d['duration'], $d['duration_type'], $d['youtube_link'], $d['timing'], $d['kind'], $d['course_level'], $d['cta_label'], $d['duration_label'], $d['card_points'], now(), $existing['_id']]);
         $id = (int)$existing['_id'];
     } else {
@@ -121,6 +125,7 @@ function save_course(?array $existing): array
             [$d['name'], $d['subtitle'], $d['short_dec'], $d['category_id'], $d['description'], $logo ?? '', $back ?? '', $d['duration'], $d['duration_type'], $d['youtube_link'], $d['timing'], now(), now(), $d['kind'], $d['course_level'], $d['cta_label'], $d['duration_label'], $d['card_points']]);
         $id = (int)db()->lastInsertId();
     }
+    q('UPDATE tbl_course SET hero_image=?, hero_style=? WHERE _id=?', [$hero ?? ($dropHero ? '' : (string)($existing['hero_image'] ?? '')), $style, $id]);
     return course_admin(one('SELECT * FROM tbl_course WHERE _id = ?', [$id]));
 }
 

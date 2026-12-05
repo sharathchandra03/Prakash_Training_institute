@@ -12,7 +12,7 @@ export default function NotFound() {
         <div className="row-act row-act--center">
           <Link className="btn btn--blue" to="/"><span>Home</span></Link>
           <Link className="btn btn--line" to="/courses"><span>Courses</span></Link>
-          <Link className="btn btn--line" to="/contactus"><span>Contact</span></Link>
+          <Link className="btn btn--line" to="/enquire"><span>Enrol now</span></Link>
         </div>
       </div>
     </section>

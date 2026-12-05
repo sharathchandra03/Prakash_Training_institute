@@ -195,3 +195,23 @@
 .crow--menu { grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; }
 .crow--menu input[type=text], .crow--menu input:not([type]) { font: inherit; padding: .5em .7em; border: 1.5px solid #cdd7e5; border-radius: 9px; }
 .acourse__ph { aspect-ratio: 16 / 9; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(150deg, #06142e, #0f3470); color: #9fb4d8; font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+/* course page pictures */
+.hpics { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--a-line); border-radius: 12px; background: #fafcff; }
+.hpics h2 { margin: 0; font-size: 1.1rem; }
+.hpick { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.hpick__controls { display: grid; gap: 14px; }
+.hpick__h { margin: 6px 0 0; font-size: .95rem; padding-top: 12px; border-top: 1px dashed var(--a-line); }
+.hpick__prev { position: sticky; top: 16px; overflow: hidden; border-radius: 12px; padding: 20px 16px; min-height: 180px; }
+.hpick__bg { position: absolute; inset: 0; }
+.hpick__row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+.hpick__txt { display: grid; gap: 8px; color: #fff; font-size: .9rem; }
+.hpick__txt i, .hpick__txt u { display: block; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, .35); text-decoration: none; }
+.hpick__txt u { width: 50%; background: #ff9933; }
+.hpick__fig { margin: 0; padding: 5px; border-radius: 10px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .2); }
+.hpick__fig--plain { background: #fff; padding: 3px; }
+.hpick__fig--none { padding: 0; background: none; border: 0; }
+.hpick__clip { overflow: hidden; border-radius: 7px; background: rgba(255, 255, 255, .08); }
+.hpick__clip img { display: block; width: 100%; max-width: none; max-height: none; border: 0; border-radius: 0; background: none; }
+.hpick__clip span { display: block; padding: 18px 6px; color: #9fb4d8; font-size: .75rem; text-align: center; }
+.acheck { display: flex; gap: 6px; align-items: center; font-size: .82rem; margin-top: 6px; }
+@media (max-width: 1000px) { .hpick { grid-template-columns: 1fr; } .hpick__prev { position: relative; top: 0; } }

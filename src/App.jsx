@@ -12,7 +12,6 @@ import Course from './pages/Course';
 import About from './pages/About';
 import Founder from './pages/Founder';
 import GalleryPage from './pages/GalleryPage';
-import Contact from './pages/Contact';
 import Enquire from './pages/Enquire';
 import NotFound from './pages/NotFound';
 import { Legal, Thanks } from './pages/Misc';
@@ -59,7 +58,7 @@ function PublicSite() {
           <Route path="/about-us" element={<About />} />
           <Route path="/dr-prakash-vishwakarma" element={<Founder />} />
           <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/contactus" element={<Contact />} />
+          <Route path="/contactus" element={<Navigate to="/enquire" replace />} />
           <Route path="/enquire" element={<Enquire />} />
           <Route path="/thank-you" element={<Thanks />} />
           <Route path="/terms-conditions" element={<Legal />} />

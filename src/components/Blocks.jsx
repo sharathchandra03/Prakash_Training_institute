@@ -124,11 +124,18 @@ export function Gallery({ images, className = '' }) {
   return (
     <>
       <div className={`gallery ${className}`}>
-        {images.map((src, i) => (
-          <button type="button" key={src} className="gallery__item" onClick={() => setIdx(i)} aria-label={`Open photo ${i + 1}`} data-reveal>
-            <img src={src} alt={`Prakash Cellular Service training center photo ${i + 1}`} width="400" height="300" loading="lazy" />
-          </button>
-        ))}
+        {Array.from({ length: Math.ceil(images.length / 10) }, (_, b) => {
+          const part = images.slice(b * 10, b * 10 + 10);
+          return (
+            <div key={b} className={`gallery__block${part.length < 10 ? ' gallery__block--part' : ''}`}>
+              {part.map((src, j) => (
+                <button type="button" key={src} className="gallery__item" onClick={() => setIdx(b * 10 + j)} aria-label={`Open photo ${b * 10 + j + 1}`} style={{ '--bg': `url(${src})` }} data-reveal>
+                  <img onLoad={(e) => { const im = e.currentTarget; if (im.naturalHeight > im.naturalWidth) im.parentElement.setAttribute('data-portrait', ''); }} src={src} alt={`Prakash Cellular Service training center photo ${b * 10 + j + 1}`} width="400" height="300" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          );
+        })}
       </div>
       {open && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={(e) => e.target === e.currentTarget && setIdx(-1)}>

@@ -38,7 +38,7 @@ function current_origin(): string
 
 route('GET', '/sitemap.xml', function () {
     $base = current_origin();
-    $paths = ['', 'courses', 'about-us', 'dr-prakash-vishwakarma', 'gallery', 'blog', 'contactus', 'enquire', 'terms-conditions', 'privacy-policy', 'cookie-policy'];
+    $paths = ['', 'courses', 'about-us', 'dr-prakash-vishwakarma', 'gallery', 'blog', 'enquire', 'terms-conditions', 'privacy-policy', 'cookie-policy'];
     $lastmod = [];
     try {
         foreach (all('SELECT slug, updated_at FROM pcs_posts WHERE status = 1 AND published_at <= ? ORDER BY id', [now()]) as $b) {

@@ -1,4 +1,4 @@
-import { SITE } from '../data/site';
+import { OPTIONS, SITE } from '../data/site';
 
 const LABELS = { callback: 'Call-back request', enrol: 'Enrolment request', contact: 'Contact message' };
 const FIELD_LABELS = {
@@ -14,4 +14,4 @@ export function buildMessage(type, data) {
 }
 
 export const whatsappUrl = (type, data) =>
-  `https://wa.me/${SITE.phones[0].wa}?text=${encodeURIComponent(buildMessage(type, data))}`;
+  `https://wa.me/${OPTIONS.whatsapp.number || SITE.phones[0].wa}?text=${encodeURIComponent(buildMessage(type, data))}`;

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
 import { FieldBoard } from './Pcb';
-import { SITE, waLink } from '../data/site';
+import { OPTIONS, SITE, waLink } from '../data/site';
 import { useContactEmail, useData } from '../lib/data';
 import { CONTACT } from '../data/content';
 
@@ -14,11 +14,11 @@ export default function Footer() {
         <FieldBoard />
         <div className="container ftr__grid">
           <div className="ftr__about">
-            <img className="ftr__logo" src="/static/brand/logo.png" alt={SITE.shortName} width="240" height="60" loading="lazy" />
+            <img className="ftr__logo" src={OPTIONS.logo} alt={SITE.shortName} width="240" height="60" loading="lazy" />
             <p>{CONTACT.footerAbout}</p>
             <p className="ftr__tag">{SITE.tagline}</p>
             <div className="social">
-              {Object.entries(SITE.social).map(([name, href]) => (
+              {Object.entries(SITE.social).filter(([, href]) => href && href.trim()).map(([name, href]) => (
                 <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name[0].toUpperCase() + name.slice(1)}><Icon name={name} /></a>
               ))}
             </div>
@@ -44,11 +44,11 @@ export default function Footer() {
             <p>
               {SITE.phones.map((p) => <span key={p.tel}><a href={`tel:${p.tel}`}>{p.label}</a><br /></span>)}
               <a href={`mailto:${email}`}>{email}</a><br />
-              <a href="https://maps.google.com/?q=Prakash+Cellular+Service+Training+Center+Indiranagar+Bengaluru" target="_blank" rel="noopener noreferrer">Location on Map</a>
+              <a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Location on Map</a>
             </p>
           </div>
         </div>
-        <div className="ftr__word" aria-hidden="true">PRAKASH</div>
+        <div className="ftr__word" aria-hidden="true">{SITE.footerWord}</div>
         <div className="container ftr__bar">
           <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
           <span>
@@ -58,7 +58,7 @@ export default function Footer() {
           </span>
         </div>
       </footer>
-      <a className="wa-float" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={28} /></a>
+      {OPTIONS.whatsapp.show && <a className="wa-float" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={28} /></a>}
     </>
   );
 }

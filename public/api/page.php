@@ -11,6 +11,17 @@ $index = @file_get_contents(dirname(__DIR__) . '/index.html');
 if ($index === false) { http_response_code(500); exit('Website files are missing (index.html).'); }
 $seo = json_decode((string)@file_get_contents(__DIR__ . '/seo.json'), true) ?: ['pages' => [], 'noindexPrefixes' => [], 'redirects' => []];
 
+// Page titles, descriptions, share picture and icon edited in Admin > Site settings win over seo.json.
+$custom = [];
+try {
+    require_once __DIR__ . '/lib/bootstrap.php';
+    foreach (all("SELECT k, v FROM pcs_content WHERE k IN ('SEO_EDIT', 'OPTIONS')") as $row) $custom[$row['k']] = json_decode((string)$row['v'], true) ?: [];
+} catch (Throwable $e) { /* not set up yet: use the built-in values */ }
+foreach (($custom['SEO_EDIT']['pages'] ?? []) as $k => $p) {
+    if (!is_array($p) || !isset($seo['pages'][$k])) continue;
+    foreach (['title', 'description'] as $f) if (isset($p[$f]) && is_string($p[$f])) $seo['pages'][$k][$f] = $p[$f];
+}
+if (!empty($custom['SEO_EDIT']['ogImage']) && is_string($custom['SEO_EDIT']['ogImage']) && preg_match('#^/#', $custom['SEO_EDIT']['ogImage'])) $seo['ogImage'] = $custom['SEO_EDIT']['ogImage'];
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 $host = strtolower(preg_replace('/[^a-z0-9.\-:]/i', '', (string)($_SERVER['HTTP_HOST'] ?? 'localhost')));
 $origin = ($https ? 'https://' : 'http://') . $host;
@@ -147,6 +158,10 @@ if ($schemas && !$noindex) {
 }
 $head = implode("\n    ", array_filter($tags));
 $html = preg_replace('#<!--seo:start-->.*?<!--seo:end-->#s', $head, $index, 1) ?? $index;
+$icon = $custom['OPTIONS']['favicon'] ?? '';
+if (is_string($icon) && preg_match('#^(/[\w./%-]+|https://[^\s"<>]+)$#', $icon)) {
+    $html = preg_replace('#<link rel="icon" href="[^"]*" />#', '<link rel="icon" href="' . $e($icon) . '" />', $html, 1) ?? $html;
+}
 
 http_response_code($status);
 header('Content-Type: text/html; charset=utf-8');

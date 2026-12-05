@@ -2,7 +2,7 @@ import Icon from '../components/Icon';
 import { PageHero } from '../components/Blocks';
 import { ContactForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
-import { SITE, waLink } from '../data/site';
+import { OPTIONS, SITE, waLink } from '../data/site';
 import { useContactEmail } from '../lib/data';
 
 export default function Contact() {
@@ -15,16 +15,18 @@ export default function Contact() {
         <div className="container contact">
           <div className="contact__cards">
             <a className="ccard-mini spot" href={`tel:${SITE.phones[0].tel}`} data-reveal>
-              <Icon name="phone" size={26} /><span><small>Contact Number</small><strong>{SITE.phones[0].label}</strong><strong>{SITE.phones[1].label}</strong></span>
+              <Icon name="phone" size={26} /><span><small>Contact Number</small>{SITE.phones.map((p) => <strong key={p.tel}>{p.label}</strong>)}</span>
             </a>
-            <a className="ccard-mini spot" href={waLink()} target="_blank" rel="noopener noreferrer" data-reveal>
-              <Icon name="whatsapp" size={26} /><span><small>WhatsApp</small><strong>Chat with us</strong></span>
-            </a>
+            {OPTIONS.whatsapp.show && (
+              <a className="ccard-mini spot" href={waLink()} target="_blank" rel="noopener noreferrer" data-reveal>
+                <Icon name="whatsapp" size={26} /><span><small>WhatsApp</small><strong>Chat with us</strong></span>
+              </a>
+            )}
             <a className="ccard-mini spot" href={`mailto:${email}`} data-reveal>
               <Icon name="mail" size={26} /><span><small>Email</small><strong className="break">{email}</strong></span>
             </a>
             <div className="ccard-mini" data-reveal>
-              <Icon name="clock" size={26} /><span><small>Class timings</small><strong>Mon – Sat, 10:15 AM – 7:15 PM</strong><span>Weekend: Sat – Sun, 11:15 AM – 6:15 PM</span></span>
+              <Icon name="clock" size={26} /><span><small>Class timings</small>{SITE.classTimings.map((t, i) => (i === 0 ? <strong key={t}>{t}</strong> : <span key={t}>{t}</span>))}</span>
             </div>
             <div className="ccard-mini ccard-mini--wide" data-reveal>
               <Icon name="pin" size={26} /><span><small>Our Address</small><span>{SITE.address}</span></span>

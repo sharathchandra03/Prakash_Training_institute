@@ -9,7 +9,6 @@ import { Notice } from '../ui';
 const SECTIONS = [
   { key: 'PHOTOS', title: 'Pictures on the pages', help: 'The pictures on the Home, About and Founder pages.' },
   { key: 'HOME', title: 'Home page text', help: 'Banner heading and owner name, section headings, "What gives us an edge", call-to-action.' },
-  { key: 'SITE', title: 'Phone, address, email and social links', help: 'Shown in the header, footer and contact page.' },
   { key: 'ABOUT', title: 'About us page', help: 'Our story, the founder section, mission and values.' },
   { key: 'FOUNDER', title: 'Founder page', help: 'Text on the Dr Prakash Vishwakarma page.' },
   { key: 'FOUNDER_TRAINER', title: 'Founder card in "Our trainers"', help: 'Name, role and photo of the founder in the trainers list.' },
@@ -154,7 +153,7 @@ export function ContentList() {
   return (
     <>
       <h1>Website content</h1>
-      <p className="muted">Choose what you want to change. Changes appear on the website as soon as you press <strong>Save changes</strong>. Courses, trainers, policy pages and numbers have their own menu items.</p>
+      <p className="muted">Choose what you want to change. Changes appear on the website as soon as you press <strong>Save changes</strong>. Phone numbers, address, social links, logo, menu and Google texts are in <strong>Site settings</strong>. Courses, trainers and policy pages have their own menu items.</p>
       <div className="csections">
         {SECTIONS.map((s) => (
           <Link key={s.key} to={`/admin/content/${s.key}`} className="acard csection">

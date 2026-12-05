@@ -323,13 +323,13 @@ route('GET', '/admin/settings', function () {
 });
 route('POST', '/admin/settings', function () {
     require_admin();
-    $allowed = ['students_trained' => 20, 'founded_year' => 4, 'google_reviews_url' => 400, 'contact_email' => 160, 'ga_id' => 20];
+    $allowed = ['students_trained' => 20, 'founded_year' => 4, 'google_reviews_url' => 400, 'contact_email' => 160, 'ga_id' => 20, 'notify_email' => 160];
     foreach ($allowed as $k => $max) {
         if (!array_key_exists($k, body())) continue;
         $v = str_in($k, $max);
         if ($k === 'google_reviews_url' && $v !== '' && !preg_match('#^https://#', $v)) fail(422, 'The Google link must start with https://', [$k => 'Invalid link']);
         if ($k === 'founded_year' && !preg_match('/^(19|20)\d{2}$/', $v)) fail(422, 'Enter a year like 2000.', [$k => 'Invalid year']);
-        if ($k === 'contact_email' && $v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) fail(422, 'Enter a valid email address.', [$k => 'Invalid email']);
+        if (in_array($k, ['contact_email', 'notify_email'], true) && $v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) fail(422, 'Enter a valid email address.', [$k => 'Invalid email']);
         if ($k === 'ga_id' && $v !== '' && !preg_match('/^G-[A-Z0-9]{4,16}$/', $v)) fail(422, 'A Google Analytics ID looks like G-XXXXXXXXXX.', [$k => 'Invalid ID']);
         q('REPLACE INTO pcs_settings (k, v, updated_at) VALUES (?,?,?)', [$k, $v, now()]);
     }

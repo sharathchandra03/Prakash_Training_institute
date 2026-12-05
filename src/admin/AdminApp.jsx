@@ -9,13 +9,15 @@ import { ContentEdit, ContentList } from './pages/Content';
 import { PostEdit, Posts } from './pages/Posts';
 import { Media } from './media';
 import { Enquiries, Messages } from './pages/Inbox';
-import { Pages, Password, Settings } from './pages/Settings';
+import { Pages, Password } from './pages/Settings';
+import { Settings } from './pages/SiteSettings';
+import { OPTIONS } from '../data/site';
 import './admin.css';
 
 const NAV = [
   ['Dashboard', '/admin', true], ['Blog articles', '/admin/posts'], ['Website content', '/admin/content'], ['Pictures', '/admin/media'],
   ['Courses', '/admin/courses'], ['Trainers', '/admin/trainers'], ['Enquiries', '/admin/enquiries'], ['Messages', '/admin/messages'],
-  ['Policy pages', '/admin/pages'], ['Settings', '/admin/settings'],
+  ['Policy pages', '/admin/pages'], ['Site settings', '/admin/settings'],
 ];
 
 function Login({ onLogin }) {
@@ -30,7 +32,7 @@ function Login({ onLogin }) {
   return (
     <div className="alogin">
       <form className="acard alogin__card" onSubmit={submit}>
-        <img src="/static/brand/logo.png" alt="Prakash Cellular Service" width="220" height="55" />
+        <img src={OPTIONS.logo} alt="Prakash Cellular Service" width="220" height="55" />
         <h1>Admin login</h1>
         <Notice msg={msg} />
         <Field label="Email"><input type="email" autoComplete="username" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} required autoFocus /></Field>
@@ -65,7 +67,7 @@ export default function AdminApp() {
   return (
     <div className={`adm${open ? ' adm--nav' : ''}`}>
       <aside className="aside">
-        <Link to="/admin" className="aside__brand"><img src="/static/brand/logo.png" alt="Prakash Cellular Service" width="184" height="46" /></Link>
+        <Link to="/admin" className="aside__brand"><img src={OPTIONS.logo} alt="Prakash Cellular Service" width="184" height="46" /></Link>
         <nav onClick={() => setOpen(false)}>
           {NAV.map(([l, to, end]) => <NavLink key={to} to={to} end={end}>{l}</NavLink>)}
         </nav>

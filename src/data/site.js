@@ -1,3 +1,4 @@
+import SEO_FILE from './seo.json';
 export const SITE = {
   name: 'Prakash Cellular Service – Training Center',
   shortName: 'Prakash Cellular Service',
@@ -5,6 +6,9 @@ export const SITE = {
   // The site works on any domain: links and canonical URLs use the address it is opened on.
   get url() { return typeof window !== 'undefined' ? window.location.origin : ''; },
   shortAddress: 'Indiranagar, Bengaluru',
+  mapLink: 'https://maps.google.com/?q=Prakash+Cellular+Service+Training+Center+Indiranagar+Bengaluru',
+  classTimings: ['Mon – Sat, 10:15 AM – 7:15 PM', 'Weekend: Sat – Sun, 11:15 AM – 6:15 PM'],
+  footerWord: 'PRAKASH',
   email: 'contact@prakashcellularservice.com', // default; change in Admin > Settings > Public contact email
   address:
     '35, 3rd Floor, Near Pillar No. 87, Chinmaya Mission Hospital Road, Stage 2, Eshwara Layout, Indiranagar, Bengaluru, Karnataka 560008',
@@ -18,17 +22,30 @@ export const SITE = {
     facebook: 'https://www.facebook.com/prakashcellularservice/',
     instagram: 'https://www.instagram.com/prakash_cellular_service/?hl=en',
     youtube: 'https://www.youtube.com/channel/UC2JMYBnLK5LYH-BeTFlFdMA',
+    linkedin: '',
+    x: '',
   },
 };
 
-export const NAV = [
-  ['Home', '/'],
-  ['Courses', '/courses'],
-  ['About', '/about-us'],
-  ['Gallery', '/gallery'],
-  ['Blog', '/blog'],
-  ['Contact', '/contactus'],
+/** Header menu. The owner can rename or hide items in Admin > Site settings. */
+export const MENU = [
+  { label: 'Home', to: '/', show: true },
+  { label: 'Courses', to: '/courses', show: true },
+  { label: 'About', to: '/about-us', show: true },
+  { label: 'Gallery', to: '/gallery', show: true },
+  { label: 'Blog', to: '/blog', show: true },
+  { label: 'Contact', to: '/contactus', show: true },
 ];
+/** Switches and small texts that change often. Edited in Admin > Site settings. */
+export const OPTIONS = {
+  logo: '/static/brand/logo.png',
+  favicon: '/static/brand/logo.png',
+  showTopBar: true,
+  announcement: { show: false, text: 'Admissions open for the next batch. Call us to reserve your seat.', link: '/enquire', linkLabel: 'Enrol now' },
+  whatsapp: { show: true, number: '', message: 'Hi, I would like to know more about your training courses.' },
+};
+/** Google title, description and share picture of each page (Admin > Site settings > Google search). */
+export const SEO_EDIT = { ogImage: SEO_FILE.ogImage, pages: Object.fromEntries(Object.entries(SEO_FILE.pages).map(([k, v]) => [k, { title: v.title, description: v.description }])) };
 
 export const FILTERS = {
   all: 'All courses',
@@ -110,7 +127,7 @@ export const HERO_SLIDES = [
 ];
 export const GALLERY = Array.from({ length: 20 }, (_, i) => `/static/gallery/g${i + 1}.png`);
 
-export const waLink = (text = 'Hi, I would like to know more about your training courses.') =>
-  `https://wa.me/${SITE.phones[0].wa}?text=${encodeURIComponent(text)}`;
+export const waLink = (text = OPTIONS.whatsapp.message) =>
+  `https://wa.me/${OPTIONS.whatsapp.number || SITE.phones[0]?.wa || ''}?text=${encodeURIComponent(text)}`;
 
 export const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN');

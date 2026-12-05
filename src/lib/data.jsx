@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api, setCsrf } from './api';
 import snapshot from '../data/courses.json';
-import { SITE } from '../data/site';
+import { OPTIONS, SITE } from '../data/site';
 import { applyOverrides } from '../data/overrides';
 
 const SITE_EMAIL = SITE.email;
@@ -28,6 +28,7 @@ export function DataProvider({ children }) {
       const j = await api('/bootstrap');
       setCsrf(j.csrf);
       applyOverrides(j.content || {});
+      setFavicon();
       setData({ ...FALLBACK, ...j, settings: { ...FALLBACK.settings, ...j.settings }, live: true });
       loadAnalytics(j.settings?.ga_id);
     } catch {
@@ -56,6 +57,14 @@ export const useData = () => useContext(DataCtx);
 /** Public contact email: Admin > Settings, falling back to the default in site.js. */
 export const useContactEmail = () => useContext(DataCtx).settings.contact_email || SITE_EMAIL;
 
+/** Uses the favicon chosen in Admin > Site settings. */
+function setFavicon() {
+  const href = OPTIONS.favicon;
+  if (!href) return;
+  let link = document.head.querySelector('link[rel="icon"]');
+  if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+  link.href = href;
+}
 /** Loads Google Analytics only when an ID is set in Admin > Settings. */
 function loadAnalytics(id) {
   if (!id || window.__gaLoaded) return;

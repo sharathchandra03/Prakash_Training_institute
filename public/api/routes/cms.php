@@ -7,7 +7,7 @@ declare(strict_types=1);
  * - Media: pictures uploaded in the admin, stored in /images/media.
  * - Blog: posts written in the admin editor (HTML is cleaned by clean_blog_html before saving).
  */
-const CONTENT_KEYS = ['HOME', 'ABOUT', 'FOUNDER', 'CONTACT', 'COURSE_PAGE', 'FOUNDER_TRAINER', 'SITE', 'PHOTOS',
+const CONTENT_KEYS = ['HOME', 'ABOUT', 'FOUNDER', 'CONTACT', 'COURSE_PAGE', 'FOUNDER_TRAINER', 'SITE', 'PHOTOS', 'OPTIONS', 'MENU', 'SEO_EDIT',
     'INTERESTS', 'HERO_SLIDES', 'WHY', 'FAQS', 'REVIEWS', 'EVENT_PHOTOS', 'LANGUAGES', 'JOURNEY', 'GALLERY'];
 /** All saved content sections, for the public website. Empty if the tables are not created yet. */
 function content_overrides(): array

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import SEO from '../data/seo.json';
+import { SEO_EDIT } from '../data/site';
 
 /**
  * Keeps the title, description, canonical URL and robots tag right while visitors move between pages.
@@ -7,7 +8,7 @@ import SEO from '../data/seo.json';
  * so search engines and link previews get them without running JavaScript.
  */
 export default function useSeo({ title, description, path = '', noindex = false }) {
-  const page = SEO.pages[path] || {};
+  const page = SEO_EDIT.pages[path] || SEO.pages[path] || {};
   const t = title ?? page.title ?? '';
   const d = description ?? page.description ?? '';
   useEffect(() => {

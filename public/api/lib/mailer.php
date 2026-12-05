@@ -97,6 +97,10 @@ function smtp_send(string $from, string $to, string $subject, array $headers, st
 function notify_institute(string $subject, array $fields): void
 {
     $to = (string)cfg('mail.notify_to', '');
+    try {
+        $custom = setting('notify_email', '');   // set in Admin > Site settings
+        if ($custom !== '' && filter_var($custom, FILTER_VALIDATE_EMAIL)) $to = $custom;
+    } catch (Throwable) { /* settings table not ready: keep the configured address */ }
     if ($to === '') return;
     $lines = [];
     foreach ($fields as $k => $v) if ($v !== '' && $v !== null) $lines[] = "$k: $v";

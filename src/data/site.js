@@ -4,6 +4,7 @@ export const SITE = {
   tagline: 'Taking Nation towards Atmanirbhar Bharat',
   // The site works on any domain: links and canonical URLs use the address it is opened on.
   get url() { return typeof window !== 'undefined' ? window.location.origin : ''; },
+  shortAddress: 'Indiranagar, Bengaluru',
   email: 'contact@prakashcellularservice.com', // default; change in Admin > Settings > Public contact email
   address:
     '35, 3rd Floor, Near Pillar No. 87, Chinmaya Mission Hospital Road, Stage 2, Eshwara Layout, Indiranagar, Bengaluru, Karnataka 560008',
@@ -101,10 +102,10 @@ export const JOURNEY = [
  */
 export const HERO_SLIDES = [
   { src: '/static/people/drimage.png', focus: '57% 22%', title: 'Dr Prakash Vishwakarma', text: 'Founder & CEO · Training since 2000' },
-  { src: '/static/gallery/g12.png', focus: '7% 40%', title: 'Teaching on stage', text: 'Live sessions with students and guests' },
-  { src: '/static/gallery/g15.png', focus: '67% 40%', title: 'Hands-on workshops', text: 'Learn on real devices' },
+  { src: '/static/gallery/g12.png', focus: '0% 40%', title: 'Teaching on stage', text: 'Live sessions with students and guests' },
+  { src: '/static/gallery/g15.png', focus: '70% 40%', title: 'Hands-on workshops', text: 'Learn on real devices' },
   { src: '/static/gallery/g2.png', focus: '50% 50%', title: 'Our repair lab', text: 'A soldering and test station for every student' },
-  { src: '/static/people/drimage3.png', focus: '61% 40%', title: 'Celebrating success', text: 'Awards and milestones at our center' },
+  { src: '/static/people/drimage3.png', focus: '63% 40%', title: 'Celebrating success', text: 'Awards and milestones at our center' },
   { src: '/static/gallery/g7.png', focus: '50% 50%', title: 'Seminars at our center', text: 'A full hall of students and trainers' },
 ];
 export const GALLERY = Array.from({ length: 20 }, (_, i) => `/static/gallery/g${i + 1}.png`);

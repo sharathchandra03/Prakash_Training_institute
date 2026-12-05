@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
-import { ChipBadge, HeroBoard, FieldBoard } from '../components/Pcb';
+import { HeroBoard, FieldBoard } from '../components/Pcb';
 import { CourseCard, CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
@@ -17,7 +17,7 @@ function Highlighted({ text, mark }) {
 }
 const HERO_DELAY = 3000;
 /** The arched photo frame in the banner. Pictures change every 3 seconds (not when "reduce motion" is on). */
-function HeroPhotos({ slides, years }) {
+function HeroPhotos({ slides }) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -36,27 +36,33 @@ function HeroPhotos({ slides, years }) {
   }, [i, n, hold, reduced]);
   if (!n) return null;
   const cur = slides[i % n];
+  const pad = (x) => String(x).padStart(2, '0');
   return (
-    <figure className="owner" aria-roledescription="carousel" aria-label="Photos of our founder and our center"
+    <figure className="die" aria-roledescription="carousel" aria-label="Photos of our founder and our center"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-      <div className="owner__frame">
-        {slides.map((s, k) => (
-          <img key={s.src + k} className={k === i ? 'is-on' : ''} src={s.src} alt={k === i ? `${s.title}. ${s.text}` : ''} aria-hidden={k !== i}
-            style={{ objectPosition: s.focus || '50% 30%' }} width="1000" height="667" loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : undefined} />
-        ))}
-        <span className="owner__tint" aria-hidden="true" />
-        <figcaption className="owner__plate" aria-live="off">
+      <span className="die__pins die__pins--t" aria-hidden="true" /><span className="die__pins die__pins--b" aria-hidden="true" />
+      <span className="die__pins die__pins--l" aria-hidden="true" /><span className="die__pins die__pins--r" aria-hidden="true" />
+      <div className="die__body">
+        <span className="die__pin1" aria-hidden="true" />
+        <div className="die__photo">
+          {slides.map((s, k) => (
+            <img key={s.src + k} className={k === i ? 'is-on' : ''} src={s.src} alt={k === i ? `${s.title}. ${s.text}` : ''} aria-hidden={k !== i}
+              style={{ objectPosition: s.focus || '50% 30%' }} width="1000" height="667" loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : undefined} />
+          ))}
+          <span className="die__tint" aria-hidden="true" />
+          {i > 0 && <span key={i} className="die__scan" aria-hidden="true" />}
+        </div>
+        <figcaption className="die__plate" aria-live="off">
           <strong key={`t${i}`}>{cur.title}</strong>
           <span key={`s${i}`}>{cur.text}</span>
+          {n > 1 && <em aria-hidden="true">{pad(i + 1)} / {pad(n)}</em>}
         </figcaption>
+        {n > 1 && (
+          <div className="die__bars" role="group" aria-label="Choose a photo">
+            {slides.map((s, k) => <button key={s.src + k} type="button" className={k === i ? 'is-on' : ''} aria-label={`Photo ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />)}
+          </div>
+        )}
       </div>
-      <ChipBadge />
-      <span className="owner__stat" aria-hidden="true"><b>{years}+</b> years of repair training</span>
-      {n > 1 && (
-        <div className="owner__dots" role="group" aria-label="Choose a photo">
-          {slides.map((s, k) => <button key={s.src + k} type="button" className={k === i ? 'is-on' : ''} aria-label={`Photo ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />)}
-        </div>
-      )}
     </figure>
   );
 }
@@ -94,7 +100,7 @@ export default function Home() {
             </div>
             <p className="hero__tag">{SITE.tagline}</p>
           </div>
-          <HeroPhotos slides={HERO_SLIDES} years={years} />
+          <HeroPhotos slides={HERO_SLIDES} />
         </div>
         <div className="langs" aria-label="Languages of instruction">
           <div className="langs__track">

@@ -17,6 +17,7 @@ const SECTIONS = [
   { key: 'FAQS', title: 'Frequently asked questions', help: 'Add, change or remove questions.' },
   { key: 'REVIEWS', title: 'Student reviews', help: 'Only add reviews that are real.' },
   { key: 'EVENT_PHOTOS', title: 'Event photos on the Home page', help: 'Photos shown next to the reviews.' },
+  { key: 'SLIDES', title: 'Home page photo slideshow', help: 'The large moving photos on the Home page. Add, remove, reorder and write captions.' },
   { key: 'GALLERY', title: 'Gallery photos', help: 'The scrolling photos on the Home page and the Gallery page.' },
   { key: 'WHY', title: 'Why choose us (4 cards)', help: 'Title, text and icon picture of each card.', fixed: true },
   { key: 'INTERESTS', title: 'Area of interest cards', help: 'The four device cards on the Home page.', fixed: true },

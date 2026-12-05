@@ -95,6 +95,17 @@ export const JOURNEY = [
   { year: 'Today', title: '24,000 sq. ft. center', text: 'A repair and training center where hundreds train and thousands of devices are repaired every year.' },
 ];
 
+/** The photo slideshow on the Home page. Change the pictures and captions in Admin > Website content. */
+export const SLIDES = [
+  { src: '/static/gallery/g12.png', caption: 'Our founder on stage with students and guests' },
+  { src: '/static/gallery/g2.png', caption: 'Our repair lab with a soldering and test station for every student' },
+  { src: '/static/gallery/g7.png', caption: 'A full seminar hall at one of our events' },
+  { src: '/static/gallery/g15.png', caption: 'Hands-on workshop at the center' },
+  { src: '/static/gallery/g3.png', caption: 'Hot-air and soldering stations in the lab' },
+  { src: '/static/gallery/g16.png', caption: 'Award presentation at an event' },
+  { src: '/static/gallery/g14.png', caption: 'Learning with a live demonstration on the big screen' },
+  { src: '/static/gallery/g6.png', caption: 'Our students together at a seminar' },
+];
 export const GALLERY = Array.from({ length: 20 }, (_, i) => `/static/gallery/g${i + 1}.png`);
 
 export const waLink = (text = 'Hi, I would like to know more about your training courses.') =>

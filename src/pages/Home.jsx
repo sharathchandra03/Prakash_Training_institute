@@ -4,7 +4,8 @@ import { ChipBadge, HeroBoard, FieldBoard } from '../components/Pcb';
 import { CourseCard, CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
-import { EVENT_PHOTOS, GALLERY, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
+import Slideshow from '../components/Slideshow';
+import { EVENT_PHOTOS, GALLERY, SLIDES, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
 import { FOUNDER_TRAINER, HOME, PHOTOS } from '../data/content';
 import { useData } from '../lib/data';
 
@@ -68,6 +69,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SLIDESHOW: real photos of the center */}
+      {SLIDES.length > 0 && (
+        <section className="sec sec--navy showcase" aria-labelledby="showcase-title">
+          <div className="container">
+            <header className="head" data-reveal>
+              <p className="eyebrow eyebrow--light">{HOME.slidesEyebrow}</p>
+              <h2 id="showcase-title">{HOME.slidesTitle}</h2>
+              <p>{HOME.slidesLead}</p>
+            </header>
+            <Slideshow slides={SLIDES} />
+          </div>
+        </section>
+      )}
       {/* STATS as bench-meter readouts */}
       <section className="meters" aria-label="Our numbers">
         <div className="container meters__grid">

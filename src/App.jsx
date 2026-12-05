@@ -16,9 +16,7 @@ import Contact from './pages/Contact';
 import Enquire from './pages/Enquire';
 import NotFound from './pages/NotFound';
 import { Legal, Thanks } from './pages/Misc';
-import { Login, Register } from './pages/student/Auth';
-import { Account, MyCourse, MyCourses, RequireStudent } from './pages/student/Account';
-import Enrol from './pages/student/Enrol';
+import { Blog, BlogPost } from './pages/Blog';
 
 // The admin panel is a separate download, loaded only when someone opens /admin.
 const AdminApp = lazy(() => import('./admin/AdminApp'));
@@ -67,12 +65,8 @@ function PublicSite() {
           <Route path="/terms-conditions" element={<Legal />} />
           <Route path="/privacy-policy" element={<Legal />} />
           <Route path="/cookie-policy" element={<Legal />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/enrol/:slug" element={<Enrol />} />
-          <Route path="/mycourses" element={<RequireStudent><MyCourses /></RequireStudent>} />
-          <Route path="/mycourses/:id" element={<RequireStudent><MyCourse /></RequireStudent>} />
-          <Route path="/account" element={<RequireStudent><Account /></RequireStudent>} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="*" element={<Fallback />} />
         </Routes>
       </main>

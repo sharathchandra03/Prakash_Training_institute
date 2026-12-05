@@ -136,7 +136,7 @@ export function CourseRow({ c, n }) {
         </dl>
         <div className="crow__act">
           <Link className="btn btn--blue btn--sm" to={`/courses/${c.slug}`}><span>View course <Icon name="arrow" size={16} /></span></Link>
-          <Link className="btn btn--line btn--sm" to={`/enrol/${c.slug}`}><span>Register</span></Link>
+          <Link className="btn btn--line btn--sm" to={`/enquire?course=${c.slug}`}><span>Enrol</span></Link>
         </div>
       </div>
     </article>

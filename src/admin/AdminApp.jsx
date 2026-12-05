@@ -5,15 +5,17 @@ import { Field, Notice } from './ui';
 import { Dashboard } from './pages/Dashboard';
 import { CourseEdit, Courses } from './pages/Courses';
 import { Trainers } from './pages/Trainers';
-import { StudentView, Students } from './pages/Students';
-import { BookingEdit, Bookings } from './pages/Bookings';
+import { ContentEdit, ContentList } from './pages/Content';
+import { PostEdit, Posts } from './pages/Posts';
+import { Media } from './media';
 import { Enquiries, Messages } from './pages/Inbox';
 import { Pages, Password, Settings } from './pages/Settings';
 import './admin.css';
 
 const NAV = [
-  ['Dashboard', '/admin', true], ['Enquiries', '/admin/enquiries'], ['Bookings', '/admin/bookings'], ['Students', '/admin/students'],
-  ['Courses', '/admin/courses'], ['Trainers', '/admin/trainers'], ['Messages', '/admin/messages'], ['Policy pages', '/admin/pages'], ['Settings', '/admin/settings'],
+  ['Dashboard', '/admin', true], ['Blog articles', '/admin/posts'], ['Website content', '/admin/content'], ['Pictures', '/admin/media'],
+  ['Courses', '/admin/courses'], ['Trainers', '/admin/trainers'], ['Enquiries', '/admin/enquiries'], ['Messages', '/admin/messages'],
+  ['Policy pages', '/admin/pages'], ['Settings', '/admin/settings'],
 ];
 
 function Login({ onLogin }) {
@@ -84,10 +86,12 @@ export default function AdminApp() {
             <Route index element={<Dashboard />} />
             <Route path="enquiries" element={<Enquiries />} />
             <Route path="messages" element={<Messages />} />
-            <Route path="bookings" element={<Bookings />} />
-            <Route path="bookings/:id" element={<BookingEdit />} />
-            <Route path="students" element={<Students />} />
-            <Route path="students/:id" element={<StudentView />} />
+            <Route path="posts" element={<Posts />} />
+            <Route path="posts/new" element={<PostEdit />} />
+            <Route path="posts/:id" element={<PostEdit />} />
+            <Route path="content" element={<ContentList />} />
+            <Route path="content/:key" element={<ContentEdit />} />
+            <Route path="media" element={<Media />} />
             <Route path="courses" element={<Courses />} />
             <Route path="courses/new" element={<CourseEdit />} />
             <Route path="courses/:id" element={<CourseEdit />} />

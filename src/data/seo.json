@@ -13,6 +13,10 @@
       "title": "About Us",
       "description": "Established in 2000 in Indiranagar, Bangalore, Prakash Cellular Service Training Center teaches mobile and laptop repair in regional languages."
     },
+    "blog": {
+      "title": "Blog",
+      "description": "Articles on mobile, iPhone, laptop and MacBook repair, careers in repair and news from Prakash Cellular Service Training Center, Bangalore."
+    },
     "contactus": {
       "title": "Contact Us",
       "description": "Visit or contact Prakash Cellular Service Training Center, Indiranagar, Bangalore. Call, WhatsApp, email or send us a message."
@@ -48,12 +52,7 @@
   },
   "noindexPrefixes": [
     "admin",
-    "login",
-    "register",
-    "mycourses",
-    "account",
-    "thank-you",
-    "enrol"
+    "thank-you"
   ],
   "redirects": {
     "about": "about-us",

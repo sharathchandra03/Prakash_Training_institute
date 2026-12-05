@@ -1,34 +1,35 @@
 # Prakash Cellular Service – Training Center (React)
 
-The training website rebuilt from scratch in React + plain CSS. No WordPress, no Elementor, no PHP.
+The training website rebuilt from scratch in React + plain CSS, with a small PHP/MySQL API for the admin, blog and forms. No WordPress, no Elementor.
 All text, courses, fees, timings, FAQs, policies and photos come from the old site and database.
 
-## Publish on Hostinger with a new domain
-
-You need a Hostinger **web hosting** plan (Premium, Business or Cloud). The Website Builder plan cannot run it.
-
-1. **Make the upload file:** `npm run package` creates `website-upload.zip` (about 34 MB).
-2. **Add the domain:** hPanel > Websites > Add website. Use your new domain (or Hostinger's free
-   temporary domain to test first). Hostinger shows the nameservers to set at your domain registrar.
-3. **Upload:** hPanel > File Manager > `public_html`. Delete Hostinger's default `default.php`
-   (if present), upload `website-upload.zip`, right-click > Extract. Hidden `.htaccess` files are inside.
-4. **Database:** hPanel > Databases > Management > create a database (name, user, password). Keep it empty.
-5. **Email:** hPanel > Emails > create a mailbox such as `no-reply@your-domain`. Students receive
-   login codes from it, so this is required.
-6. **Setup:** open `https://your-domain/api/install.php`. It checks the server, then you enter the
-   database, the mailbox and its password, your admin email and password, and payment mode.
-   Choose "Start fresh", or "Import my backup" and pick `Documents/PCS-backup/prakashcellular_live-*.sql`
-   to bring over the old students, bookings and enquiries. It sends you a test email at the end.
-7. **Old files (only if you imported the backup):** upload `Documents/PCS-backup/old-uploads.zip` to
-   `public_html` and extract it. It adds old certificates, course videos/PDFs and student photos.
-8. **SSL:** hPanel > Security > SSL > install the free certificate for the domain.
-9. Open `/admin` and log in. Register a test student to see the login code arrive.
-
-Nothing in the site is tied to a domain. Links, the sitemap (`/sitemap.xml`) and robots.txt use the
-domain the site is opened on. To change the email, payments or admin password later, open
-`/api/install.php` again (it asks for the database password). Contact email, Google Analytics ID and
-the student number are in Admin > Settings.
-
+## Publish on Hostinger (through git)
+You need a Hostinger **web hosting** plan (Premium, Business or Cloud).
+1. Push the code to the `main` branch on GitHub. A GitHub Action (`.github/workflows/deploy.yml`) builds the site and
+   puts the finished files on the `deploy` branch.
+2. hPanel > Advanced > Git: add the repository, branch `deploy`, empty install path (deploys to `public_html`).
+   Turn on auto-deploy with the webhook shown by Hostinger.
+3. Database: hPanel > Databases > create an empty database.
+4. Email: hPanel > Emails > create a mailbox such as `no-reply@your-domain`. Enquiry alerts are sent from it.
+5. Open `https://your-domain/api/install.php` once. Enter the database, the mailbox, and your admin email and
+   password. It creates the tables and `api/config.php` (never in git). "Import my backup" brings over old enquiries.
+6. Install the free SSL certificate (hPanel > Security > SSL), then log in at `/admin`.
+Later deploys need nothing else. When a new version adds database tables, they are created the next time you log in to `/admin`.
+Pictures you upload in the admin are stored in `images/media` on the server and are not touched by deploys.
+## What the owner can do in /admin
+- **Blog articles**: write, schedule, publish and edit articles with a full editor (see below).
+- **Website content**: edit the text and pictures of the Home, About and Founder pages, the home banner photo,
+  phone numbers, address, social links, FAQs, reviews, gallery photos and more. "Use original text" undoes edits.
+- **Pictures**: upload once, use anywhere (content, blog cover, inside articles). Big photos are resized automatically.
+- **Courses, Trainers, Policy pages, Settings** (student count, founded year, Google reviews link, Analytics ID).
+- **Enquiries and Messages** from the website forms (also emailed to the alert address).
+### The blog editor
+Text style (large, medium, small heading, quote), text size, font, line spacing, bold, italic, underline, colours,
+highlight, alignment, lists, links, pictures (pick from the library, paste or drag in; small/medium/large/full width),
+tables, divider lines, and **sections** (a plain, boxed, blue note or orange highlight box that groups content so a whole
+block can be pasted or moved). Pasting from Word or Google Docs keeps headings, bold, lists and tables and drops the
+other program's fonts and colours. An HTML button shows the code. Articles can be drafts, published or scheduled, and
+have their own Google title, description and cover picture. The server cleans all article HTML before saving.
 ## Run locally
 
 - `~/pcs-dev/start-preview.sh` starts a local copy (PHP + MySQL with your imported data) at
@@ -40,17 +41,10 @@ the student number are in Admin > Settings.
 ## What is included
 
 - Public site: all pages from the old site, word for word except the honesty fixes below.
-- Students: register (code by email, optional SMS), log in with a one-time code, profile with photo,
-  book a course, token fee online (Razorpay) or "pay at the centre", My Courses with batch dates,
-  PDF/video materials (after confirmation) and certificate download, cancel while waiting.
-- Admin (`/admin`): dashboard, enquiries and contact messages (search, mark done, bulk delete),
-  bookings (status, batch dates, course fee, note, certificate upload; student is emailed),
-  students (view, block), courses (add/edit/hide, images, description editor, materials, trainers),
-  trainers, policy pages, site numbers, change password.
-- Security: hashed admin password (old admin/admin is disabled), random 6-digit codes with expiry and
-  try limits (old fixed code 1111 removed), CSRF protection, rate limits, uploads checked by content,
-  private files only through login, Razorpay amounts taken from the database and signatures verified.
-
+- No student login or portal (removed at the client's request). Visitors send an enrolment request, call-back request or
+  contact message; the old student, booking and payment tables stay in the database untouched.
+- Security: hashed admin password, CSRF protection, rate limits, uploads checked by content, article HTML cleaned on the
+  server, edited text stored as plain text (no scripts).
 ## Honesty fixes applied (database update 002/003 and site copy)
 
 - iPhone course now has its own iPhone description (it showed the Android text).

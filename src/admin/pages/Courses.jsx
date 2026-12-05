@@ -23,7 +23,7 @@ export function Courses() {
             <img src={c.logo} alt="" width="320" height="180" />
             <div>
               <h2><Link to={`/admin/courses/${c.id}`}>{c.name}</Link></h2>
-              <p className="small muted">{c.duration} {UNITS[c.duration_type]} · {c.timing} · token {rs(c.price)} · {c.bookings} booking(s)</p>
+              <p className="small muted">{c.duration} {UNITS[c.duration_type]} · {c.timing} · token {rs(c.price)}</p>
               <p className="small muted">Updated {fmt(c.updated_at)}</p>
               <div className="arow-btns">
                 <Link className="abtn abtn--sm" to={`/admin/courses/${c.id}`}>Edit</Link>
@@ -35,45 +35,6 @@ export function Courses() {
         ))}
       </div>
     </>
-  );
-}
-
-function Materials({ courseId }) {
-  const { data, reload } = useApi(`/admin/courses/${courseId}/materials`, [courseId]);
-  const [title, setTitle] = useState('');
-  const [file, setFile] = useState(null);
-  const [msg, setMsg] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const add = async (e) => {
-    e.preventDefault();
-    setBusy(true); setMsg(null);
-    try { await api(`/admin/courses/${courseId}/materials`, { method: 'POST', form: { title, file } }); setTitle(''); setFile(null); e.target.reset(); setMsg({ type: 'ok', text: 'File added.' }); reload(); }
-    catch (x) { setMsg({ type: 'err', text: x.message }); } finally { setBusy(false); }
-  };
-  const act = async (path, method = 'POST', body) => { try { await api(path, { method, body }); reload(); } catch (x) { setMsg({ type: 'err', text: x.message }); } };
-  return (
-    <section className="acard">
-      <h2>Course materials</h2>
-      <p className="muted small">PDF notes and videos. Students see them in My Courses once their booking is confirmed.</p>
-      <Notice msg={msg} />
-      <ul className="alist">
-        {data?.items.map((m) => (
-          <li key={m.id} className={m.status ? '' : 'is-off'}>
-            <strong>{m.type === 'video' ? '🎬' : '📄'} {m.title}</strong> <a className="small" href={m.url} target="_blank" rel="noopener noreferrer">open ↗</a>
-            <div className="arow-btns">
-              <button className="abtn abtn--sm abtn--ghost" onClick={() => act(`/admin/materials/${m.id}/status`, 'POST', { status: m.status ? 0 : 1 })}>{m.status ? 'Hide' : 'Show'}</button>
-              <button className="abtn abtn--sm abtn--danger" onClick={() => window.confirm('Delete this file?') && act(`/admin/materials/${m.id}`, 'DELETE')}>Delete</button>
-            </div>
-          </li>
-        ))}
-        {data?.items.length === 0 && <li className="muted">No files yet.</li>}
-      </ul>
-      <form className="aform aform--inline" onSubmit={add}>
-        <Field label="Title"><input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} placeholder="e.g. Charging section schematic" /></Field>
-        <Field label="PDF or video (max 200 MB)"><input type="file" accept="application/pdf,video/mp4,video/webm,video/quicktime" onChange={(e) => setFile(e.target.files[0] || null)} required /></Field>
-        <button className="abtn" disabled={busy}>{busy ? 'Uploading…' : 'Add file'}</button>
-      </form>
-    </section>
   );
 }
 
@@ -158,7 +119,7 @@ export function CourseEdit() {
         <div className="arow arow--4">
           <Field label="Duration" error={errs.duration}><input type="number" min="1" value={v.duration} onChange={set('duration')} /></Field>
           <Field label="Unit" error={errs.duration_type}><select value={v.duration_type} onChange={set('duration_type')}>{UNITS.map((u, i) => <option key={u} value={i}>{u}</option>)}</select></Field>
-          <Field label="Token fee (₹)" error={errs.price}><input type="number" min="0" value={v.price} onChange={set('price')} /></Field>
+          <Field label="Token fee (₹, shown on the website)" error={errs.price}><input type="number" min="0" value={v.price} onChange={set('price')} /></Field>
           <Field label="Class timing" error={errs.timing}><input value={v.timing} onChange={set('timing')} placeholder="10:15 - 7:15 (Mon - Sat)" /></Field>
         </div>
         <Field label="YouTube preview link" error={errs.youtube_link}><input value={v.youtube_link} onChange={set('youtube_link')} placeholder="https://youtu.be/..." /></Field>
@@ -175,7 +136,7 @@ export function CourseEdit() {
           {!isNew && <button type="button" className="abtn abtn--danger" onClick={del}>Delete</button>}
         </div>
       </form>
-      {!isNew && <div className="agrid2"><Materials courseId={id} /><CourseTrainers courseId={id} /></div>}
+      {!isNew && <CourseTrainers courseId={id} />}
     </>
   );
 }

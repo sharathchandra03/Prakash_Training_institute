@@ -25,6 +25,7 @@ export const NAV = [
   ['Courses', '/courses'],
   ['About', '/about-us'],
   ['Gallery', '/gallery'],
+  ['Blog', '/blog'],
   ['Contact', '/contactus'],
 ];
 

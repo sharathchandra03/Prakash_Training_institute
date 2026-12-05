@@ -102,17 +102,3 @@ function notify_institute(string $subject, array $fields): void
     foreach ($fields as $k => $v) if ($v !== '' && $v !== null) $lines[] = "$k: $v";
     send_mail($to, '[Website] ' . $subject, implode("\n", $lines) . "\n\nOpen the admin panel: " . rtrim((string)cfg('site_url'), '/') . '/admin');
 }
-
-/** Optional SMS through a URL template from config (sms.url). */
-function send_sms(string $mobile, string $otp): bool
-{
-    $tpl = (string)cfg('sms.url', '');
-    if ($tpl === '') return false;
-    $url = str_replace(['{mobile}', '{otp}'], [rawurlencode($mobile), rawurlencode($otp)], $tpl);
-    $ch = curl_init($url);
-    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15]);
-    $res = curl_exec($ch);
-    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-    return $res !== false && $code >= 200 && $code < 300;
-}

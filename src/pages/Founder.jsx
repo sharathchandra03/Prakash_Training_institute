@@ -2,7 +2,7 @@ import { FieldBoard } from '../components/Pcb';
 import { CtaBand, PageHero } from '../components/Blocks';
 import useSeo from '../hooks/useSeo';
 import { WHY } from '../data/site';
-import { ABOUT, FOUNDER } from '../data/content';
+import { ABOUT, FOUNDER, PHOTOS } from '../data/content';
 
 export default function Founder() {
   useSeo({ path: 'dr-prakash-vishwakarma' });
@@ -13,7 +13,7 @@ export default function Founder() {
       <section className="sec">
         <div className="container split split--rev">
           <figure className="framed" data-reveal>
-            <img src="/static/people/drimage.png" alt="Dr Prakash Vishwakarma" width="560" height="560" loading="lazy" />
+            <img src={PHOTOS.founderMain} alt="Dr Prakash Vishwakarma" width="560" height="560" loading="lazy" />
           </figure>
           <div className="prose" data-reveal>
             <p className="eyebrow">About Us</p>
@@ -36,7 +36,7 @@ export default function Founder() {
       </section>
 
       <section className="motto">
-        <div className="motto__bg" style={{ backgroundImage: 'url(/static/people/drimage1.png)' }} aria-hidden="true" />
+        <div className="motto__bg" style={{ backgroundImage: `url(${PHOTOS.founderBanner})` }} aria-hidden="true" />
         <div className="container center" data-reveal>
           <p className="eyebrow eyebrow--light">Our Moto</p>
           <h2>{ABOUT.motto}</h2>
@@ -62,7 +62,7 @@ export default function Founder() {
               ))}
             </div>
           </div>
-          <img className="why-split__img" src="/static/people/drimage2.png" alt="" width="328" height="600" loading="lazy" data-reveal />
+          <img className="why-split__img" src={PHOTOS.founderWhy} alt="" width="328" height="600" loading="lazy" data-reveal />
         </div>
       </section>
       <CtaBand />

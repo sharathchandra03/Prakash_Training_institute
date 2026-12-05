@@ -19,9 +19,8 @@ route('GET', '/bootstrap', function () {
             'contact_email'      => setting('contact_email', ''),
             'ga_id'              => setting('ga_id', ''),
         ],
-        'payments' => ['mode' => razorpay_enabled() ? 'razorpay' : 'offline'],
+        'content'  => (object)content_overrides(),
         'csrf'     => csrf_token(),
-        'student'  => student_id() ? student_summary(student_id()) : null,
     ];
 });
 
@@ -37,8 +36,14 @@ function current_origin(): string
 
 route('GET', '/sitemap.xml', function () {
     $base = current_origin();
-    $paths = ['', 'courses', 'about-us', 'dr-prakash-vishwakarma', 'gallery', 'contactus', 'enquire', 'terms-conditions', 'privacy-policy', 'cookie-policy'];
+    $paths = ['', 'courses', 'about-us', 'dr-prakash-vishwakarma', 'gallery', 'blog', 'contactus', 'enquire', 'terms-conditions', 'privacy-policy', 'cookie-policy'];
     $lastmod = [];
+    try {
+        foreach (all('SELECT slug, updated_at FROM pcs_posts WHERE status = 1 AND published_at <= ? ORDER BY id', [now()]) as $b) {
+            $paths[] = $p = 'blog/' . $b['slug'];
+            if ($b['updated_at'] && strtotime($b['updated_at'])) $lastmod[$p] = date('Y-m-d', strtotime($b['updated_at']));
+        }
+    } catch (Throwable) { /* blog tables not created yet */ }
     foreach (all('SELECT name, updated_at FROM tbl_course WHERE status = 1 ORDER BY _id') as $c) {
         $paths[] = $p = 'courses/' . slugify($c['name']);
         if ($c['updated_at'] && strtotime($c['updated_at'])) $lastmod[$p] = date('Y-m-d', strtotime($c['updated_at']));
@@ -54,7 +59,7 @@ route('GET', '/sitemap.xml', function () {
 route('GET', '/robots.txt', function () {
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
-    echo "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nAllow: /api/bootstrap\nAllow: /api/cms/\nDisallow: /mycourses\nDisallow: /account\n\nSitemap: " . current_origin() . "/sitemap.xml\n";
+    echo "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nAllow: /api/bootstrap\nAllow: /api/cms/\n\nSitemap: " . current_origin() . "/sitemap.xml\n";
     return null;
 });
 

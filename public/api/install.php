@@ -30,7 +30,7 @@ $imagesDir = dirname(__DIR__) . '/images';
 $checks = [
     ['PHP 8.1 or newer (this server: ' . PHP_VERSION . ')', version_compare(PHP_VERSION, '8.1.0', '>=')],
     ['PDO MySQL extension', extension_loaded('pdo_mysql')],
-    ['cURL extension (payments, SMS)', extension_loaded('curl')],
+    ['cURL extension', extension_loaded('curl')],
     ['fileinfo extension (safe uploads)', extension_loaded('fileinfo')],
     ['DOM extension (cleans course text)', extension_loaded('dom')],
     ['mbstring extension', extension_loaded('mbstring')],
@@ -66,11 +66,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk) {
         if (strlen($adminPass) < 10) $errors[] = 'The admin password must have at least 10 characters.';
         if ($adminPass !== (string)($_POST['admin_password2'] ?? '')) $errors[] = 'The two admin passwords do not match.';
     }
-    $payMode = ($_POST['pay_mode'] ?? 'offline') === 'razorpay' ? 'razorpay' : 'offline';
-    $keyId = trim((string)($_POST['rzp_key_id'] ?? ''));
-    $keySecret = trim((string)($_POST['rzp_key_secret'] ?? '')) ?: (string)($existing['payments']['key_secret'] ?? '');
-    if ($payMode === 'razorpay' && (!preg_match('/^rzp_(live|test)_\w+$/', $keyId) || $keySecret === '')) $errors[] = 'Enter the Razorpay Key ID (rzp_live_...) and Key Secret, or choose "Pay at the centre".';
-
     $mailFrom = strtolower(trim((string)($_POST['mail_from'] ?? '')));
     $smtpPass = (string)($_POST['smtp_pass'] ?? '') ?: (string)($existing['mail']['smtp_pass'] ?? '');
     $notifyTo = strtolower(trim((string)($_POST['notify_to'] ?? ''))) ?: $adminEmail;
@@ -116,11 +111,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk) {
                 'smtp_user' => $mailFrom,
                 'smtp_pass' => $smtpPass,
             ],
-            'sms' => ['url' => trim((string)($_POST['sms_url'] ?? ($existing['sms']['url'] ?? '')))],
-            'payments' => [
-                'mode' => $payMode, 'key_id' => $keyId, 'key_secret' => $keySecret,
-                'webhook_secret' => trim((string)($_POST['rzp_webhook'] ?? '')) ?: (string)($existing['payments']['webhook_secret'] ?? ''),
-            ],
             'debug' => false,
         ];
         $php = "<?php\n// Written by install.php on " . date('Y-m-d H:i') . ". Keep this file private.\nreturn " . var_export($config, true) . ";\n";
@@ -152,12 +142,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk) {
                 foreach (['certificate', 'materials', 'students'] as $fd) @file_put_contents(uploads_dir($fd) . '/.htaccess', "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
                 @file_put_contents(storage_dir() . '/.htaccess', "Require all denied\n");
                 $testTo = $changeAdmin ? $adminEmail : $notifyTo;
-                $mailOk = send_mail($testTo, 'Test email from your website', "Hello,\n\nThis is a test from $siteUrl/api/install.php.\nIf you are reading this, login codes and booking emails will be delivered.\n\nPrakash Cellular Service website");
+                $mailOk = send_mail($testTo, 'Test email from your website', "Hello,\n\nThis is a test from $siteUrl/api/install.php.\nIf you are reading this, enquiry alerts will be delivered.\n\nPrakash Cellular Service website");
                 $counts = [];
-                foreach (['tbl_course' => 'courses', 'tbl_students' => 'students', 'tbl_bookings' => 'bookings', 'tbl_inquery' => 'enquiries', 'tbl_contact_us' => 'messages'] as $t => $label) {
+                foreach (['tbl_course' => 'courses', 'tbl_inquery' => 'enquiries', 'tbl_contact_us' => 'messages'] as $t => $label) {
                     $counts[] = (int)one("SELECT COUNT(*) n FROM $t")['n'] . " $label";
                 }
-                $done = ['migrations' => $ran, 'imported' => $imported, 'admin' => $changeAdmin ? $adminEmail : null, 'pay' => $payMode,
+                $done = ['migrations' => $ran, 'imported' => $imported, 'admin' => $changeAdmin ? $adminEmail : null,
                          'mail' => $mailOk, 'mail_to' => $testTo, 'mail_mode' => $config['mail']['mode'], 'counts' => implode(', ', $counts), 'url' => $siteUrl];
                 $_SESSION['install_csrf'] = bin2hex(random_bytes(16));
                 $existing = require $cfgFile;
@@ -201,12 +191,11 @@ button[disabled]{opacity:.5}code{background:#f2f6fb;padding:.1em .35em;border-ra
   <?= $done['imported'] ? 'Backup import: ' . htmlspecialchars($done['imported']) . '<br>' : '' ?>
   Updates applied: <?= $done['migrations'] ? htmlspecialchars(implode(', ', $done['migrations'])) : 'already up to date' ?>.<br>
   <?= $done['admin'] ? 'Admin login: <strong>' . htmlspecialchars($done['admin']) . '</strong> with the password you chose.<br>' : '' ?>
-  Payments: <?= $done['pay'] === 'razorpay' ? 'online token fee with Razorpay' : 'students reserve a seat and pay at the centre' ?>.<br><br>
-  <a href="/admin">Open the admin panel</a> · <a href="/">Open the website</a></div>
+<br>  <a href="/admin">Open the admin panel</a> · <a href="/">Open the website</a></div>
   <?php if ($done['mail']): ?>
-    <div class="ok" style="margin-top:10px">A test email was sent to <strong><?= htmlspecialchars($done['mail_to']) ?></strong> (<?= $done['mail_mode'] === 'smtp' ? 'through your mailbox' : 'with PHP mail' ?>). Check the inbox and the spam folder. If it arrived, student login codes will arrive too.</div>
+    <div class="ok" style="margin-top:10px">A test email was sent to <strong><?= htmlspecialchars($done['mail_to']) ?></strong> (<?= $done['mail_mode'] === 'smtp' ? 'through your mailbox' : 'with PHP mail' ?>). Check the inbox and the spam folder. If it arrived, enquiry alerts will arrive too.</div>
   <?php else: ?>
-    <div class="warn"><strong>The test email could not be sent.</strong> Students need email to log in. Check the "send from" mailbox exists in Hostinger &gt; Emails and that its password is correct, then save this form again.</div>
+    <div class="warn"><strong>The test email could not be sent.</strong> Enquiry alerts need email. Check the "send from" mailbox exists in Hostinger &gt; Emails and that its password is correct, then save this form again.</div>
   <?php endif; ?>
 <?php endif; ?>
 
@@ -235,29 +224,18 @@ button[disabled]{opacity:.5}code{background:#f2f6fb;padding:.1em .35em;border-ra
 <div><label>Repeat password</label><input type="password" name="admin_password2" <?= $existing ? '' : 'required' ?>></div></div>
 
 <h2>3. Email</h2>
-<p class="hint">Students log in with a code sent by email, and you get an email for every enquiry and booking. In Hostinger &gt; Emails, create a mailbox on your domain (for example <code>no-reply@<?= htmlspecialchars($mailDomain) ?></code>) and enter it with its password.</p>
+<p class="hint">You get an email for every new enquiry and contact message. In Hostinger &gt; Emails, create a mailbox on your domain (for example <code>no-reply@<?= htmlspecialchars($mailDomain) ?></code>) and enter it with its password.</p>
 <div class="row"><div><label>Send from (mailbox)</label><input type="email" name="mail_from" required value="<?= $v('mail_from', $exMail['from'] ?? 'no-reply@' . $mailDomain) ?>"></div>
 <div><label>Mailbox password</label><input type="password" name="smtp_pass" placeholder="<?= !empty($exMail['smtp_pass']) ? 'saved (leave empty to keep)' : 'password of this mailbox' ?>"></div></div>
-<div class="row"><div><label>Send enquiry and booking alerts to</label><input type="email" name="notify_to" value="<?= $v('notify_to', $exMail['notify_to'] ?? '') ?>" placeholder="your email (defaults to the admin email)"></div>
+<div class="row"><div><label>Send enquiry alerts to</label><input type="email" name="notify_to" value="<?= $v('notify_to', $exMail['notify_to'] ?? '') ?>" placeholder="your email (defaults to the admin email)"></div>
 <div><label>Public contact email (shown on the website)</label><input type="email" name="contact_email" value="<?= $v('contact_email', '') ?>" placeholder="defaults to the alerts email"></div></div>
 <details><summary class="hint">Advanced email settings</summary>
 <div class="row"><div><label>SMTP server</label><input name="smtp_host" value="<?= $v('smtp_host', $exMail['smtp_host'] ?? 'smtp.hostinger.com') ?>"></div>
 <div class="row"><div><label>Port</label><input name="smtp_port" value="<?= $v('smtp_port', $exMail['smtp_port'] ?? 465) ?>"></div>
 <div><label>Security</label><select name="smtp_secure"><?php foreach (['ssl' => 'SSL (465)', 'tls' => 'STARTTLS (587)', 'none' => 'None'] as $k => $l) echo "<option value=\"$k\"" . (($exMail['smtp_secure'] ?? 'ssl') === $k ? ' selected' : '') . ">$l</option>"; ?></select></div></div></div>
-<label>SMS for login codes (optional)</label><input name="sms_url" placeholder="SMS gateway URL with {mobile} and {otp}" value="<?= $v('sms_url', $ex['sms']['url'] ?? '') ?>">
 </details>
 
-<h2>4. Token-fee payment</h2>
-<select name="pay_mode">
-  <option value="offline" <?= (($_POST['pay_mode'] ?? $ex['payments']['mode'] ?? 'offline') === 'offline') ? 'selected' : '' ?>>Pay at the centre (no online payment)</option>
-  <option value="razorpay" <?= (($_POST['pay_mode'] ?? $ex['payments']['mode'] ?? '') === 'razorpay') ? 'selected' : '' ?>>Online with Razorpay</option>
-</select>
-<p class="hint">For Razorpay, use your <strong>live</strong> keys from Razorpay Dashboard &gt; Account &amp; Settings &gt; API Keys, and add this website's domain in Razorpay.</p>
-<div class="row"><div><label>Razorpay Key ID</label><input name="rzp_key_id" placeholder="rzp_live_..." value="<?= $v('rzp_key_id', $ex['payments']['key_id'] ?? '') ?>"></div>
-<div><label>Razorpay Key Secret</label><input type="password" name="rzp_key_secret" placeholder="<?= !empty($ex['payments']['key_secret']) ? 'saved (leave empty to keep)' : '' ?>"></div></div>
-<label>Webhook secret (optional)</label><input type="password" name="rzp_webhook" placeholder="Webhook URL: <?= htmlspecialchars($originNow) ?>/api/payments/webhook">
-
-<h2>5. Website address</h2>
+<h2>4. Website address</h2>
 <input name="site_url" value="<?= $v('site_url', $ex['site_url'] ?? $originNow) ?>">
 <p class="hint">Filled in automatically. Change it after you connect your final domain, then save again.</p>
 

@@ -20,29 +20,6 @@ function check_csrf(): void
     }
 }
 
-function student_id(): ?int
-{
-    session_boot();
-    return isset($_SESSION['student_id']) ? (int)$_SESSION['student_id'] : null;
-}
-function require_student(): array
-{
-    $id = student_id();
-    $s = $id ? one('SELECT * FROM tbl_students WHERE _id = ?', [$id]) : null;
-    if (!$s || (int)$s['status'] !== 1 || (int)$s['is_block'] === 1) {
-        unset($_SESSION['student_id']);
-        fail(401, 'Please log in to continue.');
-    }
-    return $s;
-}
-function login_student(int $id): void
-{
-    session_boot();
-    session_regenerate_id(true);
-    $_SESSION['student_id'] = $id;
-    unset($_SESSION['csrf']);
-}
-
 function admin_id(): ?int
 {
     session_boot();

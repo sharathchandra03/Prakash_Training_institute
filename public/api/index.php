@@ -5,11 +5,9 @@ require __DIR__ . '/lib/bootstrap.php';
 require __DIR__ . '/lib/http.php';
 require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/mailer.php';
-require __DIR__ . '/lib/otp.php';
 require __DIR__ . '/lib/sanitize.php';
 require __DIR__ . '/lib/course.php';
 require __DIR__ . '/lib/upload.php';
-require __DIR__ . '/lib/razorpay.php';
 require __DIR__ . '/lib/migrate.php';
 
 header('X-Content-Type-Options: nosniff');
@@ -24,8 +22,8 @@ function route(string $method, string $pattern, callable $fn): void
 }
 
 require __DIR__ . '/routes/public.php';
-require __DIR__ . '/routes/student.php';
 require __DIR__ . '/routes/admin.php';
+require __DIR__ . '/routes/cms.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $path = '/' . trim(preg_replace('#^.*?/api#', '', $path, 1) ?? '', '/');
@@ -38,7 +36,7 @@ try {
         $matchedPath = true;
         if ($m !== $method) continue;
         $params = array_filter($args, 'is_string', ARRAY_FILTER_USE_KEY);
-        if ($path !== '/payments/webhook') check_csrf();
+        check_csrf();
         $result = $fn($params);
         if ($result !== null) json_out($result);
         exit;

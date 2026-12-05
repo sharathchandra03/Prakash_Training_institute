@@ -39,7 +39,7 @@ export default function Course() {
             <p className="lead">{c.subtitle}</p>
             <p className="chero__summary">{c.summary}</p>
             <div className="hero__act">
-              <Link className="btn btn--saffron btn--lg" to={`/enrol/${c.slug}`}><span>Register for Course <Icon name="arrow" size={18} /></span></Link>
+              <Link className="btn btn--saffron btn--lg" to={`/enquire?course=${c.slug}`}><span>Enrol Now <Icon name="arrow" size={18} /></span></Link>
               <a className="btn btn--glass btn--lg" href={waLink(`Hi, I want to know about the ${c.name}`)} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={18} /> Ask on WhatsApp</span></a>
             </div>
             <p className="chero__updated"><Icon name="calendar" size={16} /> Latest Curriculum · Last updated {COURSE_PAGE.lastUpdated}</p>
@@ -92,8 +92,8 @@ export default function Course() {
                 <div><dt>Timings</dt><dd>{c.timing}</dd></div>
                 <div><dt>Token Fee</dt><dd>{rupees(c.token_fee)}</dd></div>
               </dl>
-              <Link className="btn btn--saffron btn--block" to={`/enrol/${c.slug}`}><span>Register for Course <Icon name="arrow" size={18} /></span></Link>
-              <p className="muted small center">Reserve your seat with the {rupees(c.token_fee)} token fee.</p>
+              <Link className="btn btn--saffron btn--block" to={`/enquire?course=${c.slug}`}><span>Enrol Now <Icon name="arrow" size={18} /></span></Link>
+              <p className="muted small center">Send an enrolment request and our team will call you with batch dates.</p>
               <hr />
               <h3>Request a Callback</h3>
               <p className="muted">Quick contact. Share your details and we will confirm the next batch date and the full course fee.</p>

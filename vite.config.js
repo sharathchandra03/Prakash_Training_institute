@@ -15,7 +15,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: (id) => (id.includes('node_modules') ? 'vendor' : undefined),
+        // React and the router are shared by every page. The blog editor (TipTap) stays out of this file so visitors never download it.
+        manualChunks: (id) => (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler|cookie|set-cookie-parser)\//.test(id) ? 'vendor' : undefined),
       },
     },
   },

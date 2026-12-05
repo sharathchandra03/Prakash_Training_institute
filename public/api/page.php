@@ -63,9 +63,9 @@ if (array_key_exists($route, $seo['pages'])) {
     $course = null;
     $dbOk = true;
     try {
-        require __DIR__ . '/lib/bootstrap.php';
-        require __DIR__ . '/lib/sanitize.php';
-        require __DIR__ . '/lib/course.php';
+        require_once __DIR__ . '/lib/bootstrap.php';
+        require_once __DIR__ . '/lib/sanitize.php';
+        require_once __DIR__ . '/lib/course.php';
         foreach (all('SELECT * FROM tbl_course WHERE status = 1') as $c) if (slugify($c['name']) === $m[1]) { $course = $c; break; }
     } catch (Throwable $e) {
         $dbOk = false; // site not set up yet or database busy: serve the page normally
@@ -84,6 +84,32 @@ if (array_key_exists($route, $seo['pages'])) {
                 'location' => ['@type' => 'Place', 'name' => $siteName, 'address' => ['@type' => 'PostalAddress'] + ($seo['organization']['address'] ?? [])]],
         ];
         $schemas[] = $crumbs([['Home', ''], ['Courses', 'courses'], [$course['name'], $route]]);
+    } elseif ($dbOk) {
+        $status = 404;
+    }
+} elseif (preg_match('#^blog/([a-z0-9-]+)$#', $route, $m)) {
+    $post = null;
+    $dbOk = true;
+    try {
+        require_once __DIR__ . '/lib/bootstrap.php';
+        require_once __DIR__ . '/lib/sanitize.php';
+        $post = one('SELECT * FROM pcs_posts WHERE slug = ? AND status = 1 AND published_at <= ?', [$m[1], now()]);
+    } catch (Throwable $e) {
+        $dbOk = false;
+    }
+    if ($post) {
+        $title = ($post['seo_title'] !== '' ? $post['seo_title'] : $post['title']) . ' | ' . $short;
+        $description = $post['seo_description'] !== '' ? $post['seo_description'] : ($post['excerpt'] !== '' ? $post['excerpt'] : mb_substr(html_to_text((string)$post['body']), 0, 160));
+        if ($post['cover'] !== '') $image = preg_match('#^https://#', $post['cover']) ? $post['cover'] : $origin . $post['cover'];
+        $type = 'article';
+        $schemas[] = [
+            '@type' => 'BlogPosting', 'headline' => $post['title'], 'description' => $description, 'image' => $image,
+            'datePublished' => date('c', strtotime((string)$post['published_at'])), 'dateModified' => date('c', strtotime((string)$post['updated_at'])),
+            'author' => ['@type' => 'Person', 'name' => $post['author'] !== '' ? $post['author'] : 'Prakash Vishwakarma'],
+            'publisher' => ['@type' => 'EducationalOrganization', 'name' => $siteName, 'logo' => ['@type' => 'ImageObject', 'url' => $origin . ($seo['logo'] ?? '')]],
+            'mainEntityOfPage' => "$origin/$route",
+        ];
+        $schemas[] = $crumbs([['Home', ''], ['Blog', 'blog'], [$post['title'], $route]]);
     } elseif ($dbOk) {
         $status = 404;
     }

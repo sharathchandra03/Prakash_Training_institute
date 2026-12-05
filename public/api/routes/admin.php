@@ -26,6 +26,7 @@ route('POST', '/admin/logout', function () {
 
 route('GET', '/admin/me', function () {
     $a = require_admin();
+    try { run_migrations(); } catch (Throwable $e) { log_error($e); }
     return ['admin' => ['name' => $a['username'], 'email' => $a['email_id']], 'csrf' => csrf_token()];
 });
 
@@ -42,24 +43,18 @@ route('POST', '/admin/password', function () {
 /* ---------- Dashboard ---------- */
 route('GET', '/admin/dashboard', function () {
     require_admin();
-    $count = fn(string $sql, array $p = []) => (int)(one($sql, $p)['n'] ?? 0);
+    $count = function (string $sql, array $p = []): int {
+        try { return (int)(one($sql, $p)['n'] ?? 0); } catch (Throwable) { return 0; }
+    };
     return [
-        'students'   => $count('SELECT COUNT(*) n FROM tbl_students'),
-        'courses'    => $count('SELECT COUNT(*) n FROM tbl_course WHERE status = 1'),
-        'bookings'   => [
-            'waiting'   => $count('SELECT COUNT(*) n FROM tbl_bookings WHERE status = 0'),
-            'confirmed' => $count('SELECT COUNT(*) n FROM tbl_bookings WHERE status = 1'),
-            'completed' => $count('SELECT COUNT(*) n FROM tbl_bookings WHERE status = 2'),
-            'cancelled' => $count('SELECT COUNT(*) n FROM tbl_bookings WHERE status = 3'),
-        ],
+        'courses'        => $count('SELECT COUNT(*) n FROM tbl_course WHERE status = 1'),
+        'posts'          => $count('SELECT COUNT(*) n FROM pcs_posts WHERE status = 1'),
+        'drafts'         => $count('SELECT COUNT(*) n FROM pcs_posts WHERE status = 0'),
         'enquiries_open' => $count('SELECT COUNT(*) n FROM tbl_inquery WHERE status = 0'),
         'messages_open'  => $count('SELECT COUNT(*) n FROM tbl_contact_us WHERE status = 0'),
         'latest_enquiries' => all('SELECT i._id id, i.name, i.mobile_no, i.comments, i.created_at, c.name course FROM tbl_inquery i LEFT JOIN tbl_course c ON c._id = i.course_id WHERE i.status = 0 ORDER BY i._id DESC LIMIT 6'),
-        'latest_bookings'  => all('SELECT b._id id, b.booking_id, b.status, b.created_at, s.name student, c.name course FROM tbl_bookings b LEFT JOIN tbl_students s ON s._id = b.student_id LEFT JOIN tbl_course c ON c._id = b.course_id ORDER BY b._id DESC LIMIT 6'),
-        'payments_mode' => razorpay_enabled() ? 'razorpay' : 'offline',
     ];
 });
-
 /* ---------- Courses ---------- */
 function course_admin(array $c): array
 {
@@ -246,84 +241,6 @@ route('DELETE', '/admin/trainers/{id}', function ($p) {
         q('DELETE FROM tbl_instructors WHERE _id = ?', [$i['_id']]);
         // keep the photo file if another trainer uses the same one
         if ($i['profile_image'] && !one('SELECT _id FROM tbl_instructors WHERE profile_image = ?', [$i['profile_image']])) delete_upload('instructors', $i['profile_image']);
-    }
-    return ['ok' => true];
-});
-
-/* ---------- Students ---------- */
-route('GET', '/admin/students', function () {
-    require_admin();
-    [$page, $per, $off] = page_params();
-    $s = '%' . trim((string)($_GET['q'] ?? '')) . '%';
-    $where = 'WHERE (s.name LIKE ? OR s.mobile_no LIKE ? OR s.email_id LIKE ?)';
-    $total = (int)one("SELECT COUNT(*) n FROM tbl_students s $where", [$s, $s, $s])['n'];
-    $items = all("SELECT s._id id, s.name, s.email_id email, s.mobile_no mobile, s.education, s.is_block blocked, s.status, s.created_at,
-                  c.city_name city, (SELECT COUNT(*) FROM tbl_bookings b WHERE b.student_id = s._id) bookings
-                  FROM tbl_students s LEFT JOIN tbl_city c ON c._id = s.city_id $where ORDER BY s._id DESC LIMIT $per OFFSET $off", [$s, $s, $s]);
-    return ['items' => $items, 'total' => $total, 'page' => $page, 'per' => $per];
-});
-route('GET', '/admin/students/{id}', function ($p) {
-    require_admin();
-    $s = one('SELECT * FROM tbl_students WHERE _id = ?', [(int)$p['id']]);
-    if (!$s) fail(404, 'Student not found.');
-    $loc = one('SELECT ci.city_name city, st.state_name state, co.name country FROM tbl_city ci LEFT JOIN tbl_state st ON st._id = ? LEFT JOIN tbl_country co ON co._id = ? WHERE ci._id = ?', [$s['state_id'], $s['country_id'], $s['city_id']]);
-    return ['student' => [
-        'id' => (int)$s['_id'], 'name' => $s['name'], 'email' => $s['email_id'], 'mobile' => $s['mobile_no'], 'education' => $s['education'],
-        'address' => $s['address'], 'pincode' => (string)$s['pincode'], 'city' => $loc['city'] ?? '', 'state' => $loc['state'] ?? '', 'country' => $loc['country'] ?? '',
-        'blocked' => (int)$s['is_block'], 'status' => (int)$s['status'], 'created_at' => $s['created_at'],
-        'photo' => $s['profile_image'] ? '/api/admin/files/students/' . rawurlencode($s['profile_image']) : '',
-    ], 'bookings' => all('SELECT b._id id, b.booking_id, b.status, b.created_at, c.name course FROM tbl_bookings b LEFT JOIN tbl_course c ON c._id = b.course_id WHERE b.student_id = ? ORDER BY b._id DESC', [$s['_id']])];
-});
-route('POST', '/admin/students/{id}/block', function ($p) {
-    require_admin();
-    q('UPDATE tbl_students SET is_block = ?, modified_at = ? WHERE _id = ?', [int_in('blocked', 0) ? 1 : 0, now(), (int)$p['id']]);
-    return ['ok' => true];
-});
-
-/* ---------- Bookings ---------- */
-route('GET', '/admin/bookings', function () {
-    require_admin();
-    [$page, $per, $off] = page_params();
-    $args = [];
-    $w = ['1=1'];
-    if (isset($_GET['status']) && $_GET['status'] !== '') { $w[] = 'b.status = ?'; $args[] = (int)$_GET['status']; }
-    if (!empty($_GET['q'])) { $w[] = '(b.booking_id LIKE ? OR s.name LIKE ? OR s.mobile_no LIKE ?)'; $s = '%' . trim((string)$_GET['q']) . '%'; array_push($args, $s, $s, $s); }
-    $where = 'WHERE ' . implode(' AND ', $w);
-    $from = 'FROM tbl_bookings b LEFT JOIN tbl_students s ON s._id = b.student_id LEFT JOIN tbl_course c ON c._id = b.course_id';
-    $total = (int)one("SELECT COUNT(*) n $from $where", $args)['n'];
-    $items = all("SELECT b._id id, b.booking_id, b.status, b.token_amount, b.total_price, b.transaction_id, b.start_date, b.end_date, b.created_at,
-                  s.name student, s.mobile_no mobile, c.name course $from $where ORDER BY b._id DESC LIMIT $per OFFSET $off", $args);
-    return ['items' => $items, 'total' => $total, 'page' => $page, 'per' => $per];
-});
-route('GET', '/admin/bookings/{id}', function ($p) {
-    require_admin();
-    $b = one('SELECT b.*, s.name student, s.mobile_no mobile, s.email_id email, c.name course FROM tbl_bookings b LEFT JOIN tbl_students s ON s._id = b.student_id LEFT JOIN tbl_course c ON c._id = b.course_id WHERE b._id = ?', [(int)$p['id']]);
-    if (!$b) fail(404, 'Booking not found.');
-    $b['certificate_url'] = $b['certificate'] ? '/api/admin/files/certificate/' . rawurlencode($b['certificate']) : '';
-    return ['booking' => $b];
-});
-route('POST', '/admin/bookings/{id}', function ($p) {
-    require_admin();
-    $b = one('SELECT * FROM tbl_bookings WHERE _id = ?', [(int)$p['id']]);
-    if (!$b) fail(404, 'Booking not found.');
-    $status = int_in('status', (int)$b['status']);
-    $start = str_in('start_date', 10); $end = str_in('end_date', 10);
-    $total = str_in('total_price', 12);
-    $e = [];
-    if (!in_array($status, [0, 1, 2, 3], true)) $e['status'] = 'Choose a status.';
-    foreach (['start_date' => $start, 'end_date' => $end] as $k => $v) if ($v !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $v)) $e[$k] = 'Use a valid date.';
-    if ($start !== '' && $end !== '' && $end < $start) $e['end_date'] = 'End date is before the start date.';
-    if ($total !== '' && !is_numeric($total)) $e['total_price'] = 'Enter a number.';
-    if ($e) fail(422, 'Please fix the highlighted fields.', $e);
-    $cert = save_upload('certificate', 'certificate', ['image', 'pdf'], 10);
-    if ($cert) delete_upload('certificate', $b['certificate']);
-    q('UPDATE tbl_bookings SET status=?, start_date=?, end_date=?, total_price=?, note=?, certificate=?, modified_at=? WHERE _id=?',
-        [$status, $start ?: null, $end ?: null, $total === '' ? null : (float)$total, text_in('note', 1000), $cert ?? $b['certificate'], now(), $b['_id']]);
-    if ($status !== (int)$b['status']) {
-        $s = one('SELECT name, email_id FROM tbl_students WHERE _id = ?', [$b['student_id']]);
-        $label = BOOKING_STATUS[$status];
-        if (!empty($s['email_id'])) send_mail($s['email_id'], "Booking {$b['booking_id']}: $label",
-            "Hello {$s['name']},\n\nYour booking {$b['booking_id']} is now: $label." . ($start ? "\nStart date: $start" : '') . "\n\nSee details under My Courses on our website.\n\nPrakash Cellular Service\n+91 99454 99971");
     }
     return ['ok' => true];
 });

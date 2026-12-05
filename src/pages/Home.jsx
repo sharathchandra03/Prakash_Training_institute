@@ -1,13 +1,19 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
-import { HeroBoard, FieldBoard } from '../components/Pcb';
+import { ChipBadge, HeroBoard, FieldBoard } from '../components/Pcb';
 import { CourseCard, CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
 import { EVENT_PHOTOS, GALLERY, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
-import { FOUNDER_TRAINER, HOME } from '../data/content';
+import { FOUNDER_TRAINER, HOME, PHOTOS } from '../data/content';
 import { useData } from '../lib/data';
 
+/** Shows the heading with one phrase in the accent colour. */
+function Highlighted({ text, mark }) {
+  const i = mark ? text.indexOf(mark) : -1;
+  if (i < 0) return text;
+  return <>{text.slice(0, i)}<span className="hl">{mark}</span>{text.slice(i + mark.length)}</>;
+}
 const FEATURED = 'mobile-and-laptop-repair-course'; // the combo course (placement on completion)
 
 export default function Home() {
@@ -31,17 +37,29 @@ export default function Home() {
       <section className="hero">
         <HeroBoard />
         <div className="hero__clear" aria-hidden="true" />
-        <div className="container hero__in">
-          <p className="eyebrow eyebrow--light">Since 2000 · Indiranagar, Bengaluru</p>
-          <h1 className="hero__title">
-            Best <span className="hl">Mobile &amp; Laptop</span> Repair Training Institute In India
-          </h1>
-          <p className="hero__lead">{HOME.heroLead}</p>
-          <div className="hero__act">
-            <Link className="btn btn--saffron btn--lg" to="/courses"><span>Browse Courses <Icon name="arrow" size={18} /></span></Link>
-            <a className="btn btn--glass btn--lg" href={`tel:${SITE.phones[0].tel}`}><span><Icon name="phone" size={18} /> {SITE.phones[0].label}</span></a>
+        <div className="container hero__grid">
+          <div className="hero__in">
+            <p className="eyebrow eyebrow--light">Since {founded} · Indiranagar, Bengaluru</p>
+            <h1 className="hero__title"><Highlighted text={HOME.heroTitle} mark={HOME.heroHighlight} /></h1>
+            <p className="hero__lead">{HOME.heroLead}</p>
+            <div className="hero__act">
+              <Link className="btn btn--saffron btn--lg" to="/courses"><span>Browse Courses <Icon name="arrow" size={18} /></span></Link>
+              <a className="btn btn--glass btn--lg" href={`tel:${SITE.phones[0].tel}`}><span><Icon name="phone" size={18} /> {SITE.phones[0].label}</span></a>
+            </div>
+            <p className="hero__tag">{SITE.tagline}</p>
           </div>
-          <p className="hero__tag">{SITE.tagline}</p>
+          <figure className="owner">
+            <div className="owner__frame">
+              <img src={PHOTOS.heroOwner} alt={`${HOME.heroName}, founder of ${SITE.shortName}`} width="1440" height="808" fetchpriority="high" />
+              <span className="owner__tint" aria-hidden="true" />
+              <figcaption className="owner__plate">
+                <strong>{HOME.heroName}</strong>
+                <span>{HOME.heroRole}</span>
+              </figcaption>
+            </div>
+            <ChipBadge />
+            <span className="owner__stat" aria-hidden="true"><b>{years}+</b> years of repair training</span>
+          </figure>
         </div>
         <div className="langs" aria-label="Languages of instruction">
           <div className="langs__track">
@@ -126,7 +144,7 @@ export default function Home() {
               </div>
             </div>
             <figure className="framed" data-reveal>
-              <img src="/static/people/about.png" alt="Students and trainers at Prakash Cellular Service" width="560" height="560" loading="lazy" />
+              <img src={PHOTOS.homeAbout} alt="Students and trainers at Prakash Cellular Service" width="560" height="560" loading="lazy" />
             </figure>
           </div>
           <ol className="road">
@@ -166,7 +184,7 @@ export default function Home() {
           </div>
           <div className="edge__mid" data-reveal>
             <h2>{HOME.edgeTitle}</h2>
-            <img src="/static/people/withus.png" alt="" width="489" height="600" loading="lazy" />
+            <img src={PHOTOS.homeWithUs} alt="" width="489" height="600" loading="lazy" />
           </div>
           <div className="edge__col">
             {HOME.edge.slice(2).map((x) => (
@@ -251,7 +269,7 @@ export default function Home() {
               <Link className="btn btn--blue" to="/contactus"><span>Explore Centers <Icon name="arrow" size={16} /></span></Link>
               <Link className="btn btn--line" to="/contactus"><span>Book a Visit</span></Link>
             </div>
-            <img className="counsel__person" src="/static/people/person.png" alt="" width="1026" height="1026" loading="lazy" />
+            <img className="counsel__person" src={PHOTOS.homeCounsel} alt="" width="1026" height="1026" loading="lazy" />
           </div>
           <div className="panel" data-reveal>
             <h3>Request a Callback</h3>

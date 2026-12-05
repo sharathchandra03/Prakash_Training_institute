@@ -2,11 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { api, setCsrf } from './api';
 import snapshot from '../data/courses.json';
 import { SITE } from '../data/site';
+import { applyOverrides } from '../data/overrides';
 
 const SITE_EMAIL = SITE.email;
 
 /**
- * Site data from the API (courses, trainers, settings, the logged-in student).
+ * Site data from the API (courses, trainers, settings, edited website text).
  * Starts with a bundled snapshot so pages render instantly and still work if the API is down.
  */
 const DataCtx = createContext(null);
@@ -15,8 +16,6 @@ const FALLBACK = {
   courses: snapshot,
   instructors: [],
   settings: { students_trained: '3,000+', founded_year: '2000', google_reviews_url: '', contact_email: '', ga_id: '' },
-  payments: { mode: 'offline' },
-  student: null,
   live: false,
 };
 
@@ -28,6 +27,7 @@ export function DataProvider({ children }) {
     try {
       const j = await api('/bootstrap');
       setCsrf(j.csrf);
+      applyOverrides(j.content || {});
       setData({ ...FALLBACK, ...j, settings: { ...FALLBACK.settings, ...j.settings }, live: true });
       loadAnalytics(j.settings?.ga_id);
     } catch {
@@ -43,11 +43,11 @@ export function DataProvider({ children }) {
     ...data,
     ready,
     reload: load,
-    setStudent: (student) => setData((d) => ({ ...d, student })),
     courseBySlug: (slug) => data.courses.find((c) => c.slug === slug),
-    courseById: (id) => data.courses.find((c) => c.id === id),
   }), [data, ready, load]);
 
+  // Wait for the saved text so visitors never see the built-in text flash and change.
+  if (!ready) return <div className="boot" aria-hidden="true" />;
   return <DataCtx.Provider value={value}>{children}</DataCtx.Provider>;
 }
 

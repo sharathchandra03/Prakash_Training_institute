@@ -101,3 +101,31 @@ export function FieldBoard() {
     </svg>
   );
 }
+/** The logo's circuit "P" chip, small enough to sit on a corner of the owner's photo. */
+export function ChipBadge() {
+  return (
+    <svg className="chipbadge" viewBox="920 300 260 260" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="badgefill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#16407f" /><stop offset="1" stopColor="#071b3f" />
+        </linearGradient>
+      </defs>
+      <g className="chip">
+        {[0, 1, 2, 3, 4].map((i) => <rect key={'l' + i} className="chip__pin" x="926" y={345 + i * 40} width="16" height="10" rx="2" />)}
+        {[0, 1, 2, 3, 4].map((i) => <rect key={'r' + i} className="chip__pin" x="1158" y={345 + i * 40} width="16" height="10" rx="2" />)}
+        {[990, 1050, 1110].map((x) => (
+          <g key={x}>
+            <rect className="chip__pin" x={x - 5} y="306" width="10" height="16" rx="2" />
+            <rect className="chip__pin" x={x - 5} y="538" width="10" height="16" rx="2" />
+          </g>
+        ))}
+        <rect className="chip__body" x="940" y="320" width="220" height="220" rx="22" fill="url(#badgefill)" />
+        <rect className="chip__edge" x="954" y="334" width="192" height="192" rx="14" fill="none" />
+        <g className="chip__mark">
+          <path d="M1010 380 V484 M1010 380 H1066 A33 33 0 0 1 1066 446 H1010 M1010 413 H1046" fill="none" />
+          <circle cx="1010" cy="484" r="7" /><circle cx="1099" cy="413" r="6" />
+        </g>
+      </g>
+    </svg>
+  );
+}

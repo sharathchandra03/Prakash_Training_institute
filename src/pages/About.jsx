@@ -4,7 +4,7 @@ import { FieldBoard } from '../components/Pcb';
 import { CtaBand, PageHero } from '../components/Blocks';
 import useSeo from '../hooks/useSeo';
 import { JOURNEY, LANGUAGES, WHY } from '../data/site';
-import { ABOUT } from '../data/content';
+import { ABOUT, PHOTOS } from '../data/content';
 
 export default function About() {
   useSeo({ path: 'about-us' });
@@ -21,7 +21,7 @@ export default function About() {
             <ul className="lang-chips" aria-label="Languages of instruction">{LANGUAGES.map((l) => <li key={l}>{l}</li>)}</ul>
           </div>
           <figure className="framed framed--tilt" data-reveal>
-            <img src="/static/people/drimage3.png" alt="Prakash Vishwakarma" width="560" height="560" loading="lazy" />
+            <img src={PHOTOS.aboutStory} alt="Prakash Vishwakarma" width="560" height="560" loading="lazy" />
           </figure>
         </div>
       </section>
@@ -29,7 +29,7 @@ export default function About() {
       <section className="sec sec--tint">
         <div className="container split split--rev">
           <figure className="framed" data-reveal>
-            <img src="/static/people/drimage.png" alt="Mr. Prakash Vishwakarma, founder" width="560" height="560" loading="lazy" />
+            <img src={PHOTOS.aboutFounder} alt="Mr. Prakash Vishwakarma, founder" width="560" height="560" loading="lazy" />
           </figure>
           <div className="prose" data-reveal>
             <p className="eyebrow">The founder</p>
@@ -66,7 +66,7 @@ export default function About() {
       </section>
 
       <section className="motto">
-        <div className="motto__bg" style={{ backgroundImage: 'url(/static/people/drimage1.png)' }} aria-hidden="true" />
+        <div className="motto__bg" style={{ backgroundImage: `url(${PHOTOS.aboutBanner})` }} aria-hidden="true" />
         <div className="container center" data-reveal>
           <p className="eyebrow eyebrow--light">Our Moto</p>
           <h2>{ABOUT.motto}</h2>
@@ -92,7 +92,7 @@ export default function About() {
               ))}
             </div>
           </div>
-          <img className="why-split__img" src="/static/people/drimage2.png" alt="" width="328" height="600" loading="lazy" data-reveal />
+          <img className="why-split__img" src={PHOTOS.aboutWhy} alt="" width="328" height="600" loading="lazy" data-reveal />
         </div>
       </section>
       <CtaBand />

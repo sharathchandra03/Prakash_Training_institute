@@ -43,14 +43,19 @@ export function CoursePath({ courses }) {
     const max = t.scrollWidth - t.clientWidth;
     setSt({ prev: t.scrollLeft > 4, next: t.scrollLeft < max - 4, w: max > 4 ? (t.clientWidth / t.scrollWidth) * 100 : 100, x: max > 4 ? (t.scrollLeft / t.scrollWidth) * 100 : 0 });
     const img = t.querySelector('.ccd__img');
-    if (img) t.closest('.cslider')?.style.setProperty('--cslider-img-mid', `${img.offsetHeight / 2}px`);
+    const el = t.closest('.cslider');
+    if (img && el) el.style.setProperty('--cslider-img-mid', `${img.getBoundingClientRect().height / 2}px`);
   }, []);
   useEffect(() => {
-    measure();
     const t = track.current;
+    if (!t) return;
     const ro = new ResizeObserver(measure);
     ro.observe(t);
-    return () => ro.disconnect();
+    const imgEl = t.querySelector('.ccd__img');
+    if (imgEl) ro.observe(imgEl);
+    measure();
+    const raf = requestAnimationFrame(measure);
+    return () => { ro.disconnect(); cancelAnimationFrame(raf); };
   }, [measure, courses.length]);
   const step = () => {
     const card = track.current?.querySelector('.ccd');

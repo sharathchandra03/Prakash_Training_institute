@@ -35,17 +35,26 @@ function split_benefits(string $html): array
     return [$intro, $items];
 }
 
+/** Three short selling points for the course cards: the ones written in the admin, else the first benefits. */
+function course_points(array $c, array $benefits): array
+{
+    $own = array_values(array_filter(array_map('trim', preg_split('/\R/', (string)($c['card_points'] ?? '')) ?: [])));
+    return array_slice($own ?: $benefits, 0, 3);
+}
 function course_tags(array $c): array
 {
     $n = mb_strtolower($c['name'] . ' ' . $c['subtitle']);
     $tags = [];
+    $kind = (string)($c['kind'] ?? '');
+    if ($kind === 'master') return ['advanced', 'mobile', 'laptop', 'iphone', 'android', 'macbook'];
+    if ($kind === 'custom') return ['custom'];
+    if ($kind === 'combo') return ['combo', 'mobile', 'laptop', 'iphone', 'android', 'macbook'];
     if (str_contains($n, 'iphone')) $tags[] = 'iphone';
     if (str_contains($n, 'android')) $tags[] = 'android';
     if (str_contains($n, 'laptop')) $tags[] = 'laptop';
     if (str_contains($n, 'macbook')) $tags[] = 'macbook';
     if (str_contains($n, 'mobile') || str_contains($n, 'iphone') || str_contains($n, 'android')) $tags[] = 'mobile';
     if (str_contains($n, 'mobile') && str_contains($n, 'laptop')) { $tags[] = 'iphone'; $tags[] = 'android'; }
-    if (is_weekend($c)) $tags[] = 'weekend';
     return array_values(array_unique($tags));
 }
 function is_weekend(array $c): bool
@@ -70,10 +79,13 @@ function course_public(array $c): array
         'summary'    => $c['short_dec'],
         'intro_html' => $intro,
         'benefits'   => $benefits,
-        'duration'   => duration_text((int)$c['duration'], (int)$c['duration_type']),
+        'duration'   => trim((string)($c['duration_label'] ?? '')) !== '' ? trim((string)$c['duration_label']) : ((int)$c['duration'] > 0 ? duration_text((int)$c['duration'], (int)$c['duration_type']) : 'Shared when you enquire'),
         'weekend'    => is_weekend($c),
         'timing'     => $c['timing'],
-        'token_fee'  => (int)$c['price'],
+        'kind'       => (string)($c['kind'] ?? ''),
+        'level'      => (string)($c['course_level'] ?? ''),
+        'cta_label'  => trim((string)($c['cta_label'] ?? '')) !== '' ? trim((string)$c['cta_label']) : 'Enrol Now',
+        'points'     => course_points($c, $benefits),
         'image'      => image_url('course', $c['logo']),
         'banner'     => image_url('course', $c['back_logo']),
         'youtube_id' => youtube_id($c['youtube_link']),

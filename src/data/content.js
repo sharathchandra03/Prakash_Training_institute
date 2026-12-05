@@ -7,9 +7,9 @@ export const HOME = {
   heroTitle: 'Best Mobile & Laptop Repair Training Institute In India',
   heroHighlight: 'Mobile & Laptop',
   heroLead: 'Mastering Repair Excellence, Training Tomorrow’s Experts. Your Trusted Partner in Cutting-Edge Smartphone & Laptop Repairs Advanced Training Institute.',
-  coursesEyebrow: 'Trending Courses',
-  coursesTitle: 'Choose From Our Best Featured Courses',
-  coursesLead: 'Elevate Your Skills in iPhone, Android, Laptop, and MacBook Repairs with Expert Training and Practical Expertise.',
+  coursesEyebrow: 'Our courses',
+  coursesTitle: 'Five courses. One for wherever you are today.',
+  coursesLead: 'Start from zero with mobile, laptop or both, plan a course around your own topics, or step up to Master Level if you already repair for a living.',
   interestTitle: 'Choose Your Area of Interest',
   interestLead: 'Select the field you’re most passionate about to explore tailored content and opportunities.',
   aboutTitle: 'About Us',
@@ -93,8 +93,14 @@ export const CONTACT = {
 };
 
 export const COURSE_PAGE = {
-  lastUpdated: '13 November 2025',
-  allUpdated: 'All Updated Lessons',
+  allUpdated: 'Latest curriculum',
+  pathStartTitle: 'No experience needed',
+  pathStartLead: 'Pick a skill and learn it from the ground up, with hands-on practice on real devices.',
+  pathMoreTitle: 'Already have some skills?',
+  pathMoreLead: 'Plan a course around exactly what you need, or step up to advanced repair.',
+  compareTitle: 'Compare the courses',
+  helpTitle: 'Not sure which course to choose?',
+  helpText: 'Tell us what you do today and what you want to be able to repair. Our team will suggest the right course and the next batch dates.',
 };
 
 

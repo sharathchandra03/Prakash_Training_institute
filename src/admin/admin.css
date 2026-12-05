@@ -194,3 +194,4 @@
 .af--check .af__label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .crow--menu { grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; }
 .crow--menu input[type=text], .crow--menu input:not([type]) { font: inherit; padding: .5em .7em; border: 1.5px solid #cdd7e5; border-radius: 9px; }
+.acourse__ph { aspect-ratio: 16 / 9; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(150deg, #06142e, #0f3470); color: #9fb4d8; font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .1em; }

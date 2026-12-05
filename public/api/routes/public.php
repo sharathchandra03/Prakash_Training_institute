@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 /** Everything the public website needs in one request. */
 route('GET', '/bootstrap', function () {
+    // After a new version is deployed, create any new tables/columns before reading them.
+    try { run_migrations(); } catch (Throwable $e) { log_error($e); }
     $courses = array_map('course_public', all('SELECT * FROM tbl_course WHERE status = 1 ORDER BY _id ASC'));
     $links = all('SELECT ci.course_id, ci.instructors_id FROM tbl_course_instructors ci WHERE ci.status = 1');
     $byInstructor = [];

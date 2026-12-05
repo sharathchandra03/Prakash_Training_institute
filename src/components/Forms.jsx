@@ -126,7 +126,11 @@ export function CallbackForm({ course = '', button = 'Request a call back', with
   );
 }
 
-export function EnrolForm({ course = '' }) {
+const MSG = {
+  custom: { label: 'Which topics do you want to learn?', ph: 'For example: iPhone charging faults, micro-soldering, laptop motherboard power faults...' },
+  master: { label: 'Tell us about your repair experience', ph: 'What devices do you repair now, for how long, and which tracks interest you (Advanced Mobile, Advanced Laptop or both)?' },
+};
+export function EnrolForm({ course = '', kind = '' }) {
   const uid = useId();
   const f = useForm('enrol', { name: '', phone: '', email: '', city: '', course, batch: BATCHES[0], language: LANGUAGES[0], message: '', consent: false });
   return (
@@ -159,8 +163,8 @@ export function EnrolForm({ course = '' }) {
       <Field id={`${uid}l`} label="Preferred language of instruction">
         <select {...inputProps(`${uid}l`, 'language', f)}>{LANGUAGES.map((l) => <option key={l}>{l}</option>)}</select>
       </Field>
-      <Field id={`${uid}m`} label="Anything we should know?">
-        <textarea {...inputProps(`${uid}m`, 'message', f, { rows: 3, maxLength: 1000, placeholder: 'Your experience level, questions, preferred start date...' })} />
+      <Field id={`${uid}m`} label={MSG[kind]?.label || 'Anything we should know?'}>
+        <textarea {...inputProps(`${uid}m`, 'message', f, { rows: MSG[kind] ? 5 : 3, maxLength: 1000, placeholder: MSG[kind]?.ph || 'Your experience level, questions, preferred start date...' })} />
       </Field>
       <div className={`check${f.errors.consent ? ' has-error' : ''}`}>
         <input id={`${uid}k`} type="checkbox" name="consent" checked={f.values.consent} onChange={f.onChange} />

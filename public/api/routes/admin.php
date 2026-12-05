@@ -63,7 +63,9 @@ function course_admin(array $c): array
         'category_id' => (int)$c['category_id'], 'description' => clean_html((string)$c['description']),
         'logo' => image_url('course', $c['logo']), 'back_logo' => image_url('course', $c['back_logo']),
         'duration' => (int)$c['duration'], 'duration_type' => (int)$c['duration_type'], 'youtube_link' => (string)$c['youtube_link'],
-        'timing' => $c['timing'], 'price' => (int)$c['price'], 'status' => (int)$c['status'],
+        'timing' => $c['timing'], 'status' => (int)$c['status'],
+        'kind' => (string)($c['kind'] ?? ''), 'course_level' => (string)($c['course_level'] ?? ''), 'cta_label' => (string)($c['cta_label'] ?? ''),
+        'duration_label' => (string)($c['duration_label'] ?? ''), 'card_points' => (string)($c['card_points'] ?? ''),
         'slug' => slugify($c['name']), 'updated_at' => $c['updated_at'],
     ];
 }
@@ -92,30 +94,31 @@ function save_course(?array $existing): array
         'name' => str_in('name', 200), 'subtitle' => str_in('subtitle', 250), 'short_dec' => text_in('short_dec', 600),
         'category_id' => int_in('category_id', 1), 'description' => clean_html((string)(body()['description'] ?? '')),
         'duration' => int_in('duration', 0), 'duration_type' => int_in('duration_type', 0), 'youtube_link' => str_in('youtube_link', 250),
-        'timing' => str_in('timing', 120), 'price' => int_in('price', 0),
+        'timing' => str_in('timing', 160),
+        'kind' => str_in('kind', 20), 'course_level' => str_in('course_level', 80), 'cta_label' => str_in('cta_label', 60),
+        'duration_label' => str_in('duration_label', 160), 'card_points' => text_in('card_points', 600),
     ];
+    if (!in_array($d['kind'], ['mobile', 'laptop', 'combo', 'custom', 'master', ''], true)) $d['kind'] = '';
     $e = [];
     if (mb_strlen($d['name']) < 3) $e['name'] = 'Enter the course name.';
     elseif (one('SELECT _id FROM tbl_course WHERE name = ? AND _id <> ?', [$d['name'], $existing['_id'] ?? 0])) $e['name'] = 'Another course already has this name.';
-    if ($d['duration'] < 1) $e['duration'] = 'Enter the duration.';
+    if ($d['duration'] < 1 && $d['duration_label'] === '') $e['duration_label'] = 'Enter the duration text, for example “30 days”.';
     if (!in_array($d['duration_type'], [0, 1, 2], true)) $e['duration_type'] = 'Choose days, months or years.';
-    if ($d['price'] < 0) $e['price'] = 'Enter a valid token fee.';
     if ($d['timing'] === '') $e['timing'] = 'Enter the class timing.';
     if ($d['youtube_link'] !== '' && youtube_id($d['youtube_link']) === '') $e['youtube_link'] = 'Paste a YouTube video link.';
-    if (!$existing && empty($_FILES['logo']['name'])) $e['logo'] = 'Upload the course card image.';
     if ($e) fail(422, 'Please fix the highlighted fields.', $e);
 
     $logo = save_upload('logo', 'course', ['image'], 5);
     $back = save_upload('back_logo', 'course', ['image'], 5);
     if ($existing) {
-        q('UPDATE tbl_course SET name=?, subtitle=?, short_dec=?, category_id=?, description=?, logo=?, back_logo=?, duration=?, duration_type=?, youtube_link=?, timing=?, price=?, updated_at=? WHERE _id=?',
+        q('UPDATE tbl_course SET name=?, subtitle=?, short_dec=?, category_id=?, description=?, logo=?, back_logo=?, duration=?, duration_type=?, youtube_link=?, timing=?, kind=?, course_level=?, cta_label=?, duration_label=?, card_points=?, updated_at=? WHERE _id=?',
             [$d['name'], $d['subtitle'], $d['short_dec'], $d['category_id'], $d['description'], $logo ?? $existing['logo'], $back ?? $existing['back_logo'],
-             $d['duration'], $d['duration_type'], $d['youtube_link'], $d['timing'], $d['price'], now(), $existing['_id']]);
+             $d['duration'], $d['duration_type'], $d['youtube_link'], $d['timing'], $d['kind'], $d['course_level'], $d['cta_label'], $d['duration_label'], $d['card_points'], now(), $existing['_id']]);
         $id = (int)$existing['_id'];
     } else {
-        q('INSERT INTO tbl_course (name, subtitle, short_dec, category_id, description, logo, back_logo, duration, duration_type, youtube_link, timing, price, rating, status, created_at, updated_at)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,0,1,?,?)',
-            [$d['name'], $d['subtitle'], $d['short_dec'], $d['category_id'], $d['description'], $logo, $back ?? '', $d['duration'], $d['duration_type'], $d['youtube_link'], $d['timing'], $d['price'], now(), now()]);
+        q('INSERT INTO tbl_course (name, subtitle, short_dec, category_id, description, logo, back_logo, duration, duration_type, youtube_link, timing, price, rating, status, created_at, updated_at, kind, course_level, cta_label, duration_label, card_points)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,0,0,1,?,?,?,?,?,?,?)',
+            [$d['name'], $d['subtitle'], $d['short_dec'], $d['category_id'], $d['description'], $logo ?? '', $back ?? '', $d['duration'], $d['duration_type'], $d['youtube_link'], $d['timing'], now(), now(), $d['kind'], $d['course_level'], $d['cta_label'], $d['duration_label'], $d['card_points']]);
         $id = (int)db()->lastInsertId();
     }
     return course_admin(one('SELECT * FROM tbl_course WHERE _id = ?', [$id]));

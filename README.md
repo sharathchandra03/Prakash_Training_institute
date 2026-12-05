@@ -21,7 +21,7 @@ Pictures you upload in the admin are stored in `images/media` on the server and 
 - **Website content**: edit the text and pictures of the Home, About and Founder pages, the home banner photo,
   phone numbers, address, social links, FAQs, reviews, gallery photos and more. "Use original text" undoes edits.
 - **Pictures**: upload once, use anywhere (content, blog cover, inside articles). Big photos are resized automatically.
-- **Courses, Trainers, Policy pages, Settings** (student count, founded year, Google reviews link, Analytics ID).
+- **Courses**: five courses (Mobile, Laptop, Combo, Customised, Master Level). Each has its own button text, level label, duration text and three card points. There is no token fee. **Trainers, Policy pages, Site settings** (phones, social links, logo, menu, announcement bar, Google texts, numbers, tracking).
 - **Enquiries and Messages** from the website forms (also emailed to the alert address).
 ### The blog editor
 Text style (large, medium, small heading, quote), text size, font, line spacing, bold, italic, underline, colours,
@@ -64,7 +64,7 @@ have their own Google title, description and cover picture. The server cleans al
 
 | What | File |
 | --- | --- |
-| Courses (name, text, duration, timing, token fee, video) | `src/data/courses.json` |
+| Courses (text, duration, timing, button text, level, picture, video) | Admin > Courses (`src/data/courses.json` is only an offline copy) |
 | Phones, address, social links, FAQs, reviews, stats, founder timeline | `src/data/site.js` |
 | Terms, Privacy, Cookie policy | `src/data/legal.json` |
 | Page layouts and copy | `src/pages/*.jsx` |

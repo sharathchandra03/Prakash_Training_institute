@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { HeroBoard, FieldBoard } from '../components/Pcb';
-import { CourseCard, CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
+import { CoursePath } from '../components/CoursePath';
+import { CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
 import { EVENT_PHOTOS, GALLERY, HERO_SLIDES, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
@@ -66,7 +67,6 @@ function HeroPhotos({ slides }) {
     </figure>
   );
 }
-const FEATURED = 'mobile-and-laptop-repair-course'; // the combo course (placement on completion)
 
 export default function Home() {
   useSeo({ path: '' });
@@ -122,8 +122,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COURSES bento */}
-      <section className="sec">
+      {/* COURSES: the five courses as a learning path */}
+      <section className="sec courses-sec" id="courses">
         <div className="container">
           <header className="head head--split" data-reveal>
             <div>
@@ -132,15 +132,10 @@ export default function Home() {
             </div>
             <p>{HOME.coursesLead}</p>
           </header>
-          <div className="bento">
-            {[...courses].sort((a, b) => (b.slug === FEATURED) - (a.slug === FEATURED)).map((c) => (
-              <CourseCard key={c.slug} c={c} n={courses.indexOf(c) + 1} big={c.slug === FEATURED} />
-            ))}
-          </div>
+          <CoursePath courses={courses} />
           <p className="center"><Link className="btn btn--line" to="/courses"><span>Compare all courses <Icon name="arrow" size={16} /></span></Link></p>
         </div>
       </section>
-
       {/* AREA OF INTEREST: device slots */}
       <section className="sec sec--tint">
         <div className="container">

@@ -57,10 +57,15 @@
   "redirects": {
     "about": "about-us",
     "founder": "dr-prakash-vishwakarma",
-    "contact": "contactus"
+    "contact": "contactus",
+    "courses/android-phone-repair-course": "courses/mobile-repair-course-android-and-iphone",
+    "courses/iphone-repair-course": "courses/mobile-repair-course-android-and-iphone",
+    "courses/laptop-with-macbook-repair-course": "courses/laptop-repair-course-windows-and-macbook",
+    "courses/laptop-and-macbook-repair-course-weekend": "courses/laptop-repair-course-windows-and-macbook",
+    "courses/mobile-and-laptop-repair-course": "courses/combo-course-mobile-and-laptop-repair"
   },
   "organization": {
-    "telephone": "+919945499971",
+    "telephone": "+919880264324",
     "foundingDate": "2000",
     "address": {
       "streetAddress": "35, 3rd Floor, Near Pillar No. 87, Chinmaya Mission Hospital Road, Stage 2, Eshwara Layout, Indiranagar",

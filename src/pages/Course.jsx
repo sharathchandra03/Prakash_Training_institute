@@ -1,11 +1,12 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { MiniBoard } from '../components/Pcb';
-import { CourseCard, CtaBand, FaqList, TrainerCard, VideoPreview } from '../components/Blocks';
+import { CtaBand, FaqList, TrainerCard, VideoPreview } from '../components/Blocks';
+import { CourseArt, PathCard } from '../components/CoursePath';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
-import { REDIRECTS, SITE, rupees, waLink } from '../data/site';
-import { COURSE_PAGE, FOUNDER_TRAINER } from '../data/content';
+import { REDIRECTS, SITE, waLink } from '../data/site';
+import { FOUNDER_TRAINER } from '../data/content';
 import { useData } from '../lib/data';
 import NotFound from './NotFound';
 
@@ -34,25 +35,24 @@ export default function Course() {
               <Link to="/courses">Courses</Link><span className="crumbs__sep">/</span>
               <span aria-current="page">{c.name}</span>
             </nav>
-            <p className="eyebrow eyebrow--light">Course {String(n).padStart(2, '0')} · {COURSE_PAGE.allUpdated}</p>
+            <p className="eyebrow eyebrow--light">Course {String(n).padStart(2, '0')}{c.level ? ` · ${c.level}` : ''}</p>
             <h1>{c.name}</h1>
             <p className="lead">{c.subtitle}</p>
             <p className="chero__summary">{c.summary}</p>
             <div className="hero__act">
-              <Link className="btn btn--saffron btn--lg" to={`/enquire?course=${c.slug}`}><span>Enrol Now <Icon name="arrow" size={18} /></span></Link>
+              <Link className="btn btn--saffron btn--lg" to={`/enquire?course=${c.slug}`}><span>{c.cta_label} <Icon name="arrow" size={18} /></span></Link>
               <a className="btn btn--glass btn--lg" href={waLink(`Hi, I want to know about the ${c.name}`)} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={18} /> Ask on WhatsApp</span></a>
             </div>
-            <p className="chero__updated"><Icon name="calendar" size={16} /> Latest Curriculum · Last updated {COURSE_PAGE.lastUpdated}</p>
           </div>
           <figure className="screen">
-            <img src={c.image} alt={c.name} width="800" height="450" />
+            {c.image ? <img src={c.image} alt={c.name} width="800" height="450" /> : <CourseArt kind={c.kind || 'mobile'} large />}
           </figure>
         </div>
         <div className="container">
           <dl className="readouts">
             <div><dt><Icon name="calendar" size={18} /> Course Duration</dt><dd>{c.duration}</dd></div>
             <div><dt><Icon name="clock" size={18} /> Timings</dt><dd>{c.timing}</dd></div>
-            <div><dt><Icon name="award" size={18} /> Token Fee</dt><dd>{rupees(c.token_fee)}</dd></div>
+            {c.level && <div><dt><Icon name="award" size={18} /> Level</dt><dd>{c.level}</dd></div>}
             <div><dt><Icon name="language" size={18} /> Languages</dt><dd>7 languages</dd></div>
           </dl>
         </div>
@@ -90,13 +90,14 @@ export default function Course() {
               <dl className="info">
                 <div><dt>Course Duration</dt><dd>{c.duration}</dd></div>
                 <div><dt>Timings</dt><dd>{c.timing}</dd></div>
-                <div><dt>Token Fee</dt><dd>{rupees(c.token_fee)}</dd></div>
+                {c.level && <div><dt>Level</dt><dd>{c.level}</dd></div>}
               </dl>
-              <Link className="btn btn--saffron btn--block" to={`/enquire?course=${c.slug}`}><span>Enrol Now <Icon name="arrow" size={18} /></span></Link>
-              <p className="muted small center">Send an enrolment request and our team will call you with batch dates.</p>
+              {c.kind === 'master' && <p className="notfresh"><Icon name="lock" size={16} /> Not for freshers. Please tell us about your repair experience when you apply.</p>}
+              <Link className="btn btn--saffron btn--block" to={`/enquire?course=${c.slug}`}><span>{c.cta_label} <Icon name="arrow" size={18} /></span></Link>
+              <p className="muted small center">Fill a short form and our team will call you with batch dates and the course fee.</p>
               <hr />
               <h3>Request a Callback</h3>
-              <p className="muted">Quick contact. Share your details and we will confirm the next batch date and the full course fee.</p>
+              <p className="muted">Quick contact. Share your details and we will confirm the next batch date and the course fee.</p>
               <CallbackForm course={c.name} button="Submit" withComment />
               <hr />
               <div className="side-contact">
@@ -110,7 +111,7 @@ export default function Course() {
       <section className="sec sec--tint">
         <div className="container">
           <header className="head" data-reveal><p className="eyebrow">Keep exploring</p><h2>Other courses you may like</h2></header>
-          <div className="grid3">{related.map((r) => <CourseCard key={r.slug} c={r} n={courses.indexOf(r) + 1} />)}</div>
+          <div className="grid3">{related.map((r) => <PathCard key={r.slug} c={r} n={courses.indexOf(r) + 1} />)}</div>
         </div>
       </section>
       <CtaBand />

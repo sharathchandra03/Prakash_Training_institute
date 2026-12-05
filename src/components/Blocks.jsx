@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
 import { FieldBoard, MiniBoard } from './Pcb';
-import { FAQS, SITE, rupees, waLink } from '../data/site';
+import { FAQS, SITE, waLink } from '../data/site';
 import { COURSE_PAGE, HOME } from '../data/content';
 
 /** Inner-page banner with its own animated trace layout and a ghost word that fits inside the banner. */
@@ -86,61 +86,6 @@ export function FaqList({ items = FAQS }) {
       <p>{a}</p>
     </details>
   ));
-}
-
-/** Course card used in the home bento grid and related lists. */
-export function CourseCard({ c, n, big = false }) {
-  return (
-    <article className={`ccard spot${big ? ' ccard--big' : ''}`} data-reveal>
-      <Link className="ccard__img" to={`/courses/${c.slug}`} tabIndex={-1} aria-hidden="true">
-        <img src={c.image} alt="" width="800" height="450" loading="lazy" />
-      </Link>
-      <div className="ccard__body">
-        <div className="ccard__top">
-          <span className="ccard__no">{String(n).padStart(2, '0')}</span>
-          {c.weekend && <span className="tag">Weekend batch</span>}
-        </div>
-        <h3><Link to={`/courses/${c.slug}`}>{c.name}</Link></h3>
-        <p>{c.subtitle}</p>
-        <ul className="ccard__meta">
-          <li><Icon name="calendar" size={16} /> {COURSE_PAGE.allUpdated} | {c.duration}</li>
-          <li><Icon name="clock" size={16} /> {c.timing}</li>
-        </ul>
-        <div className="ccard__foot">
-          <span className="fee"><small>Token fee</small>{rupees(c.token_fee)}</span>
-          <Link className="link-arrow" to={`/courses/${c.slug}`}>View course <Icon name="arrow" size={16} /></Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/** Horizontal course row with a numbered spec sheet, for the Courses page. */
-export function CourseRow({ c, n }) {
-  return (
-    <article className="crow spot" data-reveal>
-      <Link className="crow__img" to={`/courses/${c.slug}`} tabIndex={-1} aria-hidden="true">
-        <img src={c.image} alt="" width="800" height="450" loading="lazy" />
-      </Link>
-      <div className="crow__body">
-        <div className="ccard__top">
-          <span className="ccard__no">{String(n).padStart(2, '0')}</span>
-          {c.weekend && <span className="tag">Weekend batch</span>}
-        </div>
-        <h3><Link to={`/courses/${c.slug}`}>{c.name}</Link></h3>
-        <p>{c.subtitle}</p>
-        <dl className="spec">
-          <div><dt>Duration</dt><dd>{c.duration}</dd></div>
-          <div><dt>Timing</dt><dd>{c.timing}</dd></div>
-          <div><dt>Token fee</dt><dd>{rupees(c.token_fee)}</dd></div>
-        </dl>
-        <div className="crow__act">
-          <Link className="btn btn--blue btn--sm" to={`/courses/${c.slug}`}><span>View course <Icon name="arrow" size={16} /></span></Link>
-          <Link className="btn btn--line btn--sm" to={`/enquire?course=${c.slug}`}><span>Enrol</span></Link>
-        </div>
-      </div>
-    </article>
-  );
 }
 
 /** Click-to-load YouTube preview: no third-party iframe or cookies until the visitor presses play. */

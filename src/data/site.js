@@ -15,7 +15,6 @@ export const SITE = {
   mapEmbed:
     'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d497651.64121836796!2d77.633736!3d12.978027!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae177e63d7f9e9%3A0xb7b68a47ba8405cb!2sPrakash%20Cellular%20Service%20-%20Training%20Center!5e0!3m2!1sen!2sus!4v1755152618231!5m2!1sen!2sus',
   phones: [
-    { label: '+91 99454 99971', tel: '+919945499971', wa: '919945499971' },
     { label: '+91 98802 64324', tel: '+919880264324', wa: '919880264324' },
   ],
   social: {
@@ -51,9 +50,10 @@ export const FILTERS = {
   all: 'All courses',
   mobile: 'Mobile',
   laptop: 'Laptop & MacBook',
+  advanced: 'Advanced',
   iphone: 'iPhone',
   android: 'Android',
-  weekend: 'Weekend batch',
+  macbook: 'MacBook',
 };
 
 export const INTERESTS = [
@@ -97,10 +97,16 @@ export const REDIRECTS = {
   '/about': '/about-us',
   '/founder': '/dr-prakash-vishwakarma',
   '/contact': '/contactus',
+  // Courses of the old list now live in the new five-course list.
+  '/courses/android-phone-repair-course': '/courses/mobile-repair-course-android-and-iphone',
+  '/courses/iphone-repair-course': '/courses/mobile-repair-course-android-and-iphone',
   '/courses/mobile-repair-course-–-android-&-iphone': '/courses/mobile-repair-course-android-and-iphone',
-  '/courses/mobile-and-laptop-repairing-course': '/courses/mobile-and-laptop-repair-course',
-  '/courses/android-phone-repairing-course': '/courses/android-phone-repair-course',
-  '/courses/laptop-with-macbook-repairing-course': '/courses/laptop-with-macbook-repair-course',
+  '/courses/laptop-with-macbook-repair-course': '/courses/laptop-repair-course-windows-and-macbook',
+  '/courses/laptop-and-macbook-repair-course-weekend': '/courses/laptop-repair-course-windows-and-macbook',
+  '/courses/laptop-with-macbook-repairing-course': '/courses/laptop-repair-course-windows-and-macbook',
+  '/courses/mobile-and-laptop-repair-course': '/courses/combo-course-mobile-and-laptop-repair',
+  '/courses/mobile-and-laptop-repairing-course': '/courses/combo-course-mobile-and-laptop-repair',
+  '/courses/android-phone-repairing-course': '/courses/mobile-repair-course-android-and-iphone',
 };
 
 export const LANGUAGES = ['Hindi', 'English', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'Nepali'];
@@ -130,4 +136,3 @@ export const GALLERY = Array.from({ length: 20 }, (_, i) => `/static/gallery/g${
 export const waLink = (text = OPTIONS.whatsapp.message) =>
   `https://wa.me/${OPTIONS.whatsapp.number || SITE.phones[0]?.wa || ''}?text=${encodeURIComponent(text)}`;
 
-export const rupees = (n) => '₹' + Number(n).toLocaleString('en-IN');

@@ -4,11 +4,23 @@ declare(strict_types=1);
 /** Runs every migrations/*.sql file once, in order. Returns the names that ran. */
 function run_migrations(): array
 {
-    db()->exec('CREATE TABLE IF NOT EXISTS pcs_migrations (name VARCHAR(100) PRIMARY KEY, ran_at DATETIME NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
-    $done = array_column(all('SELECT name FROM pcs_migrations'), 'name');
-    $ran = [];
     $files = glob(__DIR__ . '/../migrations/*.sql') ?: [];
     sort($files);
+    db()->exec('CREATE TABLE IF NOT EXISTS pcs_migrations (name VARCHAR(100) PRIMARY KEY, ran_at DATETIME NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+    $done = array_column(all('SELECT name FROM pcs_migrations'), 'name');
+    if (!array_diff(array_map('basename', $files), $done)) return [];   // nothing new: the common case
+    // Only one request may apply updates at a time (two visitors arriving together after a deploy).
+    $got = (int)(one('SELECT GET_LOCK(?, 30) AS g', ['pcs_migrate'])['g'] ?? 0);
+    try {
+        return apply_migrations($files);
+    } finally {
+        if ($got === 1) q('SELECT RELEASE_LOCK(?)', ['pcs_migrate']);
+    }
+}
+function apply_migrations(array $files): array
+{
+    $done = array_column(all('SELECT name FROM pcs_migrations'), 'name');
+    $ran = [];
     foreach ($files as $f) {
         $name = basename($f);
         if (in_array($name, $done, true)) continue;

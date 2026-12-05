@@ -6,12 +6,7 @@
 export const HOME = {
   heroTitle: 'Best Mobile & Laptop Repair Training Institute In India',
   heroHighlight: 'Mobile & Laptop',
-  heroName: 'Dr Prakash Vishwakarma',
-  heroRole: 'Founder & CEO · Training since 2000',
   heroLead: 'Mastering Repair Excellence, Training Tomorrow’s Experts. Your Trusted Partner in Cutting-Edge Smartphone & Laptop Repairs Advanced Training Institute.',
-  slidesEyebrow: 'Inside our center',
-  slidesTitle: 'Life at Prakash Cellular Service',
-  slidesLead: 'Real photos from our labs, classes and events in Indiranagar, Bengaluru.',
   coursesEyebrow: 'Trending Courses',
   coursesTitle: 'Choose From Our Best Featured Courses',
   coursesLead: 'Elevate Your Skills in iPhone, Android, Laptop, and MacBook Repairs with Expert Training and Practical Expertise.',
@@ -113,7 +108,6 @@ export const FOUNDER_TRAINER = {
 };
 /** Pictures used on the pages. Change them in Admin > Website content > Pictures. */
 export const PHOTOS = {
-  heroOwner: '/static/people/drimage.png',
   homeAbout: '/static/people/about.png',
   homeCounsel: '/static/people/person.png',
   homeWithUs: '/static/people/withus.png',

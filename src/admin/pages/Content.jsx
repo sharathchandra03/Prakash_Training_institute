@@ -7,7 +7,7 @@ import { ImageField } from '../media';
 import { Notice } from '../ui';
 /** Every part of the website text the owner can change. The editor form is built from the text itself. */
 const SECTIONS = [
-  { key: 'PHOTOS', title: 'Pictures on the pages', help: 'The founder photo in the home banner, and the pictures on the Home, About and Founder pages.' },
+  { key: 'PHOTOS', title: 'Pictures on the pages', help: 'The pictures on the Home, About and Founder pages.' },
   { key: 'HOME', title: 'Home page text', help: 'Banner heading and owner name, section headings, "What gives us an edge", call-to-action.' },
   { key: 'SITE', title: 'Phone, address, email and social links', help: 'Shown in the header, footer and contact page.' },
   { key: 'ABOUT', title: 'About us page', help: 'Our story, the founder section, mission and values.' },
@@ -17,7 +17,7 @@ const SECTIONS = [
   { key: 'FAQS', title: 'Frequently asked questions', help: 'Add, change or remove questions.' },
   { key: 'REVIEWS', title: 'Student reviews', help: 'Only add reviews that are real.' },
   { key: 'EVENT_PHOTOS', title: 'Event photos on the Home page', help: 'Photos shown next to the reviews.' },
-  { key: 'SLIDES', title: 'Home page photo slideshow', help: 'The large moving photos on the Home page. Add, remove, reorder and write captions.' },
+  { key: 'HERO_SLIDES', title: 'Home banner photos (slideshow)', help: 'The photos that change every 3 seconds in the Home banner. Add, remove, reorder and change the title and line under each photo.' },
   { key: 'GALLERY', title: 'Gallery photos', help: 'The scrolling photos on the Home page and the Gallery page.' },
   { key: 'WHY', title: 'Why choose us (4 cards)', help: 'Title, text and icon picture of each card.', fixed: true },
   { key: 'INTERESTS', title: 'Area of interest cards', help: 'The four device cards on the Home page.', fixed: true },
@@ -32,10 +32,10 @@ const HINTS = {
   wa: 'WhatsApp number: country code and digits only, e.g. 919945499971',
   mapEmbed: 'Google Maps address of the map: Maps > Share > Embed a map > copy only the link inside src="..."',
   heroHighlight: 'The part of the banner heading shown in orange. It must match the heading text exactly.',
-  heroOwner: 'The big photo in the home banner. A sharp, well lit picture of Prakash works best (at least 1000 px wide).',
+  focus: 'Which part of the picture stays visible in the tall frame: left % and top %. Example: 50% 30% (centre, a little up). Try a few values.',
   src: 'Picture',
 };
-const LABELS = { img: 'Picture', src: 'Picture', alt: 'Picture description (for Google and screen readers)', tel: 'Phone number (for calling)', wa: 'WhatsApp number', heroOwner: 'Home banner: founder photo' };
+const LABELS = { img: 'Picture', src: 'Picture', alt: 'Picture description (for Google and screen readers)', tel: 'Phone number (for calling)', wa: 'WhatsApp number', focus: 'Visible part of the picture', title: 'Title on the photo', text: 'Line under the title' };
 const humanize = (k) => LABELS[k] || String(k).replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
 const IMG_RE = /^\/(static|images)\/.+\.(png|jpe?g|webp|gif)$/i;
 const isImage = (k, v) => typeof v === 'string' && (IMG_RE.test(v) || (/^(img|src|image|photo|cover)$/i.test(k) && v === ''));

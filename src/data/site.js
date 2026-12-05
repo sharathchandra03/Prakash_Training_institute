@@ -95,16 +95,17 @@ export const JOURNEY = [
   { year: 'Today', title: '24,000 sq. ft. center', text: 'A repair and training center where hundreds train and thousands of devices are repaired every year.' },
 ];
 
-/** The photo slideshow on the Home page. Change the pictures and captions in Admin > Website content. */
-export const SLIDES = [
-  { src: '/static/gallery/g12.png', caption: 'Our founder on stage with students and guests' },
-  { src: '/static/gallery/g2.png', caption: 'Our repair lab with a soldering and test station for every student' },
-  { src: '/static/gallery/g7.png', caption: 'A full seminar hall at one of our events' },
-  { src: '/static/gallery/g15.png', caption: 'Hands-on workshop at the center' },
-  { src: '/static/gallery/g3.png', caption: 'Hot-air and soldering stations in the lab' },
-  { src: '/static/gallery/g16.png', caption: 'Award presentation at an event' },
-  { src: '/static/gallery/g14.png', caption: 'Learning with a live demonstration on the big screen' },
-  { src: '/static/gallery/g6.png', caption: 'Our students together at a seminar' },
+/**
+ * The pictures that change every 3 seconds in the Home page banner. Change them in Admin > Website content.
+ * focus = which part of the picture stays visible in the tall frame (left% top%).
+ */
+export const HERO_SLIDES = [
+  { src: '/static/people/drimage.png', focus: '57% 22%', title: 'Dr Prakash Vishwakarma', text: 'Founder & CEO · Training since 2000' },
+  { src: '/static/gallery/g12.png', focus: '7% 40%', title: 'Teaching on stage', text: 'Live sessions with students and guests' },
+  { src: '/static/gallery/g15.png', focus: '67% 40%', title: 'Hands-on workshops', text: 'Learn on real devices' },
+  { src: '/static/gallery/g2.png', focus: '50% 50%', title: 'Our repair lab', text: 'A soldering and test station for every student' },
+  { src: '/static/people/drimage3.png', focus: '61% 40%', title: 'Celebrating success', text: 'Awards and milestones at our center' },
+  { src: '/static/gallery/g7.png', focus: '50% 50%', title: 'Seminars at our center', text: 'A full hall of students and trainers' },
 ];
 export const GALLERY = Array.from({ length: 20 }, (_, i) => `/static/gallery/g${i + 1}.png`);
 

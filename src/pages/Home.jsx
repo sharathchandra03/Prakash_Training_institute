@@ -1,11 +1,11 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { ChipBadge, HeroBoard, FieldBoard } from '../components/Pcb';
 import { CourseCard, CtaBand, EventPhoto, FaqList, ReviewCard, TrainerCard } from '../components/Blocks';
 import { CallbackForm } from '../components/Forms';
 import useSeo from '../hooks/useSeo';
-import Slideshow from '../components/Slideshow';
-import { EVENT_PHOTOS, GALLERY, SLIDES, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
+import { EVENT_PHOTOS, GALLERY, HERO_SLIDES, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
 import { FOUNDER_TRAINER, HOME, PHOTOS } from '../data/content';
 import { useData } from '../lib/data';
 
@@ -14,6 +14,51 @@ function Highlighted({ text, mark }) {
   const i = mark ? text.indexOf(mark) : -1;
   if (i < 0) return text;
   return <>{text.slice(0, i)}<span className="hl">{mark}</span>{text.slice(i + mark.length)}</>;
+}
+const HERO_DELAY = 3000;
+/** The arched photo frame in the banner. Pictures change every 3 seconds (not when "reduce motion" is on). */
+function HeroPhotos({ slides, years }) {
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const n = slides.length;
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const on = (e) => setReduced(e.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  useEffect(() => {
+    if (n < 2 || hold || reduced) return undefined;
+    const t = setTimeout(() => setI((x) => (x + 1) % n), HERO_DELAY);
+    return () => clearTimeout(t);
+  }, [i, n, hold, reduced]);
+  if (!n) return null;
+  const cur = slides[i % n];
+  return (
+    <figure className="owner" aria-roledescription="carousel" aria-label="Photos of our founder and our center"
+      onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      <div className="owner__frame">
+        {slides.map((s, k) => (
+          <img key={s.src + k} className={k === i ? 'is-on' : ''} src={s.src} alt={k === i ? `${s.title}. ${s.text}` : ''} aria-hidden={k !== i}
+            style={{ objectPosition: s.focus || '50% 30%' }} width="1000" height="667" loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : undefined} />
+        ))}
+        <span className="owner__tint" aria-hidden="true" />
+        <figcaption className="owner__plate" aria-live="off">
+          <strong key={`t${i}`}>{cur.title}</strong>
+          <span key={`s${i}`}>{cur.text}</span>
+        </figcaption>
+      </div>
+      <ChipBadge />
+      <span className="owner__stat" aria-hidden="true"><b>{years}+</b> years of repair training</span>
+      {n > 1 && (
+        <div className="owner__dots" role="group" aria-label="Choose a photo">
+          {slides.map((s, k) => <button key={s.src + k} type="button" className={k === i ? 'is-on' : ''} aria-label={`Photo ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />)}
+        </div>
+      )}
+    </figure>
+  );
 }
 const FEATURED = 'mobile-and-laptop-repair-course'; // the combo course (placement on completion)
 
@@ -49,18 +94,7 @@ export default function Home() {
             </div>
             <p className="hero__tag">{SITE.tagline}</p>
           </div>
-          <figure className="owner">
-            <div className="owner__frame">
-              <img src={PHOTOS.heroOwner} alt={`${HOME.heroName}, founder of ${SITE.shortName}`} width="1440" height="808" fetchpriority="high" />
-              <span className="owner__tint" aria-hidden="true" />
-              <figcaption className="owner__plate">
-                <strong>{HOME.heroName}</strong>
-                <span>{HOME.heroRole}</span>
-              </figcaption>
-            </div>
-            <ChipBadge />
-            <span className="owner__stat" aria-hidden="true"><b>{years}+</b> years of repair training</span>
-          </figure>
+          <HeroPhotos slides={HERO_SLIDES} years={years} />
         </div>
         <div className="langs" aria-label="Languages of instruction">
           <div className="langs__track">
@@ -69,19 +103,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SLIDESHOW: real photos of the center */}
-      {SLIDES.length > 0 && (
-        <section className="sec sec--navy showcase" aria-labelledby="showcase-title">
-          <div className="container">
-            <header className="head" data-reveal>
-              <p className="eyebrow eyebrow--light">{HOME.slidesEyebrow}</p>
-              <h2 id="showcase-title">{HOME.slidesTitle}</h2>
-              <p>{HOME.slidesLead}</p>
-            </header>
-            <Slideshow slides={SLIDES} />
-          </div>
-        </section>
-      )}
       {/* STATS as bench-meter readouts */}
       <section className="meters" aria-label="Our numbers">
         <div className="container meters__grid">

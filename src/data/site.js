@@ -131,6 +131,9 @@ export const HERO_SLIDES = [
   { src: '/static/people/drimage3.png', focus: '63% 40%', title: 'Celebrating success', text: 'Awards and milestones at our center' },
   { src: '/static/gallery/g7.png', focus: '50% 50%', title: 'Seminars at our center', text: 'A full hall of students and trainers' },
 ];
+/** Photos that slide on the right of the "Why choose us" section (About and Founder pages). Editable in Admin > Website content. */
+export const WHY_SLIDES = ['/static/gallery/g3.png', '/static/gallery/g2.png', '/static/gallery/g15.png'];
+
 export const GALLERY = Array.from({ length: 20 }, (_, i) => `/static/gallery/g${i + 1}.png`);
 
 export const waLink = (text = OPTIONS.whatsapp.message) =>

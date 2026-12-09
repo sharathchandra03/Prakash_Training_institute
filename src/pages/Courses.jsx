@@ -30,26 +30,24 @@ export default function Courses() {
           {list.length > 0 ? <CoursePath courses={list} /> : <p className="center muted">No courses match this filter. <Link to="/courses">Show all courses</Link>.</p>}
         </div>
       </section>
-      <section className="sec sec--tint">
+      <section className="sec sec--tint cmp-sec">
         <div className="container">
           <header className="head" data-reveal><p className="eyebrow">At a glance</p><h2>{COURSE_PAGE.compareTitle}</h2></header>
           <CompareTable courses={courses} />
-          <div className="help" data-reveal>
-            <span className="help__orb help__orb--1" aria-hidden="true" />
-            <span className="help__orb help__orb--2" aria-hidden="true" />
-            <div className="help__copy">
-              <h3>{COURSE_PAGE.helpTitle}</h3>
-              <p>{COURSE_PAGE.helpText}</p>
-            </div>
-            <div className="help__act">
-              <Link className="btn btn--saffron" to="/enquire"><span>Ask our counsellor <Icon name="arrow" size={16} /></span></Link>
-              <a className="btn btn--line" href={`tel:${SITE.phones[0].tel}`}><span><Icon name="phone" size={16} /> {SITE.phones[0].label}</span></a>
-              <a className="btn btn--line" href={waLink('Hi, please help me choose the right course.')} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={16} /> WhatsApp</span></a>
-            </div>
-          </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand
+        eyebrow="Need help choosing?"
+        title={COURSE_PAGE.helpTitle}
+        text={COURSE_PAGE.helpText}
+        actions={(
+          <>
+            <Link className="btn btn--saffron btn--lg" to="/enquire"><span>Ask our counsellor <Icon name="arrow" size={18} /></span></Link>
+            <a className="btn btn--glass btn--lg" href={`tel:${SITE.phones[0].tel}`}><span><Icon name="phone" size={18} /> {SITE.phones[0].label}</span></a>
+            <a className="btn btn--glass btn--lg" href={waLink('Hi, please help me choose the right course.')} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={20} /> WhatsApp</span></a>
+          </>
+        )}
+      />
     </>
   );
 }

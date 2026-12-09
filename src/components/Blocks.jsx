@@ -59,20 +59,59 @@ export function EventPhoto({ p }) {
   );
 }
 
-export function CtaBand() {
+/** Full-height photo slideshow for the right half of a dark section; its left edge fades into the background. */
+export function WhySlides({ images: list }) {
+  const images = (list || []).filter((x) => typeof x === 'string' && x.trim() !== '');
+  const [i, setI] = useState(0);
+  const [reduced, setReduced] = useState(false);
+  const n = images.length;
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const on = (e) => setReduced(e.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  useEffect(() => {
+    if (n < 2 || reduced) return undefined;
+    const t = setTimeout(() => setI((x) => (x + 1) % n), 5500);
+    return () => clearTimeout(t);
+  }, [i, n, reduced]);
+  if (!n) return null;
+  return (
+    <>
+      <div className="why-slides" aria-hidden="true">
+        {images.map((src, k) => <img key={src} className={k === i ? 'is-on' : ''} src={src} alt="" loading={k === 0 ? 'eager' : 'lazy'} />)}
+      </div>
+      {n > 1 && (
+        <div className="why-dots" role="group" aria-label="Choose a photo">
+          {images.map((src, k) => <button key={src} type="button" className={k === i ? 'is-on' : ''} aria-label={`Photo ${k + 1}`} onClick={() => setI(k)} />)}
+        </div>
+      )}
+    </>
+  );
+}
+
+export function CtaBand({ eyebrow, title, text, actions }) {
   return (
     <section className="cta">
       <FieldBoard />
       <div className="container cta__in" data-reveal>
-        <p className="eyebrow">{HOME.ctaBrand}</p>
-        <h2>{HOME.ctaTitle}</h2>
-        <p className="cta__lead">{HOME.ctaText}</p>
-        <div className="cta__phones">
-          {SITE.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><Icon name="phone" size={22} /> {p.label}</a>)}
-        </div>
+        <p className="eyebrow">{eyebrow ?? HOME.ctaBrand}</p>
+        <h2>{title ?? HOME.ctaTitle}</h2>
+        <p className="cta__lead">{text ?? HOME.ctaText}</p>
+        {!actions && (
+          <div className="cta__phones">
+            {SITE.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><Icon name="phone" size={22} /> {p.label}</a>)}
+          </div>
+        )}
         <div className="cta__act">
-          <Link className="btn btn--saffron btn--lg" to="/enquire"><span>Enrol now <Icon name="arrow" size={18} /></span></Link>
-          <a className="btn btn--glass btn--lg" href={waLink()} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={20} /> WhatsApp us</span></a>
+          {actions ?? (
+            <>
+              <Link className="btn btn--saffron btn--lg" to="/enquire"><span>Enrol now <Icon name="arrow" size={18} /></span></Link>
+              <a className="btn btn--glass btn--lg" href={waLink()} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={20} /> WhatsApp us</span></a>
+            </>
+          )}
         </div>
       </div>
     </section>

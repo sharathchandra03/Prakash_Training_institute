@@ -18,6 +18,7 @@ const SECTIONS = [
   { key: 'EVENT_PHOTOS', title: 'Event photos on the Home page', help: 'Photos shown next to the reviews.' },
   { key: 'HERO_SLIDES', title: 'Home banner photos (slideshow)', help: 'The photos that change every 3 seconds in the Home banner. Add, remove, reorder and change the title and line under each photo.' },
   { key: 'GALLERY', title: 'Gallery photos', help: 'The scrolling photos on the Home page and the Gallery page.' },
+  { key: 'WHY_SLIDES', title: 'Why choose us: photo slideshow', help: 'The photos that slide on the right of the "Why choose us" section on the About and Founder pages. Upload new photos, remove or reorder them. Wide photos work best.' },
   { key: 'WHY', title: 'Why choose us (4 cards)', help: 'Title, text and icon picture of each card.', fixed: true },
   { key: 'INTERESTS', title: 'Area of interest cards', help: 'The four device cards on the Home page.', fixed: true },
   { key: 'LANGUAGES', title: 'Teaching languages', help: 'The list of languages. The number is shown on the Home page.' },

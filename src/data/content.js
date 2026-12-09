@@ -120,8 +120,7 @@ export const PHOTOS = {
   aboutStory: '/static/people/drimage3.png',
   aboutFounder: '/static/people/drimage.png',
   aboutBanner: '/static/people/drimage1.png',
-  aboutWhy: '/static/people/drimage2.png',
+  aboutSpot: '/static/people/drimage2.png',
   founderMain: '/static/people/drimage.png',
   founderBanner: '/static/people/drimage1.png',
-  founderWhy: '/static/people/drimage2.png',
 };

@@ -1,11 +1,64 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { FieldBoard } from '../components/Pcb';
-import { CtaBand, PageHero } from '../components/Blocks';
+import { CtaBand, PageHero, WhySlides } from '../components/Blocks';
 import useSeo from '../hooks/useSeo';
-import { JOURNEY, LANGUAGES, WHY } from '../data/site';
+import { JOURNEY, LANGUAGES, WHY, WHY_SLIDES } from '../data/site';
 import { ABOUT, PHOTOS } from '../data/content';
 
+const STORY_MS = 7000;
+/** "Our story" as a game-style pick screen: a menu on the left and a stack of cards that shuffles to the chosen one. */
+function StoryStack({ items }) {
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const n = items.length;
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const on = (e) => setReduced(e.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  useEffect(() => {
+    if (hold || reduced) return undefined;
+    const t = setTimeout(() => setI((x) => (x + 1) % n), STORY_MS);
+    return () => clearTimeout(t);
+  }, [i, hold, reduced, n]);
+  const onKey = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); setI((x) => (x + 1) % n); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); setI((x) => (x - 1 + n) % n); }
+  };
+  return (
+    <div className="container pick" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+      <div className="pick__menu" role="tablist" aria-label="Our story" onKeyDown={onKey}>
+        {items.map(([k, , tag], idx) => (
+          <button key={k} type="button" role="tab" id={`pick-t${idx}`} aria-selected={idx === i} aria-controls={`pick-p${idx}`} tabIndex={idx === i ? 0 : -1}
+            className={`pick__opt pick__opt--${idx + 1}${idx === i ? ' is-on' : ''}`} onClick={() => setI(idx)}>
+            <span className="pick__arrow" aria-hidden="true">▶</span>
+            <span className="pick__num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+            <span className="pick__txt"><strong>{k}</strong><small>{tag}</small></span>
+            {idx === i && !reduced && <span key={`${i}${hold}`} className="pick__bar" style={{ animationDuration: `${STORY_MS}ms`, animationPlayState: hold ? 'paused' : 'running' }} aria-hidden="true" />}
+          </button>
+        ))}
+      </div>
+      <div className="pick__deck" data-reveal>
+        {items.map(([k, text, tag], idx) => {
+          const off = (idx - i + n) % n;
+          return (
+            <article key={k} id={`pick-p${idx}`} role="tabpanel" aria-labelledby={`pick-t${idx}`} aria-hidden={off !== 0}
+              className={`pick__card pick__card--${idx + 1} pick__card--o${off}`}>
+              <span className="pick__ghost" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+              <div className="stagger__top"><span className="stagger__k">{k}</span><span className="stagger__tag">{tag}</span></div>
+              <p>{text}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 export default function About() {
   useSeo({ path: 'about-us' });
   return (
@@ -56,24 +109,25 @@ export default function About() {
             <h2>Why we started, and where we are going</h2>
           </header>
         </div>
-        <ol className="container stagger">
-          {[['The gap', ABOUT.gap, 'Problem'], ['The answer', ABOUT.answer, 'Solution'], ['The vision', ABOUT.vision, 'Future']].map(([k, text, tag], i) => (
-            <li className={`stagger__item stagger__item--${i + 1}`} key={k} data-reveal>
-              <span className="stagger__node" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div className="stagger__card">
-                <div className="stagger__top"><span className="stagger__k">{k}</span><span className="stagger__tag">{tag}</span></div>
-                <p>{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <StoryStack items={[['The gap', ABOUT.gap, 'Problem'], ['The answer', ABOUT.answer, 'Solution'], ['The vision', ABOUT.vision, 'Future']]} />
         <div className="container">
-          <blockquote className="pull" data-reveal>
-            As Prakash often says, “{ABOUT.quote}”
-            <cite>{ABOUT.quoteAfter}</cite>
-          </blockquote>
+          <section className="fq" data-reveal aria-label="A word from the founder">
+            <div className="fq__stage" aria-hidden="true">
+              <span className="fq__ring fq__ring--1" /><span className="fq__ring fq__ring--2" />
+              <img src={PHOTOS.aboutSpot} alt="" width="328" height="506" loading="lazy" />
+            </div>
+            <div className="fq__copy">
+              <p className="fq__eyebrow">Words from our founder</p>
+              <blockquote className="fq__q">
+                <span className="fq__mark" aria-hidden="true">“</span>
+                <p aria-label={ABOUT.quote}>{ABOUT.quote.split(' ').map((w, i) => <span key={i} className="fq__w" style={{ '--w': i }} aria-hidden="true">{w} </span>)}</p>
+              </blockquote>
+              <p className="fq__by"><strong>Prakash Vishwakarma</strong><span>Founder &amp; CEO</span></p>
+              <p className="fq__after">{ABOUT.quoteAfter}</p>
+              <Link className="btn btn--saffron btn--lg" to="/dr-prakash-vishwakarma"><span>Read the founder's story <Icon name="arrow" size={18} /></span></Link>
+            </div>
+          </section>
           <p className="prose prose--narrow center-block" data-reveal>{ABOUT.closing}</p>
-          <p className="center"><Link className="btn btn--line" to="/dr-prakash-vishwakarma"><span>Read the founder's story <Icon name="arrow" size={16} /></span></Link></p>
         </div>
       </section>
 
@@ -87,6 +141,7 @@ export default function About() {
 
       <section className="sec sec--navy board">
         <FieldBoard />
+        <WhySlides images={WHY_SLIDES} />
         <div className="container why-split">
           <div>
             <header className="head head--light head--left" data-reveal>
@@ -104,7 +159,6 @@ export default function About() {
               ))}
             </div>
           </div>
-          <img className="why-split__img" src={PHOTOS.aboutWhy} alt="" width="328" height="600" loading="lazy" data-reveal />
         </div>
       </section>
       <CtaBand />

@@ -1,53 +1,53 @@
 {
-  "siteName": "Prakash Cellular Service – Training Center",
-  "shortName": "Prakash Cellular Service",
-  "defaultTitle": "Prakash Cellular Service – Training Center | Mobile and Laptop Repair Training in Bangalore",
+  "siteName": "Prakash Training Institute",
+  "shortName": "Prakash Training Institute",
+  "defaultTitle": "Prakash Training Institute | Mobile and Laptop Repair Training in Bangalore",
   "ogImage": "/static/people/drimage1.png",
   "logo": "/static/brand/logo.png",
   "pages": {
     "": {
       "title": "",
-      "description": "Learn advanced chip-level mobile, iPhone, laptop and MacBook repair at Prakash Cellular Service Training Center, Indiranagar, Bangalore. Hands-on labs, a course completion certificate and lifetime technical support."
+      "description": "Learn advanced chip-level mobile, iPhone, laptop and MacBook repair at Prakash Training Institute, Indiranagar, Bangalore. Hands-on labs, a course completion certificate and lifetime technical support."
     },
     "about-us": {
       "title": "About Us",
-      "description": "Established in 2000 in Indiranagar, Bangalore, Prakash Cellular Service Training Center teaches mobile and laptop repair in regional languages."
+      "description": "Established in 2000 in Indiranagar, Bangalore, Prakash Training Institute teaches mobile and laptop repair in regional languages."
     },
     "blog": {
       "title": "Blog",
-      "description": "Articles on mobile, iPhone, laptop and MacBook repair, careers in repair and news from Prakash Cellular Service Training Center, Bangalore."
+      "description": "Articles on mobile, iPhone, laptop and MacBook repair, careers in repair and news from Prakash Training Institute, Bangalore."
     },
     "contactus": {
       "title": "Contact Us",
-      "description": "Visit or contact Prakash Cellular Service Training Center, Indiranagar, Bangalore. Call, WhatsApp, email or send us a message."
+      "description": "Visit or contact Prakash Training Institute, Indiranagar, Bangalore. Call, WhatsApp, email or send us a message."
     },
     "cookie-policy": {
       "title": "Cookie Policy",
-      "description": "Cookie Policy for Prakash Cellular Service – Training Center."
+      "description": "Cookie Policy for Prakash Training Institute."
     },
     "courses": {
       "title": "Mobile & Laptop Repair Courses in Bangalore",
-      "description": "Compare Android, iPhone, laptop, MacBook and combined mobile and laptop repair courses at Prakash Cellular Service, Bangalore. Weekday and weekend batches."
+      "description": "Compare Android, iPhone, laptop, MacBook and combined mobile and laptop repair courses at Prakash Training Institute, Bangalore. Weekday and weekend batches."
     },
     "dr-prakash-vishwakarma": {
       "title": "Dr Prakash Vishwakarma",
-      "description": "Meet Dr Prakash Vishwakarma, Founder & CEO of Prakash Cellular Service, who built a small Indiranagar shop into a 24000 sq. ft. repair and training center."
+      "description": "Meet Dr Prakash Vishwakarma, Founder & CEO of Prakash Training Institute, who built a small Indiranagar shop into a 24000 sq. ft. repair and training center."
     },
     "enquire": {
       "title": "Enrol Now",
-      "description": "Enrol in a mobile, iPhone, laptop or MacBook repair course at Prakash Cellular Service, Bangalore. Pick a batch and we will call you back."
+      "description": "Enrol in a mobile, iPhone, laptop or MacBook repair course at Prakash Training Institute, Bangalore. Pick a batch and we will call you back."
     },
     "gallery": {
       "title": "Gallery",
-      "description": "Photos of our labs, classes, instructors and events at Prakash Cellular Service Training Center, Indiranagar, Bangalore."
+      "description": "Photos of our labs, classes, instructors and events at Prakash Training Institute, Indiranagar, Bangalore."
     },
     "privacy-policy": {
       "title": "Privacy Policy",
-      "description": "Privacy Policy for Prakash Cellular Service – Training Center."
+      "description": "Privacy Policy for Prakash Training Institute."
     },
     "terms-conditions": {
       "title": "Terms & Conditions",
-      "description": "Terms & Conditions for Prakash Cellular Service – Training Center."
+      "description": "Terms & Conditions for Prakash Training Institute."
     }
   },
   "noindexPrefixes": [

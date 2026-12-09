@@ -32,7 +32,7 @@ function Login({ onLogin }) {
   return (
     <div className="alogin">
       <form className="acard alogin__card" onSubmit={submit}>
-        <img src={OPTIONS.logo} alt="Prakash Cellular Service" width="220" height="55" />
+        <img src={OPTIONS.logo} alt="Prakash Training Institute" width="220" height="55" />
         <h1>Admin login</h1>
         <Notice msg={msg} />
         <Field label="Email"><input type="email" autoComplete="username" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} required autoFocus /></Field>
@@ -50,7 +50,7 @@ export default function AdminApp() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
-    document.title = 'Admin · Prakash Cellular Service';
+    document.title = 'Admin · Prakash Training Institute';
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
     robots.content = 'noindex';
@@ -67,7 +67,7 @@ export default function AdminApp() {
   return (
     <div className={`adm${open ? ' adm--nav' : ''}`}>
       <aside className="aside">
-        <Link to="/admin" className="aside__brand"><img src={OPTIONS.logo} alt="Prakash Cellular Service" width="184" height="46" /></Link>
+        <Link to="/admin" className="aside__brand"><img src={OPTIONS.logo} alt="Prakash Training Institute" width="184" height="46" /></Link>
         <nav onClick={() => setOpen(false)}>
           {NAV.map(([l, to, end]) => <NavLink key={to} to={to} end={end}>{l}</NavLink>)}
         </nav>
@@ -81,7 +81,7 @@ export default function AdminApp() {
       <div className="amain">
         <header className="atop">
           <button className="abtn abtn--ghost abtn--sm atop__menu" onClick={() => setOpen((o) => !o)} aria-label="Menu">☰ Menu</button>
-          <span className="atop__title">Prakash Cellular Service · Admin</span>
+          <span className="atop__title">Prakash Training Institute · Admin</span>
         </header>
         <main className="apage">
           <Routes>

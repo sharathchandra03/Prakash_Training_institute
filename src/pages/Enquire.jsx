@@ -69,7 +69,7 @@ export default function Enquire() {
               </div>
             </div>
             <div className="visit__map" data-reveal>
-              <iframe title="Prakash Cellular Service Training Center on Google Maps" src={SITE.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+              <iframe title="Prakash Training Institute on Google Maps" src={SITE.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
             </div>
           </div>
         </div>

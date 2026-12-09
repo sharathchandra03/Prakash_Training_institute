@@ -16,7 +16,7 @@ return [
     'app_secret' => '',
 
     'site_url'  => 'https://your-domain.com',
-    'site_name' => 'Prakash Cellular Service',
+    'site_name' => 'Prakash Training Institute',
 
     // Where uploaded files live (course images, certificates, materials, photos).
     // Default: the site's existing /images folder, so old uploads keep working.
@@ -28,7 +28,7 @@ return [
     'mail' => [
         'mode'        => 'smtp',                  // 'smtp' (recommended), 'mail' (host PHP mail) or 'log' (testing)
         'from'        => 'no-reply@your-domain.com',
-        'from_name'   => 'Prakash Cellular Service',
+        'from_name'   => 'Prakash Training Institute',
         'notify_to'   => 'you@example.com',       // new enquiries / bookings are emailed here
         'smtp_host'   => 'smtp.hostinger.com',
         'smtp_port'   => 465,

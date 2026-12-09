@@ -18,6 +18,7 @@ function Highlighted({ text, mark }) {
 }
 const HERO_DELAY = 3000;
 /** The arched photo frame in the banner. Pictures change every 3 seconds (not when "reduce motion" is on). */
+const SLOT_COLORS = ['#0a84ff', '#8b5cf6', '#22c55e', '#ff9933'];
 function HeroPhotos({ slides }) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
@@ -41,11 +42,10 @@ function HeroPhotos({ slides }) {
   return (
     <figure className="die" aria-roledescription="carousel" aria-label="Photos of our founder and our center"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-      <span className="die__pins die__pins--t" aria-hidden="true" /><span className="die__pins die__pins--b" aria-hidden="true" />
-      <span className="die__pins die__pins--l" aria-hidden="true" /><span className="die__pins die__pins--r" aria-hidden="true" />
       <div className="die__body">
-        <span className="die__pin1" aria-hidden="true" />
         <div className="die__photo">
+          <span className="die__c die__c--tl" aria-hidden="true" /><span className="die__c die__c--tr" aria-hidden="true" />
+          <span className="die__c die__c--bl" aria-hidden="true" /><span className="die__c die__c--br" aria-hidden="true" />
           {slides.map((s, k) => (
             <img key={s.src + k} className={k === i ? 'is-on' : ''} src={s.src} alt={k === i ? `${s.title}. ${s.text}` : ''} aria-hidden={k !== i}
               style={{ objectPosition: s.focus || '50% 30%' }} width="1000" height="667" loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : undefined} />
@@ -138,7 +138,7 @@ export default function Home() {
         </div>
       </section>
       {/* AREA OF INTEREST: device slots */}
-      <section className="sec sec--tint">
+      <section className="sec sec--tint interest">
         <div className="container">
           <header className="head" data-reveal>
             <p className="eyebrow">Find your path</p>
@@ -149,9 +149,10 @@ export default function Home() {
             {INTERESTS.map((it, i) => {
               const n = courses.filter((c) => c.tags.includes(it.tag)).length;
               return (
-                <Link key={it.tag} className="slot spot" to={`/courses?filter=${it.tag}`} data-reveal style={{ '--d': `${i * 80}ms` }}>
+                <Link key={it.tag} className="slot spot" to={`/courses?filter=${it.tag}`} data-reveal style={{ '--d': `${i * 80}ms`, '--ac': SLOT_COLORS[i % SLOT_COLORS.length] }}>
                   <span className="slot__pin" aria-hidden="true" />
-                  <img src={it.img} alt="" width="120" height="120" loading="lazy" />
+                  <span className="slot__wm" aria-hidden="true">{it.label}</span>
+                  <span className="slot__stage" aria-hidden="true"><i /><i /><img src={it.img} alt="" width="120" height="120" loading="lazy" /></span>
                   <span className="slot__name">{it.label}</span>
                   <span className="slot__count">{n} course{n === 1 ? '' : 's'}</span>
                   <span className="slot__go"><Icon name="arrow" size={18} /></span>
@@ -182,8 +183,8 @@ export default function Home() {
             </div>
             <div className="about-collage" data-reveal>
               <div className="about-collage__grid">
-                <img src={PHOTOS.homeAbout1} alt="Award ceremony with the Prakash Cellular Service team" width="300" height="300" loading="lazy" />
-                <img src={PHOTOS.homeAbout2} alt="Trainees at a Prakash Cellular Service workshop" width="300" height="300" loading="lazy" />
+                <img src={PHOTOS.homeAbout1} alt="Award ceremony with the Prakash Training Institute team" width="300" height="300" loading="lazy" />
+                <img src={PHOTOS.homeAbout2} alt="Trainees at a Prakash Training Institute workshop" width="300" height="300" loading="lazy" />
                 <img src={PHOTOS.homeAbout3} alt="A trainer demonstrating mobile repair equipment" width="300" height="300" loading="lazy" />
                 <img src={PHOTOS.homeAbout4} alt="Founder Prakash Vishwakarma presenting an award" width="300" height="300" loading="lazy" />
               </div>
@@ -207,7 +208,7 @@ export default function Home() {
       <section className="sec edge">
         <div className="container">
           <header className="head edge__head" data-reveal>
-            <p className="eyebrow">Why Prakash Cellular Service</p>
+            <p className="eyebrow">Why Prakash Training Institute</p>
             <h2>{HOME.edgeTitle}</h2>
           </header>
           <div className="edge__grid">
@@ -223,6 +224,8 @@ export default function Home() {
               <div className="edge__stage">
                 <span className="edge__ring edge__ring--1" aria-hidden="true" />
                 <span className="edge__ring edge__ring--2" aria-hidden="true" />
+                <span className="edge__ring edge__ring--3" aria-hidden="true" />
+                <span className="edge__ring edge__ring--4" aria-hidden="true" />
                 <img src={PHOTOS.homeWithUs} alt="A student using a phone, with a Get Started With Us button" width="489" height="607" loading="lazy" />
                 <Link className="edge__cta" to="/enquire" aria-label="Get started with us"><span className="sr-only">Get started with us</span></Link>
               </div>
@@ -312,12 +315,15 @@ export default function Home() {
               <Link className="btn btn--line" to="/enquire#visit"><span>Book a Visit</span></Link>
             </div>
           </div>
-          <div className="panel" data-reveal>
-            <h3>Request a Callback</h3>
-            <p className="muted">Leave your number. A counsellor will help you choose the right course.</p>
-            <CallbackForm />
+          <div className="counsel__side">
+            <div className="panel" data-reveal>
+              <h3>Request a Callback</h3>
+              <p className="muted">Leave your number. A counsellor will help you choose the right course.</p>
+              <CallbackForm />
+            </div>
           </div>
         </div>
+        <span className="radar" aria-hidden="true"><i /><u /></span>
       </section>
 
       {/* FAQ */}

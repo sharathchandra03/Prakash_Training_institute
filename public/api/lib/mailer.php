@@ -18,7 +18,7 @@ function send_mail(string $to, string $subject, string $text): bool
         return @file_put_contents(storage_dir() . '/mail.log', $entry, FILE_APPEND | LOCK_EX) !== false;
     }
     $from = (string)cfg('mail.from', 'no-reply@localhost');
-    $fromName = (string)cfg('mail.from_name', 'Prakash Cellular Service');
+    $fromName = (string)cfg('mail.from_name', 'Prakash Training Institute');
     $replyTo = (string)cfg('mail.notify_to', $from);
     $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
     $headers = [

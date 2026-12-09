@@ -130,7 +130,7 @@ export function Gallery({ images, className = '' }) {
             <div key={b} className={`gallery__block${part.length < 10 ? ' gallery__block--part' : ''}`}>
               {part.map((src, j) => (
                 <button type="button" key={src} className="gallery__item" onClick={() => setIdx(b * 10 + j)} aria-label={`Open photo ${b * 10 + j + 1}`} style={{ '--bg': `url(${src})` }} data-reveal>
-                  <img onLoad={(e) => { const im = e.currentTarget; if (im.naturalHeight > im.naturalWidth) im.parentElement.setAttribute('data-portrait', ''); }} src={src} alt={`Prakash Cellular Service training center photo ${b * 10 + j + 1}`} width="400" height="300" loading="lazy" />
+                  <img onLoad={(e) => { const im = e.currentTarget; if (im.naturalHeight > im.naturalWidth) im.parentElement.setAttribute('data-portrait', ''); }} src={src} alt={`Prakash Training Institute training center photo ${b * 10 + j + 1}`} width="400" height="300" loading="lazy" />
                 </button>
               ))}
             </div>

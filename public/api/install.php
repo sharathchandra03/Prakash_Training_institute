@@ -97,13 +97,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk) {
             'db' => $dbc,
             'app_secret' => $existing['app_secret'] ?? bin2hex(random_bytes(32)),
             'site_url' => $siteUrl,
-            'site_name' => 'Prakash Cellular Service',
+            'site_name' => 'Prakash Training Institute',
             'uploads_dir' => $existing['uploads_dir'] ?? dirname(__DIR__) . '/images',
             'storage_dir' => $existing['storage_dir'] ?? __DIR__ . '/storage',
             'mail' => [
                 'mode' => $smtpPass !== '' ? 'smtp' : 'mail',
                 'from' => $mailFrom,
-                'from_name' => 'Prakash Cellular Service',
+                'from_name' => 'Prakash Training Institute',
                 'notify_to' => $notifyTo,
                 'smtp_host' => trim((string)($_POST['smtp_host'] ?? '')) ?: 'smtp.hostinger.com',
                 'smtp_port' => (int)($_POST['smtp_port'] ?? 465) ?: 465,
@@ -142,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk) {
                 foreach (['certificate', 'materials', 'students'] as $fd) @file_put_contents(uploads_dir($fd) . '/.htaccess', "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
                 @file_put_contents(storage_dir() . '/.htaccess', "Require all denied\n");
                 $testTo = $changeAdmin ? $adminEmail : $notifyTo;
-                $mailOk = send_mail($testTo, 'Test email from your website', "Hello,\n\nThis is a test from $siteUrl/api/install.php.\nIf you are reading this, enquiry alerts will be delivered.\n\nPrakash Cellular Service website");
+                $mailOk = send_mail($testTo, 'Test email from your website', "Hello,\n\nThis is a test from $siteUrl/api/install.php.\nIf you are reading this, enquiry alerts will be delivered.\n\nPrakash Training Institute website");
                 $counts = [];
                 foreach (['tbl_course' => 'courses', 'tbl_inquery' => 'enquiries', 'tbl_contact_us' => 'messages'] as $t => $label) {
                     $counts[] = (int)one("SELECT COUNT(*) n FROM $t")['n'] . " $label";
@@ -162,7 +162,7 @@ $ex = $existing ?? [];
 $exMail = $ex['mail'] ?? [];
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Website setup · Prakash Cellular Service</title>
+<title>Website setup · Prakash Training Institute</title>
 <style>
 body{font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f2f6fb;color:#0d1b33;margin:0;padding:32px 16px}
 main{max-width:780px;margin:auto;background:#fff;border:1px solid #e1e7f0;border-radius:16px;padding:28px 32px;box-shadow:0 8px 28px rgba(6,20,46,.08)}
@@ -178,7 +178,7 @@ button[disabled]{opacity:.5}code{background:#f2f6fb;padding:.1em .35em;border-ra
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 </style></head><body><main>
 <h1>Website setup</h1>
-<p class="hint">Prakash Cellular Service – Training Center. <?= $existing ? 'The site is already set up. Change settings or reset the admin password below. Enter the database password to confirm it is you.' : 'Fill this in once after uploading the site to Hostinger.' ?></p>
+<p class="hint">Prakash Training Institute. <?= $existing ? 'The site is already set up. Change settings or reset the admin password below. Enter the database password to confirm it is you.' : 'Fill this in once after uploading the site to Hostinger.' ?></p>
 
 <h2>Server check</h2>
 <ul class="checks"><?php foreach ($checks as [$label, $ok]) echo '<li class="' . ($ok ? '' : 'no') . '">' . htmlspecialchars($label) . '</li>'; ?></ul>

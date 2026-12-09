@@ -28,7 +28,7 @@ export default function Founder() {
           {FOUNDER.part2.concat(FOUNDER.part3).map((p, i) => (
             <div className="fcol" key={p.slice(0, 24)} data-reveal>
               <span className="fcol__no">{String(i + 1).padStart(2, '0')}</span>
-              {i === 2 && <h3>Prakash Cellular Service</h3>}
+              {i === 2 && <h3>Prakash Training Institute</h3>}
               <p>{p}</p>
             </div>
           ))}

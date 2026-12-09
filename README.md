@@ -1,4 +1,4 @@
-# Prakash Cellular Service – Training Center (React)
+# Prakash Training Institute (React)
 
 The training website rebuilt from scratch in React + plain CSS, with a small PHP/MySQL API for the admin, blog and forms. No WordPress, no Elementor.
 All text, courses, fees, timings, FAQs, policies and photos come from the old site and database.
@@ -49,7 +49,7 @@ have their own Google title, description and cover picture. The server cleans al
 
 - iPhone course now has its own iPhone description (it showed the Android text).
 - "Globally recognized certificate" and "leading institute" claims reworded to what students actually
-  get: a Prakash Cellular Service course completion certificate; "established since 2000".
+  get: a Prakash Training Institute course completion certificate; "established since 2000".
 - Placeholder trainers ("PhD in maths/science", founder's photo) hidden, not deleted. The founder is
   shown as the lead trainer. Add real trainers in Admin > Trainers.
 - One student number everywhere (3,000+, editable in Admin > Settings) instead of 100+ / 3,000+ / 10,000+.

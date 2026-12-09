@@ -195,7 +195,7 @@ export function Settings() {
         <Field label="Google reviews link" error={errs.google_reviews_url} hint="Your Google Business profile link."><input value={sc.google_reviews_url || ''} onChange={setSc1('google_reviews_url')} /></Field>
         <Field label="Google Analytics ID (optional)" error={errs.ga_id} hint="Looks like G-XXXXXXXXXX. Empty turns tracking off."><input value={sc.ga_id || ''} onChange={(e) => setSc((o) => ({ ...o, ga_id: e.target.value.trim().toUpperCase() }))} maxLength={20} /></Field>
       </Section>
-      <Section id="seo" title="Google search texts" help="The title and description Google shows for each page, and the picture used when a link is shared on WhatsApp or Facebook. Titles get “| Prakash Cellular Service” added.">
+      <Section id="seo" title="Google search texts" help="The title and description Google shows for each page, and the picture used when a link is shared on WhatsApp or Facebook. Titles get “| Prakash Training Institute” added.">
         <ImageField label="Share picture" value={seo.ogImage} onChange={(x) => setV((o) => ({ ...o, seo: { ...o.seo, ogImage: x || '/static/people/drimage1.png' } }))} hint="Wide pictures (1200×630) look best." />
         {Object.entries(seo.pages).map(([path, p]) => (
           <div key={path} className="cfield">

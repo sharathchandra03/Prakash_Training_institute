@@ -39,8 +39,8 @@ if (isset($seo['redirects'][$route])) {
     exit;
 }
 
-$siteName = $seo['siteName'] ?? 'Prakash Cellular Service – Training Center';
-$short = $seo['shortName'] ?? 'Prakash Cellular Service';
+$siteName = $seo['siteName'] ?? 'Prakash Training Institute';
+$short = $seo['shortName'] ?? 'Prakash Training Institute';
 $status = 200;
 $noindex = false;
 $title = $seo['defaultTitle'] ?? $siteName;

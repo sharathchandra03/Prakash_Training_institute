@@ -92,10 +92,10 @@ export function CompareTable({ courses }) {
           {courses.map((c) => (
             <tr key={c.slug}>
               <th scope="row"><Link to={`/courses/${c.slug}`}>{c.name}</Link></th>
-              <td data-label="Who it is for"><strong>{c.level}</strong></td>
-              <td data-label="Duration">{c.duration}</td>
-              <td data-label="Timing">{c.timing}</td>
-              <td><Link className="btn btn--line btn--sm" to={`/courses/${c.slug}`}><span>View course <Icon name="arrow" size={14} /></span></Link></td>
+              <td data-label="Who it is for"><span className={`cmp__lvl${/beginner/i.test(c.level) ? ' cmp__lvl--beg' : /experienced|advanced/i.test(c.level) ? ' cmp__lvl--pro' : ''}`}>{c.level}</span></td>
+              <td data-label="Duration"><span className="cmp__it"><Icon name="calendar" size={15} /><span>{c.duration}</span></span></td>
+              <td data-label="Timing">{String(c.timing).split(' · ').map((t) => <span className="cmp__it" key={t}><Icon name="clock" size={15} /><span>{t}</span></span>)}</td>
+              <td className="cmp__go"><Link className="btn btn--line btn--sm" to={`/courses/${c.slug}`}><span>View course <Icon name="arrow" size={14} /></span></Link></td>
             </tr>
           ))}
         </tbody>

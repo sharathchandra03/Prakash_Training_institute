@@ -1,7 +1,7 @@
 import SEO_FILE from './seo.json';
 export const SITE = {
-  name: 'Prakash Cellular Service – Training Center',
-  shortName: 'Prakash Cellular Service',
+  name: 'Prakash Training Institute',
+  shortName: 'Prakash Training Institute',
   tagline: 'Taking Nation towards Atmanirbhar Bharat',
   // The site works on any domain: links and canonical URLs use the address it is opened on.
   get url() { return typeof window !== 'undefined' ? window.location.origin : ''; },
@@ -59,14 +59,14 @@ export const INTERESTS = [
   { label: 'iPhone', tag: 'iphone', img: '/static/brand/i1.png' },
   { label: 'MacBook', tag: 'macbook', img: '/static/brand/i2.png' },
   { label: 'Android', tag: 'android', img: '/static/brand/i3.png' },
-  { label: 'Laptop', tag: 'laptop', img: '/static/brand/i4.png' },
+  { label: 'Windows', tag: 'laptop', img: '/static/brand/i4.png' },
 ];
 
 export const WHY = [
   { title: 'Latest Curriculum', text: 'Cutting-edge curriculum with the latest industry trends and techniques.', img: '/static/brand/w1.png', code: 'U1' },
   { title: 'Hi-Tech Labs', text: 'State-of-the-art labs equipped with advanced tools and technology.', img: '/static/brand/w2.png', code: 'U2' },
   { title: 'Instructor Support', text: 'Seasoned instructors with industry knowledge & practical expertise.', img: '/static/brand/w3.png', code: 'U3' },
-  { title: 'Course Certificate', text: 'A Prakash Cellular Service certificate when you complete your course.', img: '/static/brand/w4.png', code: 'U4' },
+  { title: 'Course Certificate', text: 'A Prakash Training Institute certificate when you complete your course.', img: '/static/brand/w4.png', code: 'U4' },
 ];
 
 export const FAQS = [
@@ -82,10 +82,10 @@ export const REVIEWS = [
   { text: 'This is very good training centre, the trainer Mr. Srikar sir and Mr. Rabin sir had very good trainer. Especially in android mobile class, thanks to, My mobile training center 😊', source: 'Google review' },
 ];
 
-/** Real photos from Prakash Cellular Service events (from the old site's review cards). */
+/** Real photos from Prakash Training Institute events (from the old site's review cards). */
 export const EVENT_PHOTOS = [
-  { src: '/static/reviews/x11.png', alt: 'Students and guests at a Prakash Cellular Service event' },
-  { src: '/static/reviews/x8.png', alt: 'Award presentation at a Prakash Cellular Service event' },
+  { src: '/static/reviews/x11.png', alt: 'Students and guests at a Prakash Training Institute event' },
+  { src: '/static/reviews/x8.png', alt: 'Award presentation at a Prakash Training Institute event' },
 ];
 
 /**

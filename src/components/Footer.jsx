@@ -1,17 +1,27 @@
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
-import { FieldBoard } from './Pcb';
 import { OPTIONS, SITE, waLink } from '../data/site';
 import { useContactEmail, useData } from '../lib/data';
 import { CONTACT } from '../data/content';
 
+/** Three slow tricolour waves (saffron, blue, green) that drift along the bottom of the footer. */
+const WAVE = 'M0 90' + ' Q180 10 360 90 T720 90'.repeat(1) + ' T1080 90 T1440 90 T1800 90 T2160 90 T2520 90 T2880 90 V200 H0 Z';
+function FooterWaves() {
+  return (
+    <div className="ftr__waves" aria-hidden="true">
+      {['saf', 'blu', 'grn'].map((c) => (
+        <svg key={c} className={`ftr__wave ftr__wave--${c}`} width="2880" height="200" viewBox="0 0 2880 200" preserveAspectRatio="none" focusable="false"><path d={WAVE} /></svg>
+      ))}
+    </div>
+  );
+}
 export default function Footer() {
   const { courses } = useData();
   const email = useContactEmail();
   return (
     <>
       <footer className="ftr">
-        <FieldBoard />
+        <FooterWaves />
         <div className="container ftr__grid">
           <div className="ftr__about">
             <img className="ftr__logo" src={OPTIONS.logo} alt={SITE.shortName} width="240" height="60" loading="lazy" />
@@ -47,7 +57,7 @@ export default function Footer() {
             </p>
           </div>
         </div>
-        <div className="ftr__word" aria-hidden="true">{SITE.footerWord}</div>
+        <div className="ftr__word" aria-hidden="true">{Array.from(SITE.footerWord).map((ch, i) => <span key={i}>{ch}</span>)}</div>
         <div className="container ftr__bar">
           <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
           <span>

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Icon from './Icon';
 import Select from './Select';
@@ -10,11 +10,18 @@ import { whatsappUrl } from '../lib/submit';
 
 const BATCHES = ['Weekday batch (Mon - Sat)', 'Weekend batch (Sat - Sun)', 'Not sure, please advise'];
 
-function useForm(type, initial) {
+/**
+ * Shared form logic (validation, API call, WhatsApp fallback).
+ * opts.successDelay: show a success state for that many ms before opening the thank-you page.
+ */
+export function useForm(type, initial, opts = {}) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '' });
   const navigate = useNavigate();
+  const busy = useRef(false); // blocks a second submit while one is in flight or already accepted
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const onChange = (e) => {
     const { name, value, type: t, checked } = e.target;
@@ -22,8 +29,16 @@ function useForm(type, initial) {
     if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }));
   };
 
+  // Checks one field when the visitor leaves it, with the same rules as submit.
+  const onBlur = (e) => {
+    const { name } = e.target;
+    if (!name || name === 'website') return;
+    const err = validate(type, clean(values))[name];
+    setErrors((er) => ((er[name] || undefined) === err ? er : { ...er, [name]: err }));
+  };
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (busy.current) return;
     const form = e.currentTarget;
     if (form.elements.website?.value) { navigate('/thank-you'); return; } // honeypot: silently drop bots
 
@@ -36,11 +51,16 @@ function useForm(type, initial) {
       first?.focus();
       return;
     }
+    busy.current = true;
     setStatus({ state: 'sending', message: 'Sending...' });
     try {
       await api('/enquiry', { method: 'POST', body: { type, ...data } });
-      navigate('/thank-you');
+      if (opts.successDelay) {
+        setStatus({ state: 'success', message: '' });
+        timer.current = setTimeout(() => navigate('/thank-you'), opts.successDelay);
+      } else navigate('/thank-you');
     } catch (err) {
+      busy.current = false;
       if (err.status === 422) {
         setErrors(err.errors || {});
         setStatus({ state: 'error', message: err.message });
@@ -55,7 +75,7 @@ function useForm(type, initial) {
     }
   };
 
-  return { values, errors, status, onChange, onSubmit };
+  return { values, errors, status, onChange, onBlur, onSubmit };
 }
 
 function Field({ id, label, error, required, children }) {
@@ -68,12 +88,12 @@ function Field({ id, label, error, required, children }) {
   );
 }
 
-function CourseSelect({ id, value, onChange, error, required }) {
+export function CourseSelect({ id, value, onChange, error, required }) {
   const { courses } = useData();
   const options = [{ value: '', label: 'Select a course' }, ...courses.map((c) => ({ value: c.name, label: c.name })), { value: 'Not sure yet', label: 'Not sure yet, need guidance' }];
   return <Select id={id} name="course" value={value} onChange={onChange} options={options} placeholder="Select a course" error={error} required={required} describedBy={error ? `${id}-err` : undefined} />;
 }
-const Honeypot = () => (
+export const Honeypot = () => (
   <div className="hp" aria-hidden="true">
     <label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
   </div>

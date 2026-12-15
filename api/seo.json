@@ -1,0 +1,87 @@
+{
+  "siteName": "Prakash Training Institute",
+  "shortName": "Prakash Training Institute",
+  "defaultTitle": "Prakash Training Institute | Mobile and Laptop Repair Training in Bangalore",
+  "ogImage": "/static/people/drimage1.png",
+  "logo": "/static/brand/logo.png",
+  "pages": {
+    "": {
+      "title": "",
+      "description": "Learn advanced chip-level mobile, iPhone, laptop and MacBook repair at Prakash Training Institute, Indiranagar, Bangalore. Hands-on labs, a course completion certificate and lifetime technical support."
+    },
+    "about-us": {
+      "title": "About Us",
+      "description": "Established in 2000 in Indiranagar, Bangalore, Prakash Training Institute teaches mobile and laptop repair in regional languages."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Articles on mobile, iPhone, laptop and MacBook repair, careers in repair and news from Prakash Training Institute, Bangalore."
+    },
+    "contactus": {
+      "title": "Contact Us",
+      "description": "Visit or contact Prakash Training Institute, Indiranagar, Bangalore. Call, WhatsApp, email or send us a message."
+    },
+    "cookie-policy": {
+      "title": "Cookie Policy",
+      "description": "Cookie Policy for Prakash Training Institute."
+    },
+    "courses": {
+      "title": "Mobile & Laptop Repair Courses in Bangalore",
+      "description": "Compare Android, iPhone, laptop, MacBook and combined mobile and laptop repair courses at Prakash Training Institute, Bangalore. Weekday and weekend batches."
+    },
+    "dr-prakash-vishwakarma": {
+      "title": "Dr Prakash Vishwakarma",
+      "description": "Meet Dr Prakash Vishwakarma, Founder & CEO of Prakash Training Institute, who built a small Indiranagar shop into a 24000 sq. ft. repair and training center."
+    },
+    "enquire": {
+      "title": "Enroll Now",
+      "description": "Enroll in a mobile, iPhone, laptop or MacBook repair course at Prakash Training Institute, Bangalore. Pick a batch and we will call you back."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Photos of our labs, classes, instructors and events at Prakash Training Institute, Indiranagar, Bangalore."
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy",
+      "description": "Privacy Policy for Prakash Training Institute."
+    },
+    "terms-conditions": {
+      "title": "Terms & Conditions",
+      "description": "Terms & Conditions for Prakash Training Institute."
+    }
+  },
+  "noindexPrefixes": [
+    "admin",
+    "thank-you"
+  ],
+  "redirects": {
+    "about": "about-us",
+    "founder": "dr-prakash-vishwakarma",
+    "contact": "contactus",
+    "courses/android-phone-repair-course": "courses/mobile-repair-course-android-and-iphone",
+    "courses/iphone-repair-course": "courses/mobile-repair-course-android-and-iphone",
+    "courses/laptop-with-macbook-repair-course": "courses/laptop-repair-course-windows-and-macbook",
+    "courses/laptop-and-macbook-repair-course-weekend": "courses/laptop-repair-course-windows-and-macbook",
+    "courses/mobile-and-laptop-repair-course": "courses/combo-course-mobile-and-laptop-repair"
+  },
+  "organization": {
+    "telephone": "+919880264324",
+    "foundingDate": "2000",
+    "address": {
+      "streetAddress": "35, 3rd Floor, Near Pillar No. 87, Chinmaya Mission Hospital Road, Stage 2, Eshwara Layout, Indiranagar",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560008",
+      "addressCountry": "IN"
+    }
+  },
+  "privateTitles": {
+    "login": "Student Login",
+    "register": "Student Register",
+    "admin": "Admin",
+    "mycourses": "My Courses",
+    "account": "My Profile",
+    "thank-you": "Thank you",
+    "enrol": "Register for Course"
+  }
+}

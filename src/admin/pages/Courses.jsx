@@ -127,7 +127,7 @@ export function CourseEdit() {
   useEffect(() => {
     if (!data) return;
     setV(isNew
-      ? { name: '', subtitle: '', short_dec: '', category_id: 1, description: '<h2>Benefits Of Our Training Course</h2><ul><li>Course Completion Certificate</li></ul>', duration: 0, duration_type: 0, youtube_link: '', timing: '10:15 AM – 7:15 PM (Mon – Sat)', kind: '', course_level: 'Beginner friendly', cta_label: 'Enrol Now', duration_label: '', card_points: '' }
+      ? { name: '', subtitle: '', short_dec: '', category_id: 1, description: '<h2>Benefits Of Our Training Course</h2><ul><li>Course Completion Certificate</li></ul>', duration: 0, duration_type: 0, youtube_link: '', timing: '10:15 AM – 7:15 PM (Mon – Sat)', kind: '', course_level: 'Beginner friendly', cta_label: 'Enroll Now', duration_label: '', card_points: '' }
       : data.course);
   }, [data, isNew]);
   if (error) return <div className="an an--err">{error}</div>;

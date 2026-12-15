@@ -76,7 +76,7 @@ route('GET', '/locations/states', fn() => all('SELECT _id AS id, state_name AS n
 route('GET', '/locations/cities', fn() => all('SELECT _id AS id, city_name AS name FROM tbl_city WHERE state_id = ? AND status = 1 ORDER BY city_name', [(int)($_GET['state_id'] ?? 0)]));
 
 /**
- * Website forms. Call-back and enrolment requests go to tbl_inquery (Admin > Enquiries),
+ * Website forms. Call-back and enrollment requests go to tbl_inquery (Admin > Enquiries),
  * contact messages go to tbl_contact_us (Admin > Messages), the same tables the old site used.
  */
 route('POST', '/enquiry', function () {
@@ -117,10 +117,10 @@ route('POST', '/enquiry', function () {
                 if ($v !== '') $extra[] = "$label: $v";
             }
         }
-        $comments = trim(($type === 'enrol' ? 'Enrolment request' : 'Call back request') . ($extra ? ' | ' . implode(' | ', $extra) : '') . ($message !== '' ? "\n" . $message : ''));
+        $comments = trim(($type === 'enrol' ? 'Enrollment request' : 'Call back request') . ($extra ? ' | ' . implode(' | ', $extra) : '') . ($message !== '' ? "\n" . $message : ''));
         q('INSERT INTO tbl_inquery (course_id, name, mobile_no, comments, status, created_at, modified_at) VALUES (?,?,?,?,0,?,?)',
             [$courseRow ? (int)$courseRow['_id'] : null, $name, normalize_mobile($phone), $comments, now(), now()]);
-        notify_institute(($type === 'enrol' ? 'Enrolment request' : 'Call back request') . ' from ' . $name,
+        notify_institute(($type === 'enrol' ? 'Enrollment request' : 'Call back request') . ' from ' . $name,
             ['Name' => $name, 'Mobile' => $phone, 'Course' => $course, 'Details' => $comments]);
     }
     return ['ok' => true, 'message' => 'Thank you! Our team will contact you shortly.'];

@@ -1,6 +1,6 @@
 import { OPTIONS, SITE } from '../data/site';
 
-const LABELS = { callback: 'Call-back request', enrol: 'Enrolment request', contact: 'Contact message' };
+const LABELS = { callback: 'Call-back request', enrol: 'Enrollment request', contact: 'Contact message' };
 const FIELD_LABELS = {
   name: 'Name', phone: 'Phone', email: 'Email', city: 'City', course: 'Course',
   batch: 'Batch', language: 'Language', message: 'Message',

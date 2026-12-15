@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../Icon';
 import { CourseSelect, Honeypot, useForm } from '../Forms';
 import { SITE } from '../../data/site';
+import { Button6 } from '../ui/button-6';
 
 function Fld({ id, label, icon, error, required, optional, children }) {
   return (
@@ -60,9 +61,9 @@ export default function CourseEnquiryForm({ c }) {
               <textarea {...ip('cd-msg', 'message', { rows: 2, maxLength: 1000, placeholder: 'Anything you would like us to know' })} />
             </Fld>
             {f.status.state === 'error' && !fieldErr && <p className="cd-enq__alert" role="alert">{f.status.message}</p>}
-            <button className="cd-cta" type="submit" disabled={sending} aria-busy={sending}>
+            <Button6 variant="saffron" block className="cd-hb" type="submit" disabled={sending} aria-busy={sending}>
               {sending ? <><span className="cd-spin" aria-hidden="true" /> Sending...</> : <>Get Fees &amp; Batch Details <Icon name="arrow" size={20} /></>}
-            </button>
+            </Button6>
             <p className="cd-enq__fine">
               By submitting, you agree to be contacted about this enquiry. See our <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>.
               {phone && <> Prefer to talk? <a href={`tel:${phone.tel}`}>Call {phone.label}</a></>}

@@ -23,11 +23,11 @@ export default function Enquire() {
 
   return (
     <>
-      <PageHero title={sel ? sel.cta_label : 'Enrol now'} lead={LEAD[sel?.kind] || (sel ? `${sel.name}. Fill in the form and our team will call you with batch dates and the course fee.` : 'Tell us which course you want. Our team will call you with batch dates and fees.')} ghost="ENROL" variant={3} />
+      <PageHero title={sel ? sel.cta_label : 'Enroll now'} lead={LEAD[sel?.kind] || (sel ? `${sel.name}. Fill in the form and our team will call you with batch dates and the course fee.` : 'Tell us which course you want. Our team will call you with batch dates and fees.')} ghost="ENROL" variant={3} />
       <section className="sec enrol-sec">
         <div className="container enrol">
           <div className="panel" data-reveal>
-            <h2>Enrolment request</h2>
+            <h2>Enrollment request</h2>
             <EnrolForm course={selected} kind={sel?.kind} key={selected} />
           </div>
           <aside className="enrol__side">

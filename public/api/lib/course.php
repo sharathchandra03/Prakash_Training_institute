@@ -105,7 +105,7 @@ function course_public(array $c): array
         'timing'     => $c['timing'],
         'kind'       => (string)($c['kind'] ?? ''),
         'level'      => (string)($c['course_level'] ?? ''),
-        'cta_label'  => trim((string)($c['cta_label'] ?? '')) !== '' ? trim((string)$c['cta_label']) : 'Enrol Now',
+        'cta_label'  => trim((string)($c['cta_label'] ?? '')) !== '' ? trim((string)$c['cta_label']) : 'Enroll Now',
         'points'     => course_points($c, $benefits),
         'image'      => image_url('course', $c['logo']),
         'banner'     => image_url('course', $c['back_logo']),

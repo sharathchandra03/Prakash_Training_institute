@@ -8,13 +8,13 @@ export const HERO_DEFAULTS = {
   img_show: 1, img_fit: 'cover', img_position: 'center', img_zoom: 100, img_frame: 'glass', img_ratio: '16/9',
 };
 export const THEMES = {
-  navy: { label: 'Deep navy (default)', a: '#06142e', b: '#0b2a5b' },
+  navy: { label: 'Graphite (default)', a: 'var(--color-surface-dark)', b: 'var(--color-card-dark)' },
   blue: { label: 'Bright blue', a: '#08285c', b: '#0a5fb8' },
   teal: { label: 'Teal', a: '#06222e', b: '#0b6a73' },
   green: { label: 'Green', a: '#07240f', b: '#14772a' },
   saffron: { label: 'Saffron', a: '#3a1a02', b: '#c2610a' },
   purple: { label: 'Purple', a: '#1a0b3a', b: '#4a2aa6' },
-  black: { label: 'Black', a: '#05070b', b: '#1b2230' },
+  black: { label: 'Black', a: '#0b0b0a', b: '#262624' },
 };
 export const POSITIONS = [['center', 'Centre'], ['top', 'Top'], ['bottom', 'Bottom'], ['left', 'Left'], ['right', 'Right']];
 export const RATIOS = [['16/9', 'Wide (16:9)'], ['3/2', 'Photo (3:2)'], ['4/3', 'Standard (4:3)'], ['1/1', 'Square'], ['4/5', 'Tall (4:5)']];

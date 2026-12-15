@@ -7,6 +7,7 @@ import { useData } from '../lib/data';
 import { api } from '../lib/api';
 import { clean, validate } from '../lib/validate';
 import { whatsappUrl } from '../lib/submit';
+import { Button6 } from './ui/button-6';
 
 const BATCHES = ['Weekday batch (Mon - Sat)', 'Weekend batch (Sat - Sun)', 'Not sure, please advise'];
 
@@ -102,9 +103,9 @@ export const Honeypot = () => (
 function Submit({ status, children }) {
   return (
     <>
-      <button className="btn btn--saffron btn--block" type="submit" disabled={status.state === 'sending'}>
-        <span>{status.state === 'sending' ? 'Sending...' : children} <Icon name="arrow" size={18} /></span>
-      </button>
+      <Button6 variant="saffron" block type="submit" disabled={status.state === 'sending'}>
+        {status.state === 'sending' ? 'Sending...' : children} <Icon name="arrow" size={18} />
+      </Button6>
       <p className={`form__status is-${status.state}`} role="alert">{status.state === 'error' ? status.message : ''}</p>
     </>
   );
@@ -185,7 +186,7 @@ export function EnrolForm({ course = '', kind = '' }) {
         <label htmlFor={`${uid}k`}>I agree to be contacted about this enquiry and accept the <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>.</label>
         {f.errors.consent && <span className="field__err">{f.errors.consent}</span>}
       </div>
-      <Submit status={f.status}>Submit enrolment request</Submit>
+      <Submit status={f.status}>Submit enrollment request</Submit>
     </form>
   );
 }

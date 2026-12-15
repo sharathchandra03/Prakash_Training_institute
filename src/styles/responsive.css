@@ -1,0 +1,211 @@
+/* =====================================================================
+   Phone and tablet layer. Loaded after global.css and course-details.css.
+
+   Every rule below sits inside a width or pointer query, so the approved
+   desktop and laptop design (above 1100px with a mouse) is untouched.
+
+   Device ranges (content driven, not device lists):
+     phone   up to 600px     compact single column, swipe rows, 2-up grids
+     tablet  601px - 1099px  balanced two column layouts
+     laptop  1100px and up   existing design, unchanged
+   ===================================================================== */
+
+:root {
+  /* Spacing scale shared by phone and tablet rules */
+  --r-gap: 14px;
+  --r-gutter: 16px;
+  --r-section: 56px;
+  --r-ease: cubic-bezier(.22, 1, .36, 1);
+  --r-tap: 48px;
+}
+@media (min-width: 601px) { :root { --r-gap: 18px; --r-gutter: 24px; --r-section: 72px; } }
+
+/* Menu open: stop the page behind from scrolling (no layout shift, scrollbars overlay on touch) */
+html.nav-open, html.nav-open body { overflow: hidden; }
+
+/* ---------------------------------------------------------------------
+   Navigation drawer (shown below 1100px, matches Header.jsx `narrow`)
+   --------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .nav {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  .hdr.is-open .nav { animation: rNavIn .3s var(--r-ease) both; }
+  .nav-toggle { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+  .nav-toggle:active { background: color-mix(in srgb, #fff 12%, transparent); }
+  .nav > a { min-height: var(--r-tap); display: flex; align-items: center; }
+  .hdr__call { min-width: 44px; min-height: 44px; }
+  /* Drawer spans the full header width instead of the padded container */
+  .hdr__in { position: static; }
+  .hdr { overflow: visible; }
+  .nav { padding-inline: max(var(--r-gutter), env(safe-area-inset-left)); }
+  .nav__more .hb { justify-content: center; width: 100%; }
+}
+@keyframes rNavIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------------
+   Tablet portrait (601 - 900px): hero keeps two columns instead of a
+   single stack with a small centred photo
+   --------------------------------------------------------------------- */
+@media (min-width: 681px) and (max-width: 900px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 28px; align-items: center; padding-bottom: 56px; }
+  .hero__grid .die { order: 0; width: 100%; padding: 10px; }
+  .hero__title { font-size: clamp(1.8rem, 4.6vw, 2.4rem); }
+  .hero__act .btn, .hero__act .hb, .hero__act > * { flex: 0 1 auto; }
+}
+
+/* ---------------------------------------------------------------------
+   Phone (up to 600px)
+   --------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .container { width: calc(100% - 2 * var(--r-gutter)); }
+
+  /* Hero: headline and actions first, photo second and shorter, so the value proposition is visible on load */
+  .hero { padding-top: 92px; }
+  .hero__grid { gap: 28px; padding-bottom: 44px; }
+  .hero__grid .die { order: 0; width: 100%; max-width: 420px; justify-self: center; padding: 8px; }
+  .die__photo { aspect-ratio: 4 / 3; }
+  .hero .eyebrow { margin-bottom: .9em; font-size: .7rem; }
+  .hero__title { font-size: clamp(1.85rem, 8.2vw, 2.4rem); line-height: 1.1; max-width: 18ch; }
+  .hero__lead { font-size: 1rem; line-height: 1.65; }
+  .hero__act { gap: 10px; margin: 1.4em 0 1.6em; }
+  .hero__act > * { flex: 1 1 100%; }
+  .hero__tag { font-size: .68rem; }
+
+  /* Rhythm */
+  .sec { padding-block: var(--r-section); }
+  .head { margin-bottom: 28px; }
+  .head h2, .sec h2 { font-size: clamp(1.55rem, 6.6vw, 2rem); line-height: 1.18; text-wrap: balance; }
+
+  /* Numbers: tighter cards */
+  .meters__grid { gap: 10px; }
+  .meter { padding: 14px 14px 12px; }
+
+  /* Area of interest: 2 x 2 instead of four tall cards */
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .slot { padding: 16px 10px 14px; border-radius: 16px; }
+  .slot img { width: 84px; height: 84px; }
+  .slot__wm { font-size: 1.6rem; }
+  .slot__name { font-size: 1rem; }
+
+  /* Why cards: icon beside text, roughly half the height */
+  .comps { gap: 12px; }
+  .comp { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 16px; }
+  .comp img { grid-row: 1 / 3; width: 52px; height: 52px; margin: 0; }
+  .comp h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .comp p { font-size: .92rem; }
+  .comp__code { position: absolute; top: 10px; right: 12px; }
+
+  /* Reviews and event photos: native swipe row with snap, next card peeks in */
+  .reviews {
+    display: flex; gap: 12px; align-items: stretch;
+    margin-inline: calc(-1 * var(--r-gutter)); padding: 4px var(--r-gutter) 18px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--r-gutter);
+    scrollbar-width: none;
+  }
+  .reviews::-webkit-scrollbar { display: none; }
+  .reviews > * { flex: 0 0 min(84%, 340px); scroll-snap-align: start; }
+  .reviews > [data-reveal] { opacity: 1; transform: none; }
+
+  /* Edge section: the four facts become a 2 x 2 under the phone mockup */
+  .edge__grid { gap: 24px; }
+  .edge__col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .edge__col:first-child .edge__item { text-align: left; border-right: 1px solid var(--line); border-left: 4px solid var(--saffron); }
+  .edge__col:first-child .edge__label { margin-left: 0; }
+  .edge__item { padding: 16px 14px; }
+  .edge__item > .edge__ico { left: auto !important; right: 10px; top: 10px; transform: scale(.85); }
+  .edge__item strong { font-size: 1.2rem; padding-right: 30px; hyphens: none; }
+  .edge__item p { font-size: .86rem; }
+
+  /* Counsellor and FAQ forms */
+  .panel { padding: 20px 16px; }
+  .faq summary { min-height: var(--r-tap); padding: 14px 16px; }
+  .faq p { padding: 0 16px 16px 16px; }
+
+  /* Footer: link lists in two columns, bar clear of the floating button */
+  .ftr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .ftr__grid > :nth-child(1), .ftr__grid > :nth-child(2), .ftr__grid > :nth-child(4) { grid-column: 1 / -1; }
+  .ftr__grid > :nth-child(3) { grid-column: 1 / -1; }
+  .ftr__grid > :nth-child(3) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .ftr ul { gap: 2px; }
+  .ftr ul a, .ftr__bar a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ftr ul a:hover { padding-left: 0; }
+  .ftr h3 { margin-bottom: .6em; }
+  .ftr__bar { padding-bottom: calc(84px + env(safe-area-inset-bottom)); flex-direction: column; gap: 6px; }
+
+  /* Floating WhatsApp: smaller and kept inside the safe area */
+  .wa-float { width: 50px; height: 50px; right: calc(14px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 6px 16px rgba(0, 0, 0, .26); }
+  .wa-float svg { width: 24px; height: 24px; }
+}
+
+/* About "pick" cards: stacked-deck offsets must stay inside the viewport on narrow screens */
+@media (max-width: 900px) {
+  .pick__deck { padding: 0 30px 28px 0; }
+  .pick__card--o1 { transform: translate(14px, 12px) scale(.97) rotate(.8deg); }
+  .pick__card--o2 { transform: translate(28px, 24px) scale(.94) rotate(1.4deg); }
+}
+
+/* Small phones (320 - 374px) */
+@media (max-width: 374px) {
+  .hero__title { font-size: 1.7rem; }
+  .slot img { width: 70px; height: 70px; }
+  .hdr__call { display: none; }
+}
+
+/* Phones in landscape: short viewport, so no tall hero padding */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { padding-top: 76px; }
+  .hdr .nav { max-height: calc(100dvh - 56px); }
+}
+
+/* ---------------------------------------------------------------------
+   Touch devices (any width): large inputs (stops iOS auto-zoom), press
+   feedback in place of hover, no sticky hover states
+   --------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea, .select__btn { font-size: 16px; }
+  .field input, .field select, .field textarea, .select__btn { min-height: var(--r-tap); }
+  button, [role="button"], .hb, .btn, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .hb, .btn, .slot, .ccard, .pcard, .review, .edge__item, .comp, .faq summary {
+    transition-property: transform, background-color, box-shadow, opacity;
+    transition-duration: .16s;
+  }
+  .hb:active, .btn:active, .slot:active, .ccard:active, .pcard:active { transform: scale(.97); }
+  .faq summary:active, .nav > a:active { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+}
+
+/* Reveal motion tuned per device: shorter travel and duration on phones */
+@media (max-width: 600px) {
+  [data-reveal] { transform: translateY(16px); transition: opacity .45s ease, transform .45s var(--r-ease); transition-delay: min(var(--d, 0ms), 240ms); }
+  [data-reveal].is-in { transform: none; }
+}
+@media (min-width: 601px) and (max-width: 1099px) {
+  [data-reveal] { transform: translateY(20px); transition-duration: .55s, .55s; }
+  [data-reveal].is-in { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal].is-in { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------------------------------------------------------------------
+   Form controls on phones and tablets: 16px text stops iOS Safari zooming
+   the page on focus. Selectors match the enquiry form's higher specificity.
+   --------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .field input:not([type="checkbox"]), .field select, .field textarea,
+  .enrol .field input:not([type="checkbox"]), .enrol .field select, .enrol .field textarea,
+  .cd-fld input, .cd-fld textarea, .select__btn { font-size: 16px; }
+  .check input[type="checkbox"] { width: 22px; height: 22px; flex: none; }
+  .check label { padding-block: 8px; }
+}
+
+/* Safe areas: with viewport-fit=cover the page can sit under a notch in landscape, so pad the sides.
+   env() is 0 on devices without a cutout, so desktop and portrait phones are unchanged. */
+body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+.hdr { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); padding-top: env(safe-area-inset-top); }
+.cd-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }

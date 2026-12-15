@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Icon from '../Icon';
 import { SITE } from '../../data/site';
 import { reducedMotion } from '../../hooks/useCourseUi';
+import { Button6 } from '../ui/button-6';
 
 const typingIn = (el) => !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
@@ -48,11 +49,11 @@ export default function MobileCourseCTA() {
   return (
     <>
       <div className="cd-mcta" data-cd>
-        <button type="button" className="cd-cta" onClick={goToForm}>Get Course Details <Icon name="arrow" size={20} /></button>
+        <Button6 variant="saffron" block className="cd-hb" onClick={goToForm}>Get Course Details <Icon name="arrow" size={20} /></Button6>
       </div>
       <div className={`cd-bar${hidden ? ' is-hidden' : ''}`} role="region" aria-label="Quick actions" inert={hidden}>
         {phone && <a className="cd-bar__call" href={`tel:${phone.tel}`}><Icon name="phone" size={18} /> Call Now</a>}
-        <button type="button" className="cd-bar__go" onClick={goToForm}>Get Course Details</button>
+        <Button6 variant="saffron" className="cd-hb cd-hb--bar" onClick={goToForm}>Get Course Details</Button6>
       </div>
     </>
   );

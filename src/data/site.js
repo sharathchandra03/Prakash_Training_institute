@@ -39,7 +39,7 @@ export const OPTIONS = {
   logo: '/static/brand/logo.png',
   favicon: '/static/brand/logo.png',
   showTopBar: true,
-  announcement: { show: false, text: 'Admissions open for the next batch. Call us to reserve your seat.', link: '/enquire', linkLabel: 'Enrol now' },
+  announcement: { show: false, text: 'Admissions open for the next batch. Call us to reserve your seat.', link: '/enquire', linkLabel: 'Enroll now' },
   whatsapp: { show: true, number: '', message: 'Hi, I would like to know more about your training courses.' },
 };
 /** Google title, description and share picture of each page (Admin > Site settings > Google search). */

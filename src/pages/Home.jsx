@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
-import { HeroBoard, FieldBoard } from '../components/Pcb';
+import HeroBackdrop from '../components/HeroBackdrop';
+import Ambient from '../components/Ambient';
+import CallButton from '../components/ui/cue-glossy-slider-call-button';
 import { CoursePath } from '../components/CoursePath';
 import { CtaBand, EventPhoto, FaqList, ReviewCard } from '../components/Blocks';
 import { CallbackForm } from '../components/Forms';
@@ -9,6 +11,7 @@ import useSeo from '../hooks/useSeo';
 import { EVENT_PHOTOS, GALLERY, HERO_SLIDES, INTERESTS, JOURNEY, LANGUAGES, REVIEWS, SITE, WHY } from '../data/site';
 import { HOME, PHOTOS } from '../data/content';
 import { useData } from '../lib/data';
+import { Button6 } from '../components/ui/button-6';
 
 /** Shows the heading with one phrase in the accent colour. */
 function Highlighted({ text, mark }) {
@@ -18,7 +21,8 @@ function Highlighted({ text, mark }) {
 }
 const HERO_DELAY = 3000;
 /** The arched photo frame in the banner. Pictures change every 3 seconds (not when "reduce motion" is on). */
-const SLOT_COLORS = ['#0a84ff', '#8b5cf6', '#22c55e', '#ff9933'];
+// Per-device accents, drawn from the active theme so they follow data-theme
+const SLOT_COLORS = ['var(--color-accent-text)', 'var(--color-heading)', 'var(--green-ink)', 'color-mix(in srgb, var(--color-accent-text) 55%, var(--color-heading))'];
 function HeroPhotos({ slides }) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
@@ -48,7 +52,7 @@ function HeroPhotos({ slides }) {
           <span className="die__c die__c--bl" aria-hidden="true" /><span className="die__c die__c--br" aria-hidden="true" />
           {slides.map((s, k) => (
             <img key={s.src + k} className={k === i ? 'is-on' : ''} src={s.src} alt={k === i ? `${s.title}. ${s.text}` : ''} aria-hidden={k !== i}
-              style={{ objectPosition: s.focus || '50% 30%' }} width="1000" height="667" loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : undefined} />
+              style={{ objectPosition: s.focus || '50% 30%' }} width="1000" height="667" loading={k === 0 ? 'eager' : 'lazy'} fetchPriority={k === 0 ? 'high' : undefined} />
           ))}
           <span className="die__tint" aria-hidden="true" />
           {i > 0 && <span key={i} className="die__scan" aria-hidden="true" />}
@@ -86,9 +90,10 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO: a circuit board whose traces carry the tagline's colours into the "P" chip */}
+      {/* HERO: graphite surface with soft ambient light */}
       <section className="hero">
-        <HeroBoard />
+        <Ambient variant="hero" />
+        <HeroBackdrop />
         <div className="hero__clear" aria-hidden="true" />
         <div className="container hero__grid">
           <div className="hero__in">
@@ -96,8 +101,8 @@ export default function Home() {
             <h1 className="hero__title"><Highlighted text={HOME.heroTitle} mark={HOME.heroHighlight} /></h1>
             <p className="hero__lead">{HOME.heroLead}</p>
             <div className="hero__act">
-              <Link className="btn btn--saffron btn--lg" to="/courses"><span>Browse Courses <Icon name="arrow" size={18} /></span></Link>
-              <a className="btn btn--glass btn--lg" href={`tel:${SITE.phones[0].tel}`}><span><Icon name="phone" size={18} /> {SITE.phones[0].label}</span></a>
+              <Button6 variant="saffron" size="lg" to="/courses">Browse Courses <Icon name="arrow" size={18} /></Button6>
+              <CallButton size="lg" href={`tel:${SITE.phones[0].tel}`} label={SITE.phones[0].label} ariaLabel={`Call ${SITE.phones[0].label}`} />
             </div>
             <p className="hero__tag">{SITE.tagline}</p>
           </div>
@@ -134,7 +139,7 @@ export default function Home() {
             <p className="head--split__lead">{HOME.coursesLead}</p>
           </header>
           <CoursePath courses={courses} />
-          <p className="center"><Link className="btn btn--line" to="/courses"><span>Compare all courses <Icon name="arrow" size={16} /></span></Link></p>
+          <p className="center"><Button6 variant="line" to="/courses">Compare all courses <Icon name="arrow" size={16} /></Button6></p>
         </div>
       </section>
       {/* AREA OF INTEREST: device slots */}
@@ -177,7 +182,7 @@ export default function Home() {
                 <li><strong>{LANGUAGES.length}</strong><span>Languages</span></li>
               </ul>
               <div className="row-act">
-                <Link className="btn btn--blue" to="/about-us"><span>Discover More <Icon name="arrow" size={16} /></span></Link>
+                <Button6 variant="blue" to="/about-us">Discover More <Icon name="arrow" size={16} /></Button6>
                 <Link className="link-arrow" to="/dr-prakash-vishwakarma">Meet the founder <Icon name="arrow" size={16} /></Link>
               </div>
             </div>
@@ -249,16 +254,16 @@ export default function Home() {
               <p className="eyebrow">Inside the center</p>
               <h2>{HOME.galleryTitle}</h2>
             </div>
-            <Link className="btn btn--line" to="/gallery"><span>Open gallery <Icon name="arrow" size={16} /></span></Link>
+            <Button6 variant="line" to="/gallery">Open gallery <Icon name="arrow" size={16} /></Button6>
           </header>
         </div>
         <div className="reel__row"><div className="reel__track">{[...rowA, ...rowA].map((src, i) => <img key={i} src={src} alt="" loading="lazy" width="320" height="220" />)}</div></div>
         <div className="reel__row reel__row--rev"><div className="reel__track">{[...rowB, ...rowB].map((src, i) => <img key={i} src={src} alt="" loading="lazy" width="320" height="220" />)}</div></div>
       </section>
 
-      {/* WHY: components on a board */}
+      {/* WHY: cards on a graphite surface */}
       <section className="sec sec--navy board">
-        <FieldBoard />
+        <Ambient />
         <div className="container">
           <header className="head head--light" data-reveal>
             <p className="eyebrow eyebrow--light">{HOME.whyEyebrow}</p>
@@ -311,8 +316,8 @@ export default function Home() {
             </ul>
             <p className="counsel__addr"><Icon name="pin" size={20} /> {SITE.address}</p>
             <div className="row-act">
-              <Link className="btn btn--blue" to="/enquire#visit"><span>Explore Centers <Icon name="arrow" size={16} /></span></Link>
-              <Link className="btn btn--line" to="/enquire#visit"><span>Book a Visit</span></Link>
+              <Button6 variant="blue" to="/enquire#visit">Explore Centers <Icon name="arrow" size={16} /></Button6>
+              <Button6 variant="line" to="/enquire#visit">Book a Visit</Button6>
             </div>
           </div>
           <div className="counsel__side">

@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
-import { MiniBoard } from '../components/Pcb';
+import HeroBackdrop from '../components/HeroBackdrop';
+import Ambient from '../components/Ambient';
 import { CtaBand } from '../components/Blocks';
 import { CourseArt, PathCard } from '../components/CoursePath';
 import CourseDetailsLayout from '../components/course/CourseDetailsLayout';
@@ -9,6 +10,7 @@ import { REDIRECTS, waLink } from '../data/site';
 import { heroCss } from '../data/heroStyle';
 import { useData } from '../lib/data';
 import NotFound from './NotFound';
+import { Button6 } from '../components/ui/button-6';
 
 export default function Course() {
   const { slug } = useParams();
@@ -28,7 +30,8 @@ export default function Course() {
     <>
       <section className="chero" style={hero.section}>
         {c.banner && hero.s.bg_show ? <div className="chero__bg" style={{ backgroundImage: `url(${c.banner})`, ...hero.bg }} aria-hidden="true" /> : null}
-        <MiniBoard variant={(n % 4) + 1} />
+        <Ambient />
+        <HeroBackdrop />
         <div className="container chero__grid">
           <div className="chero__copy">
             <nav className="crumbs" aria-label="Breadcrumb">
@@ -41,8 +44,8 @@ export default function Course() {
             <p className="lead">{c.subtitle}</p>
             <p className="chero__summary">{c.summary}</p>
             <div className="hero__act">
-              <Link className="btn btn--saffron btn--lg" to={`/enquire?course=${c.slug}`}><span>{c.cta_label} <Icon name="arrow" size={18} /></span></Link>
-              <a className="btn btn--glass btn--lg" href={waLink(`Hi, I want to know about the ${c.name}`)} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={18} /> Ask on WhatsApp</span></a>
+              <Button6 variant="saffron" size="lg" to={`/enquire?course=${c.slug}`}>{c.cta_label} <Icon name="arrow" size={18} /></Button6>
+              <Button6 variant="glass" size="lg" href={waLink(`Hi, I want to know about the ${c.name}`)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> Ask on WhatsApp</Button6>
             </div>
           </div>
           {hero.s.img_show ? (

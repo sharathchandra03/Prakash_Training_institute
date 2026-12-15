@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
-import { FieldBoard, MiniBoard } from './Pcb';
+import HeroBackdrop from './HeroBackdrop';
+import Ambient from './Ambient';
+import CallButton from './ui/cue-glossy-slider-call-button';
+import FallingStars from './FallingStars';
 import { FAQS, SITE, waLink } from '../data/site';
 import { COURSE_PAGE, HOME } from '../data/content';
+import { Button6 } from './ui/button-6';
 
-/** Inner-page banner with its own animated trace layout and a ghost word that fits inside the banner. */
-export function PageHero({ title, lead, crumbs = [], ghost = '', variant = 1 }) {
+/** Inner-page banner with the soft ambient light and a ghost word that fits inside the banner. */
+export function PageHero({ title, lead, crumbs = [], ghost = '', variant = 1, stars = false }) {
   return (
     <section className={`phero phero--v${variant}`}>
-      <MiniBoard variant={variant} />
+      {stars ? <FallingStars seed={variant} /> : <Ambient />}
+      <HeroBackdrop />
       {ghost && <span className="phero__ghost" aria-hidden="true">{ghost}</span>}
       <div className="container phero__in">
         {crumbs.length > 0 && (
@@ -92,24 +97,24 @@ export function WhySlides({ images: list }) {
   );
 }
 
-export function CtaBand({ eyebrow, title, text, actions }) {
+export function CtaBand({ eyebrow, title, text, actions, stars = false }) {
   return (
     <section className="cta">
-      <FieldBoard />
+      {stars ? <FallingStars seed={7} /> : <Ambient />}
       <div className="container cta__in" data-reveal>
         <p className="eyebrow">{eyebrow ?? HOME.ctaBrand}</p>
         <h2>{title ?? HOME.ctaTitle}</h2>
         <p className="cta__lead">{text ?? HOME.ctaText}</p>
         {!actions && (
           <div className="cta__phones">
-            {SITE.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><Icon name="phone" size={22} /> {p.label}</a>)}
+            {SITE.phones.map((p) => <CallButton key={p.tel} size="lg" href={`tel:${p.tel}`} label={p.label} ariaLabel={`Call ${p.label}`} />)}
           </div>
         )}
         <div className="cta__act">
           {actions ?? (
             <>
-              <Link className="btn btn--saffron btn--lg" to="/enquire"><span>Enrol now <Icon name="arrow" size={18} /></span></Link>
-              <a className="btn btn--glass btn--lg" href={waLink()} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={20} /> WhatsApp us</span></a>
+              <Button6 variant="saffron" size="lg" to="/enquire">Enroll now <Icon name="arrow" size={18} /></Button6>
+              <Button6 variant="glass" size="lg" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> WhatsApp us</Button6>
             </>
           )}
         </div>

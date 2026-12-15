@@ -10,7 +10,7 @@ import { Field, Notice, useApi } from '../ui';
  */
 const SEO_LABELS = {
   '': 'Home page', courses: 'Courses page', 'about-us': 'About us', 'dr-prakash-vishwakarma': 'Founder page', gallery: 'Gallery',
-  blog: 'Blog page', contactus: 'Contact page', enquire: 'Enrol page', 'terms-conditions': 'Terms & Conditions', 'privacy-policy': 'Privacy Policy', 'cookie-policy': 'Cookie Policy',
+  blog: 'Blog page', contactus: 'Contact page', enquire: 'Enroll page', 'terms-conditions': 'Terms & Conditions', 'privacy-policy': 'Privacy Policy', 'cookie-policy': 'Cookie Policy',
 };
 const SOCIAL = [['facebook', 'Facebook page'], ['instagram', 'Instagram profile'], ['youtube', 'YouTube channel'], ['linkedin', 'LinkedIn page'], ['x', 'X (Twitter) profile']];
 const digits = (s) => String(s).replace(/\D/g, '');

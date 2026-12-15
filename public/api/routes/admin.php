@@ -253,7 +253,7 @@ route('DELETE', '/admin/trainers/{id}', function ($p) {
     return ['ok' => true];
 });
 
-/* ---------- Enquiries (call-back / enrolment requests) and contact messages ---------- */
+/* ---------- Enquiries (call-back / enrollment requests) and contact messages ---------- */
 function list_simple(string $table, array $searchCols, string $select): array
 {
     [$page, $per, $off] = page_params();

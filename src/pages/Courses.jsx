@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import CallButton from '../components/ui/cue-glossy-slider-call-button';
 import Icon from '../components/Icon';
 import { CtaBand, PageHero } from '../components/Blocks';
 import { CompareTable, CoursePath } from '../components/CoursePath';
@@ -6,6 +7,7 @@ import useSeo from '../hooks/useSeo';
 import { FILTERS, SITE, waLink } from '../data/site';
 import { COURSE_PAGE } from '../data/content';
 import { useData } from '../lib/data';
+import { Button6 } from '../components/ui/button-6';
 const CHIPS = ['all', 'mobile', 'laptop', 'advanced'];
 export default function Courses() {
   useSeo({ path: 'courses' });
@@ -37,14 +39,15 @@ export default function Courses() {
         </div>
       </section>
       <CtaBand
+        stars
         eyebrow="Need help choosing?"
         title={COURSE_PAGE.helpTitle}
         text={COURSE_PAGE.helpText}
         actions={(
           <>
-            <Link className="btn btn--saffron btn--lg" to="/enquire"><span>Ask our counsellor <Icon name="arrow" size={18} /></span></Link>
-            <a className="btn btn--glass btn--lg" href={`tel:${SITE.phones[0].tel}`}><span><Icon name="phone" size={18} /> {SITE.phones[0].label}</span></a>
-            <a className="btn btn--glass btn--lg" href={waLink('Hi, please help me choose the right course.')} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={20} /> WhatsApp</span></a>
+            <Button6 variant="saffron" size="lg" to="/enquire">Ask our counsellor <Icon name="arrow" size={18} /></Button6>
+            <CallButton size="lg" href={`tel:${SITE.phones[0].tel}`} label={SITE.phones[0].label} ariaLabel={`Call ${SITE.phones[0].label}`} />
+            <Button6 variant="glass" size="lg" href={waLink('Hi, please help me choose the right course.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> WhatsApp</Button6>
           </>
         )}
       />

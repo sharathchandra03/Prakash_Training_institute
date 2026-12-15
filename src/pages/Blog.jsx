@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import HeroBackdrop from '../components/HeroBackdrop';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import Icon from '../components/Icon';
@@ -6,6 +7,7 @@ import { CtaBand, PageHero } from '../components/Blocks';
 import useSeo from '../hooks/useSeo';
 import NotFound from './NotFound';
 import { SITE } from '../data/site';
+import { Button6 } from '../components/ui/button-6';
 export const fmtDate = (d) => (d ? new Date(String(d).replace(' ', 'T')).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 function PostCard({ p }) {
   return (
@@ -44,9 +46,9 @@ export function Blog() {
           <div className="pgrid">{state.items.map((p) => <PostCard key={p.id} p={p} />)}</div>
           {pages > 1 && (
             <nav className="pager-pub" aria-label="Pages">
-              <button className="btn btn--line" disabled={page <= 1} onClick={() => setParams({ page: page - 1 })}><span>Newer</span></button>
+              <Button6 variant="line" disabled={page <= 1} onClick={() => setParams({ page: page - 1 })}>Newer</Button6>
               <span className="muted">Page {page} of {pages}</span>
-              <button className="btn btn--line" disabled={page >= pages} onClick={() => setParams({ page: page + 1 })}><span>Older</span></button>
+              <Button6 variant="line" disabled={page >= pages} onClick={() => setParams({ page: page + 1 })}>Older</Button6>
             </nav>
           )}
         </div>
@@ -72,6 +74,7 @@ export function BlogPost() {
     <>
       <article>
         <header className="phero post-hero">
+          <HeroBackdrop />
           <div className="container phero__in post-hero__in">
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link to="/">Home</Link><span className="crumbs__sep">/</span><Link to="/blog">Blog</Link>
@@ -84,8 +87,8 @@ export function BlogPost() {
           {post.cover && <img className="post__cover" src={post.cover} alt="" width="1200" height="630" />}
           <div className="blog-prose" dangerouslySetInnerHTML={{ __html: post.body }} />
           <footer className="post__foot">
-            <a className="btn btn--line" href={share} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={16} /> Share on WhatsApp</span></a>
-            <Link className="btn btn--saffron" to="/enquire"><span>Enrol now <Icon name="arrow" size={16} /></span></Link>
+            <Button6 variant="line" href={share} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={16} /> Share on WhatsApp</Button6>
+            <Button6 variant="saffron" to="/enquire">Enroll now <Icon name="arrow" size={16} /></Button6>
           </footer>
         </div>
       </article>

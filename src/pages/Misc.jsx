@@ -6,6 +6,7 @@ import { PageHero } from '../components/Blocks';
 import useSeo from '../hooks/useSeo';
 import legal from '../data/legal.json';
 import NotFound from './NotFound';
+import { Button6 } from '../components/ui/button-6';
 
 export function Thanks() {
   useSeo({ title: 'Thank you', path: 'thank-you', noindex: true });
@@ -22,8 +23,8 @@ export function Thanks() {
             : 'We have received your request. Our team will contact you shortly.'}
         </p>
         <div className="row-act row-act--center">
-          <Link className="btn btn--blue" to="/courses"><span>Explore courses</span></Link>
-          <Link className="btn btn--line" to="/"><span>Back to home</span></Link>
+          <Button6 variant="blue" to="/courses">Explore courses</Button6>
+          <Button6 variant="line" to="/">Back to home</Button6>
         </div>
       </div>
     </section>

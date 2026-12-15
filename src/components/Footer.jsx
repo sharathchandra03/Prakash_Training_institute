@@ -44,7 +44,7 @@ export default function Footer() {
               <li><Link to="/dr-prakash-vishwakarma">Dr. Prakash Vishwakarma</Link></li>
               <li><Link to="/gallery">Gallery</Link></li>
               <li><Link to="/blog">Blog</Link></li>
-              <li><Link to="/enquire">Enrol now</Link></li>
+              <li><Link to="/enquire">Enroll now</Link></li>
             </ul>
           </div>
           <div>

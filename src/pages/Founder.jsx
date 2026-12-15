@@ -1,10 +1,12 @@
 import { Fragment, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FieldBoard } from '../components/Pcb';
+import HeroBackdrop from '../components/HeroBackdrop';
+import Ambient from '../components/Ambient';
 import Icon from '../components/Icon';
 import useSeo from '../hooks/useSeo';
 import { ABOUT, FOUNDER, PHOTOS } from '../data/content';
 import { waLink } from '../data/site';
+import { Button6 } from '../components/ui/button-6';
 
 /** Short headings for the chapters of the founder's story. The paragraphs themselves come from the editable founder text. */
 const CHAPTER_TITLES = ['Where it began', 'The mobile store', 'Still curious', 'Mastery', 'A big dream', 'The visionary', 'The first shop', 'A brand today'];
@@ -50,9 +52,10 @@ export default function Founder() {
   const moments = { 2: { src: PHOTOS.founderMain, alt: 'Dr Prakash Vishwakarma at work on his laptop' }, 5: { src: PHOTOS.aboutStory, alt: 'Dr Prakash Vishwakarma with his team at the center' } };
   return (
     <>
-      {/* HERO: the founder stands out of a circuit-board backdrop */}
+      {/* HERO: the founder stands out of a soft graphite backdrop */}
       <section className="fhero">
-        <FieldBoard />
+        <Ambient />
+        <HeroBackdrop />
         <span className="fhero__ghost" aria-hidden="true">FOUNDER</span>
         <div className="container fhero__grid">
           <div className="fhero__copy">
@@ -113,8 +116,8 @@ export default function Founder() {
           </blockquote>
           <p className="fqb__by"><strong>Dr Prakash Vishwakarma</strong><span>Founder &amp; CEO</span></p>
           <div className="fqb__act">
-            <Link className="btn btn--saffron btn--lg" to="/enquire"><span>Enrol now <Icon name="arrow" size={18} /></span></Link>
-            <a className="btn btn--glass btn--lg" href={waLink()} target="_blank" rel="noopener noreferrer"><span><Icon name="whatsapp" size={20} /> WhatsApp us</span></a>
+            <Button6 variant="saffron" size="lg" to="/enquire">Enroll now <Icon name="arrow" size={18} /></Button6>
+            <Button6 variant="glass" size="lg" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /> WhatsApp us</Button6>
           </div>
         </div>
       </section>

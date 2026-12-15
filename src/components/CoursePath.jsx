@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
+import { Button6 } from './ui/button-6';
 /** Plain course card: picture, name, short text, duration and one "View course" button. The details and the enquiry button are on the course page. */
 const FALLBACK_ICON = { mobile: 'mobile', laptop: 'laptop', combo: 'chip', custom: 'sliders', master: 'bolt' };
 /** Shown only when a course has no picture yet. */
@@ -25,7 +26,7 @@ export function PathCard({ c }) {
           <li><Icon name="calendar" size={16} /> {c.duration}</li>
           {c.level && <li><Icon name="users" size={16} /> {c.level}</li>}
         </ul>
-        <Link className="btn btn--blue ccd__btn" to={href}><span>View course <Icon name="arrow" size={16} /></span></Link>
+        <Button6 variant="blue" className="ccd__btn" to={href}>View course <Icon name="arrow" size={16} /></Button6>
       </div>
     </article>
   );
@@ -95,7 +96,7 @@ export function CompareTable({ courses }) {
               <td data-label="Who it is for"><span className={`cmp__lvl${/beginner/i.test(c.level) ? ' cmp__lvl--beg' : /experienced|advanced/i.test(c.level) ? ' cmp__lvl--pro' : ''}`}>{c.level}</span></td>
               <td data-label="Duration"><span className="cmp__it"><Icon name="calendar" size={15} /><span>{c.duration}</span></span></td>
               <td data-label="Timing">{String(c.timing).split(' · ').map((t) => <span className="cmp__it" key={t}><Icon name="clock" size={15} /><span>{t}</span></span>)}</td>
-              <td className="cmp__go"><Link className="btn btn--line btn--sm" to={`/courses/${c.slug}`}><span>View course <Icon name="arrow" size={14} /></span></Link></td>
+              <td className="cmp__go"><Button6 variant="line" size="sm" to={`/courses/${c.slug}`}>View course <Icon name="arrow" size={14} /></Button6></td>
             </tr>
           ))}
         </tbody>

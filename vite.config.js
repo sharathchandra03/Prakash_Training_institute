@@ -1,11 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 
 // Local development: the PHP API runs separately (see README) and Vite forwards /api to it.
 const API = process.env.PCS_API || 'http://127.0.0.1:8091'; // ~/pcs-dev/start-preview.sh
 
 export default defineConfig({
   plugins: [react()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: {
     port: 5173,
     proxy: {

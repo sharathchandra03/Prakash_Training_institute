@@ -71,7 +71,7 @@ function InboxList({ kind, title, intro, statusLabels, render }) {
 export function Enquiries() {
   return (
     <InboxList kind="enquiries" title="Enquiries" statusLabels={['Pending', 'Done']}
-      intro="Call-back and enrolment requests from the website. Call the student, then mark the enquiry as done."
+      intro="Call-back and enrollment requests from the website. Call the student, then mark the enquiry as done."
       render={(e) => (
         <>
           <strong>{e.name}</strong> · <a href={`tel:${e.mobile}`}>{e.mobile}</a>

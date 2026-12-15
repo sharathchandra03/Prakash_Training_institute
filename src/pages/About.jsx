@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
-import { FieldBoard } from '../components/Pcb';
+import Ambient from '../components/Ambient';
 import { CtaBand, PageHero, WhySlides } from '../components/Blocks';
 import useSeo from '../hooks/useSeo';
 import { JOURNEY, LANGUAGES, WHY, WHY_SLIDES } from '../data/site';
 import { ABOUT, PHOTOS } from '../data/content';
+import { Button6 } from '../components/ui/button-6';
 
 const STORY_MS = 7000;
 /** "Our story" as a game-style pick screen: a menu on the left and a stack of cards that shuffles to the chosen one. */
@@ -124,7 +125,7 @@ export default function About() {
               </blockquote>
               <p className="fq__by"><strong>Prakash Vishwakarma</strong><span>Founder &amp; CEO</span></p>
               <p className="fq__after">{ABOUT.quoteAfter}</p>
-              <Link className="btn btn--saffron btn--lg" to="/dr-prakash-vishwakarma"><span>Read the founder's story <Icon name="arrow" size={18} /></span></Link>
+              <Button6 variant="saffron" size="lg" to="/dr-prakash-vishwakarma">Read the founder's story <Icon name="arrow" size={18} /></Button6>
             </div>
           </section>
           <p className="prose prose--narrow center-block" data-reveal>{ABOUT.closing}</p>
@@ -140,7 +141,7 @@ export default function About() {
       </section>
 
       <section className="sec sec--navy board">
-        <FieldBoard />
+        <Ambient />
         <WhySlides images={WHY_SLIDES} />
         <div className="container why-split">
           <div>
@@ -161,7 +162,7 @@ export default function About() {
           </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand stars />
     </>
   );
 }

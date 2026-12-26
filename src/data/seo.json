@@ -1,17 +1,17 @@
 {
   "siteName": "Prakash Training Institute",
   "shortName": "Prakash Training Institute",
-  "defaultTitle": "Prakash Training Institute | Mobile and Laptop Repair Training in Bangalore",
+  "defaultTitle": "Prakash Training Institute | Mobile & Laptop Chip-Level Repair Training in Bangalore",
   "ogImage": "/static/people/drimage1.png",
   "logo": "/static/brand/logo.png",
   "pages": {
     "": {
       "title": "",
-      "description": "Learn advanced chip-level mobile, iPhone, laptop and MacBook repair at Prakash Training Institute, Indiranagar, Bangalore. Hands-on labs, a course completion certificate and lifetime technical support."
+      "description": "Learn smartphone and laptop chip-level repair in 30 days at Prakash Training Institute, Indiranagar, Bengaluru. Hands-on iPhone, Android, Windows and MacBook training, certificate and lifetime support."
     },
     "about-us": {
       "title": "About Us",
-      "description": "Established in 2000 in Indiranagar, Bangalore, Prakash Training Institute teaches mobile and laptop repair in regional languages."
+      "description": "Since 2000, Prakash Training Institute in Indiranagar, Bengaluru has trained students in mobile and laptop chip-level repair, in 7 languages, with practical, industry-focused classes."
     },
     "blog": {
       "title": "Blog",
@@ -26,8 +26,8 @@
       "description": "Cookie Policy for Prakash Training Institute."
     },
     "courses": {
-      "title": "Mobile & Laptop Repair Courses in Bangalore",
-      "description": "Compare Android, iPhone, laptop, MacBook and combined mobile and laptop repair courses at Prakash Training Institute, Bangalore. Weekday and weekend batches."
+      "title": "Mobile & Laptop Chip-Level Repair Courses in Bangalore",
+      "description": "Compare 30-day smartphone chip-level, laptop chip-level, combo, customised and Master Level repair courses at Prakash Training Institute, Bengaluru. Weekday and weekend batches."
     },
     "dr-prakash-vishwakarma": {
       "title": "Dr Prakash Vishwakarma",

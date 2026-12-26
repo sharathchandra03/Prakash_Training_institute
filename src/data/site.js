@@ -63,17 +63,21 @@ export const INTERESTS = [
 ];
 
 export const WHY = [
-  { title: 'Latest Curriculum', text: 'Cutting-edge curriculum with the latest industry trends and techniques.', img: '/static/brand/w1.png', code: 'U1' },
-  { title: 'Hi-Tech Labs', text: 'State-of-the-art labs equipped with advanced tools and technology.', img: '/static/brand/w2.png', code: 'U2' },
-  { title: 'Instructor Support', text: 'Seasoned instructors with industry knowledge & practical expertise.', img: '/static/brand/w3.png', code: 'U3' },
+  { title: 'Latest Curriculum', text: 'Modules built around today’s phones and laptops: 5G, OLED, USB Type-C PD charging, iPhone NAND and MacBook T2.', img: '/static/brand/w1.png', code: 'U1' },
+  { title: 'Hi-Tech Labs', text: 'A lab with a soldering and test station for each student: hot air, DC power supply, multimeter and DSO.', img: '/static/brand/w2.png', code: 'U2' },
+  { title: 'Instructor Support', text: 'Trainers who repair devices every day and teach the methods used on real customer boards.', img: '/static/brand/w3.png', code: 'U3' },
   { title: 'Course Certificate', text: 'A Prakash Training Institute certificate when you complete your course.', img: '/static/brand/w4.png', code: 'U4' },
 ];
 
 export const FAQS = [
+  ['What is chip-level repair training?', 'Chip-level repair means finding and fixing the exact faulty component on a motherboard (an IC, capacitor, coil or connector) instead of replacing the whole board. You learn schematic reading, multimeter and DSO testing, short circuit detection and micro-soldering on real phones and laptops.'],
+  ['How long are the Smartphone and Laptop Chip-Level courses ?', 'Each of the Smartphone Chip-Level and Laptop Chip-Level Repair courses runs for 30 days with hands-on practical training every day. The Smartphone course has 20 modules and the Laptop course has 17 modules. The Combo course covers both.'],
+  ['Do I need any earlier experience or an electronics background ?', 'No. Both courses start from electronics fundamentals and power basics, so beginners can join. Technicians who already repair can use the Master Level course.'],
+  ['Will I practise on real phones and laptops ?', 'Yes. You work on real Android phones, iPhones, Windows laptops and MacBooks using professional tools such as a multimeter, DC power supply, hot air station and DSO (oscilloscope).'],
   ['Do You Provide Certificates Of The Course ?', 'Yes we provide certificates after successful completion of the course.'],
   ['Is there any age limit or gender preference ?', 'No. There is no age limit or gender preference.'],
   ['Do you provide support to your students ?', 'Yes, we provide life time technical help & support.'],
-  ['Do You Provide Placement ?', 'Yes, we provide placement support on completion of the combo course (Mobile and Laptop Repair Course). Ask our counsellor how it works for your city.'],
+  ['Do You Provide Placement ?', 'Yes, we provide placement support on completion of the Combo course (Mobile and Laptop Chip-Level Repair). Ask our counsellor how it works for your city.'],
   ['What is the language of Instructions of the course ?', 'The Instructions are provided in Hindi, English, Tamil, Telugu, Kannada, Malayalam & Nepali.'],
 ];
 

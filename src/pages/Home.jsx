@@ -332,14 +332,32 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="sec sec--tint">
+      <section className="sec sec--navy faqsec">
+        <Ambient />
+        <svg className="faqsec__net" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path className="t1" d="M0 120 H260 L320 180 H640 L700 120 H1200" />
+          <path className="t2" d="M0 360 H180 L240 300 H520 L580 360 H900 L960 420 H1200" />
+          <path className="t3" d="M0 600 H340 L400 540 H760 L820 600 H1200" />
+          <path className="t4" d="M300 0 V140 L360 200 V420 L300 480 V700" />
+          <path className="t5" d="M900 0 V200 L840 260 V480 L900 540 V700" />
+          <circle cx="320" cy="180" r="5" /><circle cx="700" cy="120" r="5" /><circle cx="580" cy="360" r="5" />
+          <circle cx="960" cy="420" r="5" /><circle cx="400" cy="540" r="5" /><circle cx="840" cy="260" r="5" />
+        </svg>
+        <span className="faqsec__q" aria-hidden="true">?</span>
         <div className="container faqs">
-          <header data-reveal>
-            <p className="eyebrow">FAQ</p>
-            <h2>{HOME.faqTitle}</h2>
-            <p className="muted">{HOME.faqLead}</p>
-            <p className="trust"><Icon name="users" size={20} /> Trusted by more than {settings.students_trained} students</p>
-            <Link className="link-arrow" to="/enquire#visit">Ask us something else <Icon name="arrow" size={16} /></Link>
+          <header className="faqs__head" data-reveal>
+            <p className="eyebrow eyebrow--light">FAQ</p>
+            <h2>Got questions? <span className="hl">We have answers.</span></h2>
+            <p className="faqs__lead">{HOME.faqLead}</p>
+            <ul className="faqs__stats">
+              <li><strong>30</strong><span>days per chip-level course</span></li>
+              <li><strong>{settings.students_trained}</strong><span>students trained</span></li>
+              <li><strong>2000</strong><span>teaching since</span></li>
+            </ul>
+            <div className="faqs__cta">
+              <Button6 variant="saffron" to="/enquire#visit">Ask us something else <Icon name="arrow" size={16} /></Button6>
+              <a className="link-arrow" href={`tel:${SITE.phones[0].tel}`}>{SITE.phones[0].label}</a>
+            </div>
           </header>
           <div><FaqList /></div>
         </div>

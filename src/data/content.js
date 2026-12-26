@@ -4,12 +4,12 @@
  */
 
 export const HOME = {
-  heroTitle: 'Best Mobile & Laptop Repair Training Institute In India',
+  heroTitle: 'Mobile & Laptop Chip-Level Repair Training Institute In India',
   heroHighlight: 'Mobile & Laptop',
-  heroLead: 'Mastering Repair Excellence, Training Tomorrow’s Experts. Your Trusted Partner in Cutting-Edge Smartphone & Laptop Repairs Advanced Training Institute.',
+  heroLead: 'Build skills. Master technology. Create your future. Learn smartphone and laptop chip-level repair in 30 days, with hands-on practice on real devices, trainers who repair every day and classes in 7 languages. Training students since 2000.',
   coursesEyebrow: 'Our courses',
-  coursesTitle: 'Choose the course that suits you',
-  coursesLead: 'Mobile repair, laptop repair, both together, a course planned around your own topics, or Master Level for experienced technicians.',
+  coursesTitle: 'Pick the course that fits your career',
+  coursesLead: 'Smartphone chip-level repair, laptop chip-level repair, both together, a course built around your own topics, or Master Level for experienced technicians.',
   interestTitle: 'Choose Your Area of Interest',
   interestLead: 'Select the field you’re most passionate about to explore tailored content and opportunities.',
   aboutTitle: 'About Us',
@@ -25,11 +25,11 @@ export const HOME = {
   ],
   galleryTitle: 'Our Gallery',
   ctaBrand: 'PRAKASH TRAINING INSTITUTE',
-  ctaTitle: 'Start your learning journey today! Enroll now in our course.',
-  ctaText: 'Master iPhone, Android, Laptop & MacBook Advanced chip-level repairs with our training course at Prakash Training Institute – Elevate your skills, secure your future!',
+  ctaTitle: 'Upgrade your knowledge. Upgrade your income.',
+  ctaText: 'Learn iPhone, Android, Windows laptop and MacBook chip-level repair at Prakash Training Institute, Bengaluru. Join the next 30-day batch and turn a skill into a steady income.',
   whyEyebrow: 'Why Choose us',
-  whyTitle: 'Best Mobile and Laptop Repair Training Institute',
-  whyLead: 'Experience excellence in smartphone and laptop repairs training with Prakash Training Institute – Where expertise meets reliability',
+  whyTitle: 'Why students choose Prakash Training Institute',
+  whyLead: 'We don’t just teach, we prepare you for real-world success. Practical, industry-focused technical education since 2000.',
   reviewsTitle: 'Voice of Our Students',
   googleLabel: 'See all our reviews on Google',
   nearbyEyebrow: 'Find Us Nearby',
@@ -40,12 +40,12 @@ export const HOME = {
     'Enroll in a complimentary seminar tailored to your area of interest.',
   ],
   faqTitle: 'Frequently Asked Questions',
-  faqLead: 'Have doubts about our courses? We’ve answered the most common questions to help you start your journey as a certified mobile repair technician.',
+  faqLead: 'Chip-level repair courses, batches, certificates, placement and support. Here are the answers students ask for most.',
 };
 
 export const ABOUT = {
   title: 'About Us',
-  lead: 'Your trusted partner in expert mobile and laptop repairs training.',
+  lead: 'Mobile and laptop chip-level repair training in Bengaluru, shaping careers since 2000.',
   storyEyebrow: 'Our Story',
   storyTitle: 'Prakash Training Institute',
   story: [
@@ -64,8 +64,8 @@ export const ABOUT = {
   quoteAfter: 'His words resonate with the students who walk through our doors, ready to start their own journeys toward success.',
   closing: 'Nestled in the vibrant tech hub of Bangalore, Prakash Training Institute sits at the crossroads of innovation and tradition. With fully-equipped labs and classrooms buzzing with eager students, the center stands as a beacon of opportunity for those looking to carve out a successful career in mobile and laptop repair.',
   motto: 'Transforming Training into Triumphs: Learn, Practice, & Achieve with Prakash Training Institute',
-  whyTitle: 'Best Smartphone & Laptop Repair Training Institute.',
-  whyLead: 'Experience excellence in smartphone and laptop repairs training with Prakash Training Institute – Where expertise meets reliability.',
+  whyTitle: 'Why choose Prakash Training Institute?',
+  whyLead: 'Practical, industry-focused training that prepares you for real-world success.',
 };
 
 export const FOUNDER = {
@@ -89,14 +89,14 @@ export const FOUNDER = {
 
 export const CONTACT = {
   title: 'Contact Us',
-  footerAbout: 'At Prakash Training Institute, we provide the best mobile & laptop repair training in India.',
+  footerAbout: 'Mobile & laptop chip-level repair training in Bengaluru. Build skills. Master technology. Create your future.',
 };
 
 export const COURSE_PAGE = {
   allUpdated: 'Latest curriculum',
   compareTitle: 'Compare the courses',
   helpTitle: 'Not sure which course to choose?',
-  helpText: 'Tell us what you do today and what you want to be able to repair. Our team will suggest the right course and the next batch dates.',
+  helpText: 'Tell us what you do today and what you want to repair. Our counsellors will suggest the right course and share the next batch dates.',
 };
 
 

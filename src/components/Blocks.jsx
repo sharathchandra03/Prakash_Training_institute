@@ -124,14 +124,29 @@ export function CtaBand({ eyebrow, title, text, actions, stars = false }) {
 }
 
 export function FaqList({ items = FAQS }) {
-  return items.map(([q, a], i) => (
-    <details className="faq" key={q} data-reveal>
-      <summary><span className="faq__n">{String(i + 1).padStart(2, '0')}</span><span>{q}</span></summary>
-      <p>{a}</p>
-    </details>
-  ));
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="faqx" role="list" data-reveal>
+      {items.map(([q, a], i) => {
+        const on = open === i;
+        return (
+          <div className={`faqx__item${on ? ' is-open' : ''}`} key={q} role="listitem">
+            <h3 className="faqx__q">
+              <button type="button" aria-expanded={on} aria-controls={`faqx-a-${i}`} id={`faqx-q-${i}`} onClick={() => setOpen(on ? -1 : i)}>
+                <span className="faqx__n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="faqx__t">{q}</span>
+                <span className="faqx__i" aria-hidden="true"><i /><i /></span>
+              </button>
+            </h3>
+            <div className="faqx__a" id={`faqx-a-${i}`} role="region" aria-labelledby={`faqx-q-${i}`}>
+              <div><p>{a}</p></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
-
 /** Click-to-load YouTube preview: no third-party iframe or cookies until the visitor presses play. */
 export function VideoPreview({ id, title = 'Course preview video' }) {
   const [play, setPlay] = useState(false);

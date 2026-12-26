@@ -2,10 +2,10 @@
   {
     "id": 7,
     "slug": "mobile-repair-course-android-and-iphone",
-    "name": "Mobile Repair Course – Android & iPhone",
-    "subtitle": "Learn to repair Android phones and iPhones, from everyday faults to chip-level repair",
-    "summary": "A hands-on course for beginners and working technicians. Learn how Android phones and iPhones are built, how to find the fault and how to repair it, down to chip level on the motherboard.",
-    "intro_html": "<p>Phones are repaired every day, and a technician who can work on both Android and iPhone is never short of work. This course teaches you how phones are built, how to find what is wrong and how to fix it properly, from a cracked screen to a fault on the motherboard.</p><h2>What you will learn</h2><ul><li>How Android phones and iPhones are built, how to open them safely and which tools to use</li><li>Step-by-step fault finding for phones that do not power on, charge, show a display, ring or connect to a network</li><li>Replacing displays, batteries, charging ports, cameras, speakers, microphones and back glass</li><li>Using a multimeter and a DC power supply to read a phone’s condition and find a short</li><li>Reading schematics and board views so you know where to look on the board</li><li>Soldering and micro-soldering practice, and replacing small components and IC chips</li><li>Software troubleshooting, and how to handle phones that have been in water</li></ul><h2>Who is this course for</h2><p>Anyone starting out in mobile repair, shop owners who want to stop sending work elsewhere, and technicians who want to add iPhone work to what they already do. You do not need any earlier repair experience.</p><p>Already repairing every day and want to go deeper? Take a look at our <a href=\"/courses/master-level-course-advanced-mobile-and-laptop\">Master Level course</a>.</p>",
+    "name": "Smartphone Chip-Level Repair Training – Android & iPhone",
+    "subtitle": "Learn motherboard-level repair on Android phones and iPhones in 30 days, with hands-on practice on real devices",
+    "summary": "Master advanced smartphone motherboard troubleshooting through practical, hands-on training. Learn schematic reading, charging, display, network and dead-phone repair, IC reballing, DSO signal testing and iPhone NAND work in 30 days. No earlier experience needed.",
+    "intro_html": "<p>A phone that will not charge, will not switch on or has lost its network is not a lost cause. In the hands of a chip-level technician, it is a repair job. This 30-day course trains you to find the exact faulty component on a smartphone motherboard and repair it with professional tools, so you can stop replacing whole parts and start earning from repairs other shops turn away.</p><p>You learn on real Android phones and iPhones, from the first soldering exercise to reballing a CPU, using the same equipment working repair centres use.</p>\n<h2>What you will learn</h2><ul><li>Use chip-level tools and equipment correctly: hot air station, DC power supply, multimeter, microscope and soldering tools</li><li>Assemble and disassemble mobile phones safely, without damaging the board or the display</li><li>Understand basic electronic circuits and identify, test and read components such as resistors, capacitors, diodes, coils and ICs</li><li>Read block diagrams, board layouts and schematics to trace a fault to the right section</li><li>Repair charging circuits, including normal and turbo charging, and fix USB charging port sequence faults</li><li>Troubleshoot IPS and OLED display faults, Face ID, battery errors, Wi-Fi, Bluetooth and sensor problems</li><li>Repair audio, camera and network sections, including phones that support up to 5G</li><li>Diagnose dead phones by following the boot sequence of Qualcomm, MediaTek, Exynos and Unisoc processors</li><li>Use a DC power supply to read a phone’s current draw and detect short circuits</li><li>Reball ICs such as the CPU, double-decker chips, power IC, RAM and storage</li><li>Test signals with a DSO (oscilloscope) to find faults that a multimeter cannot show</li><li>Flash software, unlock and program phones, and carry out iPhone NAND repair and storage upgrades</li><li>Use advanced micro jumper and board repair techniques to bring damaged boards back to life</li></ul>\n<h2>Training modules</h2><ul><li>Professional Chip-Level Tools & Equipment Handling</li><li>Mobile Phone Assembly & Disassembly Techniques</li><li>Basic Electronic Circuits & Fundamentals</li><li>Component Identification, Testing & Working Principles</li><li>Block Diagram, Layout & Schematic Reading</li><li>Charging Circuit Repair (Normal & Turbo Charging)</li><li>Display Technology Troubleshooting (IPS & OLED)</li><li>Wi-Fi, Bluetooth & Sensor Diagnostics</li><li>Audio Section & Camera Fault Repair</li><li>Network Section Repair (Up to 5G Technology Support)</li><li>Dead Phone Diagnosis & Boot Sequence Analysis</li><li>DC Power Supply Usage & Fault Detection</li><li>USB Charging Port Sequence Analysis</li><li>Boot Process of Qualcomm, MediaTek, Exynos & Unisoc</li><li>IC Reballing (CPU, Double-Decker, Power IC, RAM & Storage)</li><li>Signal Testing Using DSO (Oscilloscope)</li><li>Software Flashing, Unlocking & Programming</li><li>iPhone NAND Repair & Storage Upgrade</li><li>Face ID, Display & Battery Error Solutions</li><li>Advanced Micro Jumper & Board Repair Techniques</li></ul>\n<h2>Who is this course for</h2><p>Beginners who want a career in mobile repair, shop owners who want to stop sending boards elsewhere, and technicians who want to add iPhone and chip-level work to their skills. You do not need any earlier repair experience.</p><p>Want to repair laptops too? See our <a href=\"/courses/laptop-repair-course-windows-and-macbook\">Laptop Chip-Level course</a> or the <a href=\"/courses/combo-course-mobile-and-laptop-repair\">Combo course</a>. Already repairing every day? Try our <a href=\"/courses/master-level-course-advanced-mobile-and-laptop\">Master Level course</a>.</p>",
     "benefits": [
       "Best Faculty With Best Experience",
       "Hi-Fi Labs For The Students.",
@@ -18,16 +18,16 @@
       "Business Support",
       "Classes in : Hindi, English, Tamil, Telugu, Kannada, Malayalam & Nepali."
     ],
-    "duration": "Weekday and weekend batches",
+    "duration": "30 days",
     "weekend": false,
     "timing": "10:15 AM – 7:15 PM (Mon – Sat) · 11:15 AM – 6:15 PM (Sat – Sun)",
     "kind": "mobile",
     "level": "Beginner friendly",
-    "cta_label": "Start Mobile Repair Training",
+    "cta_label": "Start Smartphone Repair Training",
     "points": [
-      "Android and iPhone in one course",
-      "Hands-on practice on real phones",
-      "No earlier experience needed"
+      "30-day chip-level training",
+      "Android and iPhone, including 5G phones",
+      "Practice on real phones with professional tools"
     ],
     "image": "/images/course/course-mobile.jpg",
     "banner": "/images/course/course-mobile.jpg",
@@ -41,10 +41,10 @@
   {
     "id": 8,
     "slug": "laptop-repair-course-windows-and-macbook",
-    "name": "Laptop Repair Course – Windows & MacBook",
-    "subtitle": "Learn to repair Windows laptops and MacBooks, from hardware faults to motherboard repair",
-    "summary": "Learn how laptops and MacBooks work, how to find what is wrong and how to repair it, from keyboards and screens to power faults on the motherboard. Beginners are welcome.",
-    "intro_html": "<p>Almost every office, college and home has a laptop, and laptops fail in more ways than phones do. This course teaches you to repair Windows laptops and MacBooks, from a failed keyboard to a motherboard that will not start.</p><h2>What you will learn</h2><ul><li>How laptops and MacBooks are built, how to open them without damage and which tools to use</li><li>Fault finding for laptops that will not power on, show a display or charge, and for overheating and random shutdowns</li><li>Replacing screens, keyboards, batteries, hinges, fans, SSDs, hard disks and RAM</li><li>Windows: installing and repairing the operating system, drivers, BIOS settings and data backup</li><li>macOS: reinstalling and recovering macOS, and understanding faults that are specific to Apple laptops</li><li>Using a multimeter and a DC power supply to find shorts on laptop and MacBook boards</li><li>Reading schematics and board views, soldering, and replacing power-section components and chips</li><li>The basics of desktop computer repair</li></ul><h2>Who is this course for</h2><p>Beginners who want a career in laptop repair, shop owners who want to offer laptop service, and mobile technicians who want a second skill. You do not need any earlier repair experience.</p><p>Want to repair phones as well? The <a href=\"/courses/combo-course-mobile-and-laptop-repair\">Combo course</a> covers both.</p>",
+    "name": "Laptop Chip-Level Repair Training – Windows & MacBook",
+    "subtitle": "Learn laptop motherboard troubleshooting and repair in 30 days, on Windows laptops and MacBooks",
+    "summary": "Build professional laptop motherboard troubleshooting skills through practical training, advanced diagnostics and real-world repair practice. Learn schematics, BIOS, EC and ME chips, DSO testing, short circuit detection and dead laptop repair in 30 days. Beginners are welcome.",
+    "intro_html": "<p>Laptops fail in more ways than phones do, and a laptop that will not switch on is one of the most common jobs a repair shop turns away. This course teaches you to repair the motherboard itself: to read schematics, measure power rails, detect short circuits and replace the faulty chip, instead of changing the whole board.</p><p>Over 30 days of practical training you work on real Windows laptops and MacBooks, with the multimeter, DC power supply, hot air station and DSO (oscilloscope) used in professional repair labs.</p>\n<h2>What you will learn</h2><ul><li>Electronics fundamentals and power basics, so every fault you meet makes sense</li><li>Read laptop schematics and boards, and identify components quickly</li><li>Read, write and verify BIOS, and understand EC, ME and T2 security chips</li><li>Test signals with a DSO (oscilloscope) and analyse them at signal level</li><li>Understand how the CPU, SOC and PCH sections communicate with each other</li><li>Test clock, reset and enable signals, and learn SPI, I2C and SMBUS communication basics</li><li>Detect short circuits and analyse current draw to find the faulty component</li><li>Diagnose and repair dead laptops, and fix no power, no display and auto shutdown problems</li><li>Repair USB Type-C and PD charging faults</li><li>Troubleshoot water-damaged laptops</li><li>Assemble and disassemble laptops safely</li><li>Use professional tools with confidence: multimeter, power supply unit (PSU), hot air station and DSO</li><li>Know how MacBook and Windows laptop architecture differ, and why that changes the way you repair them</li><li>Learn from real case studies and professional repair practices</li></ul>\n<h2>Training modules</h2><ul><li>Electronics Fundamentals & Power Basics</li><li>Laptop Schematics, Board Reading & Component Identification</li><li>BIOS Programming, Reading, Writing & Verification</li><li>EC, ME, T2 & Security Chip Fundamentals</li><li>Oscilloscope (DSO) Testing & Signal Level Analysis</li><li>CPU, SOC & PCH Section Communication</li><li>Clock, Reset & Enable Signal Testing</li><li>SPI, I2C & SMBUS Communication Basics</li><li>Short Circuit Detection & Current Analysis</li><li>Dead Laptop Diagnosis & Repair Techniques</li><li>Water-Damaged Laptop Troubleshooting</li><li>Laptop Assembly & Disassembly Skills</li><li>Professional Tools Usage (Multimeter, PSU, Hot Air, DSO)</li><li>USB Type-C & PD Charging Repair</li><li>No Power, No Display & Auto Shutdown Solutions</li><li>MacBook vs Windows Laptop Architecture Differences</li><li>Real Case Studies & Professional Repair Practices</li></ul>\n<h2>Who is this course for</h2><p>Beginners who want a career in laptop repair, shop owners who want to offer laptop motherboard service, and mobile technicians who want a second skill. You do not need any earlier repair experience.</p><p>Want to repair phones as well? The <a href=\"/courses/combo-course-mobile-and-laptop-repair\">Combo course</a> covers both.</p>",
     "benefits": [
       "Best Faculty With Best Experience",
       "Hi-Fi Labs For The Students.",
@@ -64,9 +64,9 @@
     "level": "Beginner friendly",
     "cta_label": "Start Laptop Repair Training",
     "points": [
+      "30-day chip-level training",
       "Windows laptops and MacBooks",
-      "Hardware, software and board-level repair",
-      "No earlier experience needed"
+      "Real case studies and professional repair practice"
     ],
     "image": "/images/course/course-laptop.jpg",
     "banner": "/images/course/course-laptop.jpg",
@@ -79,10 +79,10 @@
   {
     "id": 9,
     "slug": "combo-course-mobile-and-laptop-repair",
-    "name": "Combo Course – Mobile & Laptop Repair",
-    "subtitle": "Two skills in one course: repair mobile phones and laptops",
-    "summary": "Learn mobile repair (Android and iPhone) and laptop repair (Windows and MacBook) in one programme, so you can take on any device that comes into your shop or service centre.",
-    "intro_html": "<p>A repair shop that fixes both phones and laptops serves twice as many customers. The Combo course puts the Mobile Repair course and the Laptop Repair course together, so you leave able to work on almost any device a customer brings in.</p><h2>What you will learn</h2><ul><li>Everything in the Mobile Repair course: Android and iPhone repair, from screens and batteries to chip-level faults</li><li>Everything in the Laptop Repair course: Windows laptop and MacBook repair, from hardware faults to motherboard repair</li><li>Fault finding with a multimeter and DC power supply on both phone and laptop boards</li><li>Reading schematics and board views, soldering and micro-soldering</li><li>Software troubleshooting on phones and laptops</li><li>Guidance on setting up and running your own repair shop</li></ul><h2>Who is this course for</h2><p>Learners who want to open their own repair shop, technicians who want to widen the work they can take, and anyone who wants the most job options from one course. You do not need any earlier repair experience.</p><p>Placement support is available on completion of this course. Ask our counsellor how it works for your city.</p>",
+    "name": "Combo Course – Mobile & Laptop Chip-Level Repair",
+    "subtitle": "Two skills in one programme: smartphone and laptop chip-level repair",
+    "summary": "Learn smartphone chip-level repair (Android and iPhone) and laptop chip-level repair (Windows and MacBook) in one programme, so you can take on any device that comes into your shop or service centre.",
+    "intro_html": "<p>A repair shop that fixes both phones and laptops serves twice as many customers. The Combo course puts our <a href=\"/courses/mobile-repair-course-android-and-iphone\">Smartphone Chip-Level</a> and <a href=\"/courses/laptop-repair-course-windows-and-macbook\">Laptop Chip-Level</a> training together, so you leave able to work on almost any device a customer brings in.</p>\n<h2>What you will learn</h2><ul><li>Everything in the Smartphone Chip-Level course: Android and iPhone repair, charging, display, network, dead phone repair, IC reballing and iPhone NAND work</li><li>Everything in the Laptop Chip-Level course: Windows laptop and MacBook motherboard repair, BIOS, EC and ME chips, USB Type-C and PD charging repair</li><li>Fault finding with a multimeter, DC power supply and DSO (oscilloscope) on both phone and laptop boards</li><li>Reading schematics and board views, soldering, micro-soldering and IC reballing</li><li>Short circuit detection and current analysis on mobile and laptop motherboards</li><li>Software flashing, unlocking, programming and operating system troubleshooting</li><li>Guidance on setting up and running your own repair shop</li></ul>\n<h2>Who is this course for</h2><p>Learners who want to open their own repair shop, technicians who want to widen the work they can take, and anyone who wants the most job options from one course. You do not need any earlier repair experience.</p><p>Placement support is available on completion of this course. Ask our counsellor how it works for your city.</p>",
     "benefits": [
       "Best Faculty With Best Experience",
       "Hi-Fi Labs For The Students.",
@@ -102,7 +102,7 @@
     "level": "Beginner friendly",
     "cta_label": "Join the Combo Course",
     "points": [
-      "Mobile and laptop repair together",
+      "Smartphone and laptop chip-level repair together",
       "Two skills for your own shop or a job",
       "Placement support on completion"
     ],

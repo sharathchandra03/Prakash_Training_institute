@@ -9,6 +9,7 @@ import useSeo from '../hooks/useSeo';
 import { REDIRECTS, waLink } from '../data/site';
 import { heroCss } from '../data/heroStyle';
 import { useData } from '../lib/data';
+import { parseTimings } from '../lib/courseContent';
 import NotFound from './NotFound';
 import { Button6 } from '../components/ui/button-6';
 
@@ -59,7 +60,14 @@ export default function Course() {
         <div className="container">
           <dl className="readouts">
             <div><dt><Icon name="calendar" size={18} /> Course Duration</dt><dd>{c.duration}</dd></div>
-            <div><dt><Icon name="clock" size={18} /> Timings</dt><dd>{c.timing}</dd></div>
+            <div><dt><Icon name="clock" size={18} /> Timings</dt><dd>
+              {parseTimings(c.timing).map((t, i) => (
+                <span className="readouts__slot" key={i}>
+                  <span className="readouts__time">{t.time}</span>
+                  {t.days ? <span className="readouts__days">{t.kind ? `${t.kind} · ` : ''}{t.days}</span> : null}
+                </span>
+              ))}
+            </dd></div>
             {c.level && <div><dt><Icon name="award" size={18} /> Level</dt><dd>{c.level}</dd></div>}
             <div><dt><Icon name="language" size={18} /> Languages</dt><dd>7 languages</dd></div>
           </dl>

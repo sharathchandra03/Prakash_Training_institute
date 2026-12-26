@@ -46,7 +46,22 @@ $errors = [];
 $done = null;
 $v = fn(string $k, $d = '') => htmlspecialchars((string)($_POST[$k] ?? $d), ENT_QUOTES);
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk) {
+/** Max 8 setup submissions per 15 minutes per visitor, so the database password cannot be guessed here. */
+function install_throttled(): bool
+{
+    try { $dir = storage_dir('locks'); } catch (Throwable) { $dir = sys_get_temp_dir(); }   // no config yet on a first install
+    if (!is_dir($dir) || !is_writable($dir)) $dir = sys_get_temp_dir();
+    $f = $dir . '/install-' . hash('sha256', client_ip()) . '.json';
+    $d = is_file($f) ? (json_decode((string)@file_get_contents($f), true) ?: []) : [];
+    $d = array_values(array_filter($d, fn($t) => $t > time() - 900));
+    if (count($d) >= 8) return true;
+    $d[] = time();
+    @file_put_contents($f, json_encode($d), LOCK_EX);
+    return false;
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk && install_throttled()) {
+    $errors[] = 'Too many attempts. Wait 15 minutes and try again.';
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && $serverOk) {
     @set_time_limit(300);
     if (!hash_equals($_SESSION['install_csrf'], (string)($_POST['csrf'] ?? ''))) $errors[] = 'The form expired. Please reload the page.';
     $dbc = [

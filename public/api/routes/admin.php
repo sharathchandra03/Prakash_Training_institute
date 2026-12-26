@@ -32,12 +32,15 @@ route('GET', '/admin/me', function () {
 
 route('POST', '/admin/password', function () {
     $a = require_admin();
+    rate_limit('admin-password:' . $a['_id'], 6, 900);   // stops guessing the current password from a hijacked session
     $cur = (string)(body()['current'] ?? '');
     $new = (string)(body()['password'] ?? '');
     if (!password_verify($cur, $a['password'])) fail(422, 'Your current password is not correct.', ['current' => 'Incorrect']);
-    if (strlen($new) < 10) fail(422, 'Use at least 10 characters.', ['password' => 'At least 10 characters']);
+    if (mb_strlen($new) < 10) fail(422, 'Use at least 10 characters.', ['password' => 'At least 10 characters']);
+    if ($new === $cur) fail(422, 'Choose a password different from the current one.', ['password' => 'Must be new']);
     q('UPDATE tbl_login SET password = ? WHERE _id = ?', [password_hash($new, PASSWORD_DEFAULT), $a['_id']]);
-    return ['ok' => true];
+    session_regenerate_id(true);   // a new session id after a credential change
+    return ['ok' => true, 'csrf' => csrf_token()];
 });
 
 /* ---------- Dashboard ---------- */
@@ -213,6 +216,7 @@ function save_trainer(?array $existing): void
           'education' => str_in('education', 160), 'languages' => str_in('languages', 200), 'bio' => text_in('bio', 1500),
           'email_id' => str_in('email', 160), 'mobile_no' => normalize_mobile(str_in('mobile', 20))];
     $e = [];
+    if ($d['mobile_no'] !== '' && strlen($d['mobile_no']) !== 10) $e['mobile'] = 'Enter a 10-digit mobile number, or leave it empty.';
     if (mb_strlen($d['name']) < 2) $e['name'] = 'Enter the trainer\'s name.';
     if ($d['expertise'] === '') $e['expertise'] = 'Enter what they teach.';
     if ($d['email_id'] !== '' && !filter_var($d['email_id'], FILTER_VALIDATE_EMAIL)) $e['email'] = 'Enter a valid email.';

@@ -20,7 +20,7 @@ const NAV = [
   ['Policy pages', '/admin/pages'], ['Site settings', '/admin/settings'],
 ];
 
-function Login({ onLogin }) {
+function Login({ onLogin, expired }) {
   const [v, setV] = useState({ email: '', password: '' });
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -33,13 +33,14 @@ function Login({ onLogin }) {
     <div className="alogin">
       <form className="acard alogin__card" onSubmit={submit}>
         <img src={OPTIONS.logo} alt="Prakash Training Institute" width="220" height="55" />
-        <h1>Admin login</h1>
+        <h1>{expired ? 'Please log in again' : 'Admin login'}</h1>
+        {expired && <p className="muted small">Your session ended for safety. Everything you were editing is still on the page behind this box. Log in, then press Save again.</p>}
         <Notice msg={msg} />
         <Field label="Email"><input type="email" autoComplete="username" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} required autoFocus /></Field>
         <Field label="Password"><input type="password" autoComplete="current-password" value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} required /></Field>
         <button className="abtn abtn--primary abtn--block" disabled={busy}>{busy ? 'Logging in...' : 'Log in'}</button>
         <p className="muted small">Forgot the password? Open <code>/api/install.php</code> and set a new one with the database password.</p>
-        <Link className="small" to="/">← Back to website</Link>
+        {!expired && <Link className="small" to="/">← Back to website</Link>}
       </form>
     </div>
   );
@@ -48,6 +49,7 @@ function Login({ onLogin }) {
 export default function AdminApp() {
   const [admin, setAdmin] = useState(undefined);
   const [open, setOpen] = useState(false);
+  const [ended, setEnded] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
     document.title = 'Admin · Prakash Training Institute';
@@ -56,16 +58,22 @@ export default function AdminApp() {
     robots.content = 'noindex';
     api('/admin/me').then((j) => { setCsrf(j.csrf); setAdmin(j.admin); }).catch(() => setAdmin(null));
   }, []);
+  useEffect(() => {
+    const on = () => setEnded(true);
+    window.addEventListener('admin-session-ended', on);
+    return () => window.removeEventListener('admin-session-ended', on);
+  }, []);
   if (admin === undefined) return <div className="adm adm--loading">Loading…</div>;
   if (!admin) return <div className="adm"><Login onLogin={setAdmin} /></div>;
 
   const logout = async () => {
     try { await api('/admin/logout', { method: 'POST' }); } catch { /* ignore */ }
-    setAdmin(null); navigate('/admin');
+    setEnded(false); setAdmin(null); navigate('/admin');
   };
 
   return (
     <div className={`adm${open ? ' adm--nav' : ''}`}>
+      {ended && <div className="modal" role="dialog" aria-modal="true"><Login expired onLogin={(a) => { setAdmin(a); setEnded(false); }} /></div>}
       <aside className="aside">
         <Link to="/admin" className="aside__brand"><img src={OPTIONS.logo} alt="Prakash Training Institute" width="184" height="46" /></Link>
         <nav onClick={() => setOpen(false)}>

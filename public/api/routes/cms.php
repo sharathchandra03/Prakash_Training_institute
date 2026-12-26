@@ -40,7 +40,9 @@ function clean_content($v, int $depth = 0)
     }
     if (is_string($v)) {
         $s = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '';
-        if (preg_match('/^\s*(javascript|data|vbscript):/i', $s)) return '';
+        // Browsers ignore tabs, line breaks and spaces inside a link scheme ("java<TAB>script:"), so check without them.
+        $probe = preg_replace('/[\x00-\x20\x7F\xC2\xA0]+/', '', $s) ?? '';
+        if (preg_match('/^(javascript|vbscript):/i', $probe) || preg_match('/^data:(text|image|application)\//i', $probe)) return '';
         return mb_substr($s, 0, 6000);
     }
     if (is_int($v) || is_float($v) || is_bool($v) || $v === null) return $v;
@@ -94,9 +96,29 @@ function shrink_image(string $path, string $mime, int $maxSide = 2400): void
     imagedestroy($src);
     imagedestroy($dst);
 }
+/** Where a library picture is used: website sections (by name) and blog articles (by title). */
+function media_usage(array $files): array
+{
+    $hay = [];
+    foreach (all('SELECT k, v FROM pcs_content') as $r) $hay[] = ['Website content: ' . $r['k'], (string)$r['v']];
+    foreach (all('SELECT title, body, cover FROM pcs_posts') as $r) $hay[] = ['Article: ' . $r['title'], $r['body'] . ' ' . $r['cover']];
+    $out = [];
+    foreach ($files as $f) {
+        $needle = '/images/media/' . rawurlencode($f);
+        $alt = '/images/media/' . $f;
+        $out[$f] = [];
+        foreach ($hay as [$label, $text]) {
+            // content is stored as JSON, so slashes may be escaped
+            if (str_contains($text, $needle) || str_contains($text, $alt) || str_contains($text, str_replace('/', '\\/', $needle))) $out[$f][] = $label;
+        }
+    }
+    return $out;
+}
 route('GET', '/admin/media', function () {
     require_admin();
-    return ['items' => array_map('media_public', all('SELECT * FROM pcs_media ORDER BY id DESC LIMIT 500'))];
+    $rows = all('SELECT * FROM pcs_media ORDER BY id DESC LIMIT 500');
+    $use = media_usage(array_column($rows, 'file'));
+    return ['items' => array_map(fn($m) => media_public($m) + ['used_in' => $use[$m['file']] ?? []], $rows)];
 });
 route('POST', '/admin/media', function () {
     require_admin();

@@ -30,6 +30,10 @@ $path = '/' . trim(preg_replace('#^.*?/api#', '', $path, 1) ?? '', '/');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 try {
+    // A file bigger than the server's post_max_size arrives as an empty form. Say so instead of showing a confusing validation error.
+    $len = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    $lim = (function (string $v): int { $n = (int)$v; return match (strtolower(substr(trim($v), -1))) { 'g' => $n * 1073741824, 'm' => $n * 1048576, 'k' => $n * 1024, default => $n }; })((string)ini_get('post_max_size'));
+    if ($method === 'POST' && $lim > 0 && $len > $lim) fail(413, 'The file is larger than this server accepts (' . ini_get('post_max_size') . '). Choose a smaller file.');
     $matchedPath = false;
     foreach ($ROUTES as [$m, $re, $fn]) {
         if (!preg_match($re, $path, $args)) continue;

@@ -90,15 +90,27 @@ export function RichText({ value, onChange, minHeight = 260 }) {
   );
 }
 
-export function ImagePick({ label, current, onFile, error, hint }) {
+export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+/** Checks a chosen picture before upload. Returns an error text, or '' when the file is fine. */
+export function imageProblem(file, maxMb) {
+  if (!file) return '';
+  if (!IMAGE_TYPES.includes(file.type)) return 'Use a JPG, PNG or WEBP picture.';
+  if (file.size > maxMb * 1048576) return `This picture is ${(file.size / 1048576).toFixed(1)} MB. The limit is ${maxMb} MB. Resize it and try again.`;
+  return '';
+}
+export function ImagePick({ label, current, onFile, error, hint, maxMb = 5 }) {
   const [preview, setPreview] = useState('');
+  const [local, setLocal] = useState('');
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview]);
   return (
-    <Field label={label} error={error} hint={hint}>
+    <Field label={label} error={error || local} hint={`${hint ? hint + ' ' : ''}JPG, PNG or WEBP, up to ${maxMb} MB.`}>
       <div className="imgpick">
         {(preview || current) && <img src={preview || current} alt="" />}
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => {
           const f = e.target.files[0] || null;
+          const bad = imageProblem(f, maxMb);
+          setLocal(bad);
+          if (bad) { e.target.value = ''; onFile(null); setPreview(''); return; }
           onFile(f);
           setPreview(f ? URL.createObjectURL(f) : '');
         }} />

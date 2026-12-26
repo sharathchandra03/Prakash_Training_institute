@@ -59,7 +59,7 @@ export function PostEdit() {
   const { id } = useParams();
   const isNew = !id || id === 'new';
   const navigate = useNavigate();
-  const { data, error } = useApi(isNew ? '/admin/content' : `/admin/posts/${id}`, [id]);
+  const { data, error } = useApi(isNew ? '/csrf' : `/admin/posts/${id}`, [id]);
   const [v, setV] = useState(null);
   const [saved, setSaved] = useState('');
   const [errs, setErrs] = useState({});

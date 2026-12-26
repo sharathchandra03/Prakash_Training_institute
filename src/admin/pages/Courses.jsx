@@ -40,7 +40,7 @@ export function Courses() {
 }
 
 /** Pictures and look of the course page banner, with a live preview. */
-function HeroPictures({ v, setV, files, setFiles, drop, setDrop }) {
+function HeroPictures({ v, setV, files, setFiles, drop, setDrop, errs = {} }) {
   const style = heroStyle(v.hero_style);
   const setStyle = (k, val) => setV((o) => ({ ...o, hero_style: { ...heroStyle(o.hero_style), [k]: val } }));
   const urls = useMemo(() => ({
@@ -54,7 +54,7 @@ function HeroPictures({ v, setV, files, setFiles, drop, setDrop }) {
   const css = heroCss(style);
   const pick = (label, k, hint) => (
     <div key={k}>
-      <ImagePick label={label} current={drop[k] ? '' : v[k]} hint={hint} error={null} onFile={(f) => { setFiles((x) => ({ ...x, [k]: f })); if (f) setDrop((d) => ({ ...d, [k]: false })); }} />
+      <ImagePick label={label} current={drop[k] ? '' : v[k]} hint={hint} error={errs[k]} onFile={(f) => { setFiles((x) => ({ ...x, [k]: f })); if (f) setDrop((d) => ({ ...d, [k]: false })); }} />
       {v[k] && !files[k] && <label className="acheck"><input type="checkbox" checked={!!drop[k]} onChange={(e) => setDrop((d) => ({ ...d, [k]: e.target.checked }))} /> Remove this picture on save</label>}
     </div>
   );
@@ -149,7 +149,7 @@ export function CourseEdit() {
     } catch (x) { setErrs(x.errors || {}); setMsg({ type: 'err', text: x.message }); } finally { setBusy(false); }
   };
   const del = async () => {
-    if (!window.confirm('Delete this course permanently?')) return;
+    if (!window.confirm(`Delete "${v.name}" permanently? Visitors will no longer find the page. A course that has enquiries cannot be deleted. Hide it instead.`)) return;
     try { await api(`/admin/courses/${id}`, { method: 'DELETE' }); navigate('/admin/courses'); } catch (x) { setMsg({ type: 'err', text: x.message }); }
   };
 
@@ -160,7 +160,7 @@ export function CourseEdit() {
       <form className="acard aform" onSubmit={save}>
         <Notice msg={msg} />
         <div className="arow">
-          <Field label="Course name" error={errs.name} hint="Also sets the web address of the course page."><input value={v.name} onChange={set('name')} required maxLength={200} /></Field>
+          <Field label="Course name" error={errs.name} hint={isNew ? 'Also sets the web address of the course page.' : `The web address is /courses/${v.slug}. Renaming the course changes the address, so old links and Google results stop working.`}><input value={v.name} onChange={set('name')} required maxLength={200} /></Field>
           <Field label="Subtitle" error={errs.subtitle}><input value={v.subtitle} onChange={set('subtitle')} maxLength={250} /></Field>
         </div>
         <Field label="Short description" error={errs.short_dec} hint="One or two sentences shown at the top of the course page."><textarea rows={2} value={v.short_dec} onChange={set('short_dec')} maxLength={600} /></Field>
@@ -180,7 +180,7 @@ export function CourseEdit() {
         <Field label="Class timing" error={errs.timing}><input value={v.timing} onChange={set('timing')} maxLength={160} placeholder="10:15 AM – 7:15 PM (Mon – Sat)" /></Field>
         <Field label="Three short points for the course card (one per line)" hint="For example: Android and iPhone in one course"><textarea rows={3} value={v.card_points} onChange={set('card_points')} maxLength={600} /></Field>
         <Field label="YouTube preview link" error={errs.youtube_link}><input value={v.youtube_link} onChange={set('youtube_link')} placeholder="https://youtu.be/..." /></Field>
-        <HeroPictures v={v} setV={setV} files={files} setFiles={setFiles} drop={drop} setDrop={setDrop} />
+        <HeroPictures v={v} setV={setV} files={files} setFiles={setFiles} drop={drop} setDrop={setDrop} errs={errs} />
         <Field label="Course description" error={errs.description} wide hint={'Keep a heading named "Benefits Of Our Training Course" followed by a bullet list. The website shows that list as ticks.'}>
           <RichText value={v.description} onChange={(html) => setV((o) => ({ ...o, description: html }))} minHeight={320} />
         </Field>

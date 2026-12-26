@@ -11,7 +11,6 @@ const SECTIONS = [
   { key: 'HOME', title: 'Home page text', help: 'Banner heading and owner name, section headings, "What gives us an edge", call-to-action.' },
   { key: 'ABOUT', title: 'About us page', help: 'Our story, the founder section, mission and values.' },
   { key: 'FOUNDER', title: 'Founder page', help: 'Text on the Dr Prakash Vishwakarma page.' },
-  { key: 'FOUNDER_TRAINER', title: 'Founder card in "Our trainers"', help: 'Name, role and photo of the founder in the trainers list.' },
   { key: 'JOURNEY', title: 'Founder journey (timeline)', help: 'The steps shown as a roadmap on the Home page.' },
   { key: 'FAQS', title: 'Frequently asked questions', help: 'Add, change or remove questions.' },
   { key: 'REVIEWS', title: 'Student reviews', help: 'Only add reviews that are real.' },
@@ -25,6 +24,11 @@ const SECTIONS = [
   { key: 'CONTACT', title: 'Contact page text', help: 'Heading and footer line.' },
   { key: 'COURSE_PAGE', title: 'Course page text', help: '"Last updated" date and labels.' },
 ];
+/** Fields that exist in the built-in text but are not shown anywhere on the website. Hidden so editing them is never pointless. */
+const UNUSED = {
+  HOME: ['trainersTitle', 'trainersLead', 'faqTitle'], FOUNDER: ['title'], CONTACT: ['title'], COURSE_PAGE: ['allUpdated'], PHOTOS: ['homeAbout', 'homeCounsel'],
+};
+const visible = (key, obj) => (obj && !Array.isArray(obj) && UNUSED[key] ? Object.fromEntries(Object.entries(obj).filter(([k]) => !UNUSED[key].includes(k))) : obj);
 const TUPLES = { FAQS: ['Question', 'Answer'] };
 const HIDDEN = new Set(['tag', 'code', 'url']);
 const HINTS = {
@@ -171,7 +175,7 @@ export function ContentEdit() {
   const navigate = useNavigate();
   const { reload } = useData();
   const meta = SECTIONS.find((s) => s.key === key);
-  const initial = useMemo(() => (meta ? JSON.stringify(currentContent(key)) : ''), [key, meta]);
+  const initial = useMemo(() => (meta ? JSON.stringify(visible(key, currentContent(key))) : ''), [key, meta]);
   const [value, setValue] = useState(() => (meta ? JSON.parse(initial) : null));
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);

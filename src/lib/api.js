@@ -43,6 +43,7 @@ export async function api(path, { method = 'GET', body, form, retry = true } = {
     await refreshCsrf();
     return api(path, { method, body, form, retry: false });
   }
+  if (res.status === 401 && path.startsWith('/admin') && !/^\/admin\/(login|me|logout)/.test(path)) window.dispatchEvent(new Event('admin-session-ended'));
   if (!res.ok) throw new ApiError(res.status, json.message || 'Something went wrong. Please try again.', json.errors);
   return json;
 }

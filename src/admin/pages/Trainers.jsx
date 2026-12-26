@@ -28,7 +28,8 @@ export function Trainers() {
   return (
     <>
       <div className="ahead"><h1>Trainers</h1><button className="abtn abtn--primary" onClick={() => { setV({ ...EMPTY }); setPhoto(null); setErrs({}); }}>+ Add trainer</button></div>
-      <p className="muted">Only add real trainers with accurate details and their own photo. Students rely on this information. The founder is always shown on the website, so you do not need to add him here.</p>
+      <p className="muted">Keep the records of your trainers here: details, photo and which courses they teach. Only add real trainers with accurate details. The founder is not listed here.</p>
+      <p className="an an--warn small">The public website does not show this list yet. Trainers you add here are stored safely but are not displayed to visitors.</p>
       <Notice msg={msg} />
       {error && <div className="an an--err">{error}</div>}
       {v && (
@@ -47,7 +48,7 @@ export function Trainers() {
           <Field label="Short bio"><textarea rows={3} value={v.bio} onChange={set('bio')} maxLength={1500} /></Field>
           <div className="arow">
             <Field label="Email (not shown on website)" error={errs.email}><input type="email" value={v.email} onChange={set('email')} /></Field>
-            <Field label="Mobile (not shown on website)"><input value={v.mobile} onChange={set('mobile')} /></Field>
+            <Field label="Mobile (not shown on website)" error={errs.mobile}><input value={v.mobile} onChange={set('mobile')} inputMode="tel" placeholder="10-digit number" /></Field>
           </div>
           <ImagePick label="Photo" current={v.img} error={errs.photo} onFile={setPhoto} hint="A real photo of this trainer." />
           <div className="arow-btns">
@@ -56,6 +57,7 @@ export function Trainers() {
           </div>
         </form>
       )}
+      {data && data.items.length === 0 && !v && <div className="acard"><p className="muted" style={{ margin: 0 }}>No trainers added yet. Press <strong>+ Add trainer</strong> to add the first one.</p></div>}
       <div className="atrainers">
         {data?.items.map((t) => (
           <article key={t.id} className={`acard atrainer${t.status ? '' : ' is-off'}`}>

@@ -26,7 +26,7 @@ export function Dashboard() {
             <li><Link to="/admin/posts/new"><strong>Write a blog article</strong></Link><div className="small muted">Headings, sizes, colours, pictures, tables and sections.</div></li>
             <li><Link to="/admin/content"><strong>Edit website text and pictures</strong></Link><div className="small muted">Home page, About, Founder photo, phone numbers, FAQs and more.</div></li>
             <li><Link to="/admin/media"><strong>Upload pictures</strong></Link><div className="small muted">One library for the website and the blog.</div></li>
-            <li><Link to="/admin/courses"><strong>Edit courses</strong></Link><div className="small muted">Fees, timings, descriptions and course photos.</div></li>
+            <li><Link to="/admin/courses"><strong>Edit courses</strong></Link><div className="small muted">Names, timings, descriptions, buttons and course photos.</div></li>
           </ul>
         </section>
         <section className="acard">

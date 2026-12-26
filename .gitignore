@@ -19,3 +19,6 @@ dist/
 
 # Local copies of animations for other websites
 animation-library/
+
+# Upload bundle for Hostinger
+website-upload.zip

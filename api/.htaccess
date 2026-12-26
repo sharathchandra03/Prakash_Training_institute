@@ -1,0 +1,14 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Private code and data
+  RewriteRule ^(lib|routes|migrations|storage)(/|$) - [F,L]
+  RewriteRule ^config(\.sample)?\.php$ - [F,L]
+  # Everything else goes to the API router (install.php is a real file and runs directly)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
